@@ -104,7 +104,7 @@ export function SimpleHomeView({ vm, dir }) {
       <div class="status-card" style=${`border-color:${color};background:${bg}`} data-id="homeStatus">
         <div class="row" style="gap:16px">
           <${RiskIcon} level=${level} size=${50} />
-          <div class="col gap4 grow"><span class="f-title2b" role="heading" aria-level="2">${T(title) + (status === "protecting" ? " ✓" : "")}</span>
+          <div class="col gap4 grow"><span class="f-title2b" role="heading" aria-level="2">${T(title)}</span>
             ${line && html`<span class="f-body">${T(line)}</span>`}</div></div>
         ${status === "notConnected" && html`<${BigButton} title=${T(fixing ? "status_checking" : "btn_try_again")} onClick=${fix} disabled=${fixing} id="fixIt" />`}
       </div>

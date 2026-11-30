@@ -80,9 +80,9 @@ export function InCallContent({ state: s, vm, demo = false, showCareful = true, 
         const on = R.callLit(s).includes(sig);
         return html`<span class=${"chip" + (on ? " on" : "")} aria-label=${on ? T("a11y_flagged_suffix", R.chipLabel(sig)) : R.chipLabel(sig)}>${R.chipLabel(sig)}</span>`;
       })}</div>`}
-      ${shown === "yellow" && html`<${CarefulBanner} kindKey=${R.carefulKey(kind)} />`}
-      ${shown === "red" && !s.warningOpen && html`<${StateBanner} level="red" text=${T("warn_title") + ". " + T(R.warnMessageKey(kind))} />`}
-      ${shown === "error" && html`<${StateBanner} level="error" text=${T("error_banner")} />`}
+      ${shown === "yellow" && html`<${CarefulBanner} kindKey=${R.carefulKey(kind)} bare />`}
+      ${shown === "red" && !s.warningOpen && html`<${StateBanner} level="red" text=${T("warn_title") + ". " + T(R.warnMessageKey(kind))} bare />`}
+      ${shown === "error" && html`<${StateBanner} level="error" text=${T("error_banner")} bare />`}
     </div>
     <div class="transcript" ref=${ref} aria-live="polite">${s.lines.map((l) => html`<${ChatBubble} line=${l} showNotes=${!simple} />`)}</div>
     <div class="col gap8">
@@ -172,9 +172,9 @@ function SummaryView({ vm }) {
       ${hiddenYellow ? html`<${RiskBadge} level="listening" word=${T("risk_call_ended")} size=${40} cls="f-title" />`
         : html`<${RiskBadge} level=${level} word=${R.riskWord(level)} size=${40} cls="f-title" />`}
       ${!vm.simpleMode && html`<p class="f-body muted" style="margin:0">${R.duringCallLine(s)}</p>`}
-      ${!hiddenYellow && level === "red" && html`<${StateBanner} level="red" text=${T(R.warnMessageKey(kind)) + " " + T(R.warnDoKey(kind))} />`}
-      ${!hiddenYellow && level === "yellow" && html`<${CarefulBanner} kindKey=${R.carefulKey(kind)} />`}
-      ${!hiddenYellow && level === "error" && html`<${StateBanner} level="error" text=${T("error_banner")} />`}
+      ${!hiddenYellow && level === "red" && html`<${StateBanner} level="red" text=${T(R.warnMessageKey(kind)) + " " + T(R.warnDoKey(kind))} bare />`}
+      ${!hiddenYellow && level === "yellow" && html`<${CarefulBanner} kindKey=${R.carefulKey(kind)} bare />`}
+      ${!hiddenYellow && level === "error" && html`<${StateBanner} level="error" text=${T("error_banner")} bare />`}
       ${after && html`<${AfterCallCard} vm=${vm} state=${s} level=${level} kind=${kind} />`}
       ${level !== "green" && !hiddenYellow && html`<h2 class="f-title3s" style="margin:0">${T("sum_triggered")}</h2>
         ${!shown.length && html`<p class="f-body" style="margin:0">${T("sum_no_lines")}</p>`}

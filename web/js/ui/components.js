@@ -88,14 +88,16 @@ export function EmptyState({ text, icon = "phone", compact = false, goHome }) {
     ${goHome && html`<button class="btn ios-prominent" style="width:auto;padding:0 20px;min-height:56px;font:var(--t-body)/1 var(--font)" onClick=${goHome}>${T("btn_go_home")}</button>`}</div>`;
 }
 
-export function StateBanner({ level, text }) {
+// bare: the screen already shows a RiskBadge (icon + word) just above, so the banner leaves out its own icon (and the
+// yellow one its "Be careful" title) instead of repeating them.
+export function StateBanner({ level, text, bare = false }) {
   const color = { green: "var(--safe)", yellow: "var(--warn)", red: "var(--scam)" }[level] ?? "var(--grey)";
-  return html`<div class="state-banner" style=${`border-color:${color}`} role="text"><${RiskIcon} level=${level} size=${32} /><span class="f-body grow">${text}</span></div>`;
+  return html`<div class="state-banner" style=${`border-color:${color}`} role="text">${!bare && html`<${RiskIcon} level=${level} size=${32} />`}<span class="f-body grow">${text}</span></div>`;
 }
 
-export function CarefulBanner({ kindKey }) {
-  return html`<div class="careful-banner" role="text"><span class="ex" aria-hidden="true">!</span>
-    <div class="col gap4 grow"><span class="f-title3b">${T("risk_careful")}</span><span class="f-body">${T(kindKey)}</span></div></div>`;
+export function CarefulBanner({ kindKey, bare = false }) {
+  return html`<div class="careful-banner" role="text">${!bare && html`<span class="ex" aria-hidden="true">!</span>`}
+    <div class="col gap4 grow">${!bare && html`<span class="f-title3b">${T("risk_careful")}</span>`}<span class="f-body">${T(kindKey)}</span></div></div>`;
 }
 
 // ---------------------------------------------------------------- sheets
