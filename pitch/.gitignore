@@ -1,0 +1,10 @@
+# heavy intermediates (re-made by the scripts)
+studio/out/capture/
+studio/out/frames/
+studio/out/raw/*.mp4
+film/out/*.wav
+# the rendered film is ~90 MB: share it via Drive / LFS rather than committing it
+film/out/*.mp4
+studio/out/deck-snaps/
+# rendered clips: the deck keeps its own copies in deck/assets/clips
+studio/out/clips/

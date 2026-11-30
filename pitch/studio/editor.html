@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamGuard demo editor</title>
+<!--
+  Composes one demo clip: the recorded phone screen (frames from record.mjs) in a phone, on the deck's light theme,
+  with a smooth camera that zooms to where things happen (from the scene's cues), and time remapped per the edit list.
+  Pure function of t: window.__seek(t) draws frame t; edit.mjs renders every frame to MP4.
+  Open with ?clip=<name> to preview (←/→ step, space play).
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #FDFCFF; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+    background: radial-gradient(1100px 900px at 12% 8%, rgba(205, 185, 255, .55), rgba(205, 185, 255, 0) 70%),
+                radial-gradient(1000px 800px at 92% 96%, rgba(246, 201, 228, .5), rgba(246, 201, 228, 0) 70%),
+                radial-gradient(900px 700px at 80% 10%, rgba(191, 211, 255, .38), rgba(191, 211, 255, 0) 70%), #FBF9FF; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #shadow { position: absolute; width: 560px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(52, 32, 110, .28), rgba(52, 32, 110, 0));
+    filter: blur(8px); }
+  #phone { position: absolute; border-radius: 74px; padding: 14px;
+    background: linear-gradient(145deg, #3A3542 0%, #17151C 28%, #0D0C11 70%, #2A2632 100%);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .10), inset 0 0 0 5px #0B0A0E, 0 2px 4px rgba(20, 12, 50, .2), 0 40px 90px -20px rgba(52, 32, 110, .45), 0 18px 40px -18px rgba(20, 10, 60, .35); }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff; }
+  #screen img { position: absolute; left: 0; bottom: 0; width: 100%; }
+  #sbar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 34px 0 44px;
+    font: 600 17px -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif; color: #000; background: var(--sb-bg, #fff); z-index: 1; }
+  #sbar .r { display: flex; align-items: center; gap: 6px; }
+  #sbar .bars { display: flex; gap: 2px; align-items: flex-end; } #sbar .bars i { width: 3px; border-radius: 1px; background: #000; display: block; }
+  #island { position: absolute; left: 50%; top: 13px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 2; }
+  .btn { position: absolute; width: 5px; border-radius: 3px; background: #24212B; }
+  /* chaos clip: the live backend beside the phone */
+  #ops { position: absolute; left: 1010px; top: 196px; width: 780px; display: none; font-family: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace; }
+  #ops .card { background: rgba(255, 255, 255, .92); border-radius: 26px; box-shadow: 0 1px 2px rgba(23, 24, 27, .05), 0 24px 60px -24px rgba(52, 32, 110, .35); overflow: hidden; }
+  #ops .bar { display: flex; align-items: center; gap: 10px; padding: 16px 22px; border-bottom: 1px solid #EEE9F6; font: 600 17px "Segoe UI", system-ui, sans-serif; color: #4E4A5A; }
+  #ops .bar i { width: 12px; height: 12px; border-radius: 50%; background: #E3DDEE; display: block; }
+  #ops .bar span { margin-left: 8px; }
+  #ops .live { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #6650A4; font-weight: 700; letter-spacing: .12em; font-size: 13px; }
+  #ops .live b { width: 9px; height: 9px; border-radius: 50%; background: #2B7530; box-shadow: 0 0 0 4px rgba(43, 117, 48, .15); display: block; }
+  #term { padding: 18px 24px 22px; min-height: 300px; font-size: 19px; line-height: 1.55; color: #3A3546; }
+  #term .cmd { color: #1B1726; font-weight: 600; } #term .cmd em { color: #6650A4; font-style: normal; }
+  #term .out { color: #8B8699; } #term .out.bad { color: #C62828; }
+  #svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  #svc div { background: rgba(255, 255, 255, .92); border-radius: 20px; padding: 16px 18px; box-shadow: 0 16px 40px -22px rgba(52, 32, 110, .35); font: 600 18px "Segoe UI", system-ui, sans-serif; color: #1B1726; }
+  #svc div small { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 15px "Segoe UI", system-ui, sans-serif; color: #4E4A5A; }
+  #svc div small i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #2B7530; }
+  #svc div.down small i { background: #C62828; } #svc div.down { box-shadow: 0 0 0 2px rgba(198, 40, 40, .35), 0 16px 40px -22px rgba(198, 40, 40, .4); }
+  #svc div.busy small i { background: #F9A825; }
+  #fade { position: absolute; inset: 0; background: #FBF9FF; pointer-events: none; }
+  #hud { position: fixed; right: 10px; bottom: 10px; font: 12px ui-monospace, Consolas, monospace; color: #555; background: rgba(255,255,255,.8); padding: 6px 8px; border-radius: 6px; }
+  body.render #hud { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="shadow"></div>
+    <div id="phone"><i class="btn" style="left:-4px;top:190px;height:70px"></i><i class="btn" style="left:-4px;top:280px;height:70px"></i><i class="btn" style="right:-4px;top:240px;height:110px"></i>
+      <div id="screen"><div id="sbar"><span>9:41</span><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.1 1.1a5 5 0 0 0-7 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.1 1.1a8 8 0 0 0-11.4 0z"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" fill-opacity=".4"/></svg></span></div>
+        <img id="frame" alt=""><div id="island"></div></div></div>
+  </div>
+  <div id="ops"><div class="card"><div class="bar"><i></i><i></i><i></i><span>scamguard · docker compose</span><span class="live"><b></b>LIVE BACKEND</span></div><div id="term"></div></div>
+    <div id="svc"><div data-s="impersonation_en">impersonation_en<small><i></i><span>running</span></small></div><div data-s="aggregator">aggregator<small><i></i><span>running</span></small></div><div data-s="bert">bert<small><i></i><span>running</span></small></div></div></div>
+  <div id="fade"></div>
+</div>
+<div id="hud"></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const clipName = q.get("clip");
+const { CLIPS } = await import("./edits.mjs");
+const clip = CLIPS[clipName];
+const meta = await (await fetch(`out/raw/${clip.scene}.cues.json`)).json();
+const FPS_IN = meta.fps, NFRAMES = Math.round(meta.duration * FPS_IN);
+const [CW, CH] = meta.cssSize;                        // phone viewport in CSS px (390 x 844)
+
+// ---- geometry: the phone at rest, centred
+const SB = 50;                                         // status bar above the recording (CSS px of the phone)
+const SCREEN_H = 920, k = SCREEN_H / (CH + SB), SCREEN_W = CW * k, PAD = 14;
+document.getElementById("sbar").style.height = SB * k + "px";
+const PW = SCREEN_W + PAD * 2, PH = SCREEN_H + PAD * 2;
+const PX = 960 - PW / 2 + (clip.offsetX || 0), PY = 540 - PH / 2;
+Object.assign(document.getElementById("phone").style, { left: PX + "px", top: PY + "px", width: PW + "px", height: PH + "px" });
+Object.assign(document.getElementById("shadow").style, { left: 960 - 280 + (clip.offsetX || 0) + "px", top: PY + PH - 40 + "px" });
+/** a point in the recorded screen (CSS px) -> stage coordinates of the phone at rest */
+const toStage = (x, y) => [PX + PAD + x * k, PY + PAD + (y + SB) * k];
+
+// ---- cues: "name" or "name+1.5" -> seconds in the recording
+const cue = (name) => meta.cues.find((c) => c.name === name);
+function at(ref) {
+  if (typeof ref === "number") return ref;
+  const m = /^([a-zA-Z]+)([+-][\d.]+)?$/.exec(ref);
+  if (m[1] === "start") return +(m[2] || 0);
+  if (m[1] === "end") return meta.duration + +(m[2] || 0);
+  const c = cue(m[1]); if (!c) throw new Error("no cue " + m[1]);
+  return c.t + +(m[2] || 0);
+}
+
+// ---- time remap: segments [{from, to, speed}] in recording time -> output time
+const SEG = clip.segments.map((s) => ({ a: at(s.from), b: at(s.to), speed: s.speed || 1 }));
+let acc = 0; for (const s of SEG) { s.o0 = acc; acc += (s.b - s.a) / s.speed; s.o1 = acc; }
+const DURATION = acc;
+function srcTime(t) {
+  for (const s of SEG) if (t <= s.o1) {
+    // ease speed changes: a short smoothstep blend at each segment boundary is implicit in small segments; linear here
+    return s.a + (t - s.o0) * s.speed;
+  }
+  return SEG[SEG.length - 1].b;
+}
+/** recording time -> output time (for camera keys written against cues) */
+function outTime(src) { for (const s of SEG) if (src <= s.b) return s.o0 + Math.max(0, src - s.a) / s.speed; return DURATION; }
+
+// ---- camera keys: [{at: cueRef (recording time), zoom, focus: cue name | [x,y] css px | "phone", hold}]
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function focusPoint(f) {
+  if (!f || f === "phone") return [960 + (clip.offsetX || 0), 540];
+  if (Array.isArray(f)) return toStage(f[0], f[1]);
+  const c = cue(f.split(":")[0]); const r = c?.rect;
+  if (!r) return [960, 540];
+  const part = f.split(":")[1];                         // optional "top" / "bottom" of the rect
+  const y = part === "top" ? r.y + Math.min(r.h, 160) / 2 : part === "bottom" ? r.y + r.h - Math.min(r.h, 160) / 2 : r.y + r.h / 2;
+  return toStage(r.x + r.w / 2, y);
+}
+const KEYS = clip.camera.map((c) => ({ t: outTime(at(c.at)), z: c.zoom, p: focusPoint(c.focus), dur: c.dur ?? 1.1 }));
+function camera(t) {
+  // each key starts a move at its time and arrives `dur` seconds later
+  let z = 1, p = [960 + (clip.offsetX || 0), 540];
+  for (const K of KEYS) {
+    if (t < K.t) break;
+    const e = ease(Math.min(1, (t - K.t) / K.dur));
+    z = z + (K.z - z) * e; p = [p[0] + (K.p[0] - p[0]) * e, p[1] + (K.p[1] - p[1]) * e];
+  }
+  // keep the phone's focus point at the same screen place: zoom about the focus, centred (biased so tall zooms stay framed)
+  const cx = 960 + (clip.offsetX || 0) * (1 / z), cy = 540;
+  return { z, tx: cx - p[0] * z, ty: cy - p[1] * z };
+}
+
+// ---- frames
+const img = document.getElementById("frame"), world = document.getElementById("world"), fade = document.getElementById("fade"), hud = document.getElementById("hud");
+const cache = new Map();
+function load(i) {
+  if (cache.has(i)) return cache.get(i);
+  const p = new Promise((res) => { const im = new Image(); im.onload = () => res(im.src); im.onerror = () => res(null); im.src = `out/frames/${clip.scene}/${String(i + 1).padStart(5, "0")}.jpg`; });
+  cache.set(i, p); if (cache.size > 240) cache.delete(cache.keys().next().value); return p;
+}
+async function draw(t) {
+  const s = srcTime(t), i = Math.max(0, Math.min(NFRAMES - 1, Math.round(s * FPS_IN)));
+  const src = await load(i); if (src) { img.src = src; await img.decode().catch(() => {}); }
+  for (let j = 1; j <= 4; j++) load(Math.min(NFRAMES - 1, i + j * Math.max(1, Math.round((SEG.find((g) => t <= g.o1)?.speed || 1)))));
+  drawOps(s);
+  const c = camera(t);
+  world.style.transform = `translate(${c.tx}px,${c.ty}px) scale(${c.z})`;
+  // gentle fades at the loop point so the clip loops cleanly on the slide
+  const f = Math.max(0, 1 - t / .35, 1 - (DURATION - t) / .35);
+  fade.style.opacity = Math.min(1, f).toFixed(3);
+  hud.textContent = `${clipName}  t ${t.toFixed(2)}/${DURATION.toFixed(2)}  src ${s.toFixed(2)}  zoom ${c.z.toFixed(2)}`;
+}
+
+// ---- chaos clips: replay the real commands and their output beside the phone, at the times they ran
+const ops = document.getElementById("ops"), term = document.getElementById("term");
+const SH = meta.cues.filter((c) => c.name === "sh" && !/ps /.test(c.cmd));
+if (clip.terminal) ops.style.display = "block";
+const esc = (x) => String(x).replace(/[&<>]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]));
+function drawOps(s) {
+  if (!clip.terminal) return;
+  let h = "";
+  for (const c of SH) {
+    if (s < c.t) break;
+    const typed = Math.min(c.cmd.length, Math.floor((s - c.t) / .022));
+    h += `<div class="cmd"><em>$</em> ${esc(c.cmd.slice(0, typed))}</div>`;
+    if (s >= c.done) for (const l of c.out.filter(Boolean).slice(-2)) h += `<div class="out${/kill|stop/i.test(c.cmd) ? " bad" : ""}">${esc(l.replace(/^\s*Container\s+/, "container "))}</div>`;
+  }
+  term.innerHTML = h;
+  const state = { impersonation_en: "up", aggregator: "up", bert: "up" };
+  for (const c of SH) {
+    if (s < c.t) break;
+    if (/kill impersonation_en/.test(c.cmd) && s >= c.done) state.impersonation_en = "down";
+    if (/kill bert/.test(c.cmd) && s >= c.done) state.bert = "down";
+    if (/restart aggregator/.test(c.cmd)) state.aggregator = s < c.done ? "busy" : "up";
+    if (/start impersonation_en bert/.test(c.cmd) && s >= c.done) { state.impersonation_en = "up"; state.bert = "up"; }
+  }
+  for (const d of document.querySelectorAll("#svc div")) {
+    const v = state[d.dataset.s]; d.className = v === "down" ? "down" : v === "busy" ? "busy" : "";
+    d.querySelector("span").textContent = v === "down" ? "killed" : v === "busy" ? "restarting…" : "running";
+  }
+}
+
+window.__duration = DURATION;
+window.__seek = async (t) => { await draw(t); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
+if (q.has("render")) document.body.classList.add("render");
+else {
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById("stage").style.transform = `scale(${s})`; };
+  fit(); addEventListener("resize", fit);
+  let t = 0, playing = false, last = 0;
+  const loop = async (now) => { if (playing) { t = (t + (now - last) / 1000) % DURATION; last = now; await draw(t); requestAnimationFrame(loop); } };
+  addEventListener("keydown", (e) => {
+    if (e.key === " ") { playing = !playing; last = performance.now(); requestAnimationFrame(loop); }
+    if (e.key === "ArrowRight") { t = Math.min(DURATION, t + .5); draw(t); }
+    if (e.key === "ArrowLeft") { t = Math.max(0, t - .5); draw(t); }
+  });
+  const T = parseFloat(q.get("t")); t = Number.isFinite(T) ? T : 0; draw(t);
+}
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+ "scene": "chaos",
+ "fps": 60,
+ "size": [
+  780,
+  1688
+ ],
+ "cssSize": [
+  390,
+  844
+ ],
+ "duration": 32.609,
+ "frames": 246,
+ "longestGap": 5.1,
+ "failed": null,
+ "cues": [
+  {
+   "name": "sh",
+   "t": 0,
+   "done": 0.678,
+   "cmd": "docker compose ps impersonation_en aggregator bert",
+   "out": [
+    "no such service: {{.State}}'"
+   ],
+   "ok": false
+  },
+  {
+   "name": "ringing",
+   "t": 1.885,
+   "rect": null
+  },
+  {
+   "name": "tap",
+   "sel": "[data-id=\"answer\"]",
+   "t": 1.894,
+   "x": 267.65625,
+   "y": 740.40625,
+   "rect": {
+    "x": 231.65625,
+    "y": 704.40625,
+    "w": 72,
+    "h": 72
+   }
+  },
+  {
+   "name": "answered",
+   "t": 2.234,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 160.78125
+   }
+  },
+  {
+   "name": "firstSign",
+   "t": 3.689,
+   "rect": {
+    "x": 37,
+    "y": 150.578125,
+    "w": 316,
+    "h": 31.390625
+   }
+  },
+  {
+   "name": "sh",
+   "t": 4.897,
+   "done": 6.184,
+   "cmd": "docker compose kill impersonation_en",
+   "out": [
+    "Container scamguard-impersonation_en-1  Killing",
+    "Container scamguard-impersonation_en-1  Killed"
+   ],
+   "ok": true
+  },
+  {
+   "name": "killedDetector",
+   "t": 6.184,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 271.34375
+   }
+  },
+  {
+   "name": "sh",
+   "t": 9.693,
+   "done": 11.029,
+   "cmd": "docker compose restart aggregator",
+   "out": [
+    "Container scamguard-aggregator-1  Restarting",
+    "Container scamguard-aggregator-1  Started"
+   ],
+   "ok": true
+  },
+  {
+   "name": "restartedAggregator",
+   "t": 11.029,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 271.34375
+   }
+  },
+  {
+   "name": "sh",
+   "t": 14.539,
+   "done": 15.575,
+   "cmd": "docker compose kill bert",
+   "out": [
+    "Container scamguard-bert-1  Killing",
+    "Container scamguard-bert-1  Killed"
+   ],
+   "ok": true
+  },
+  {
+   "name": "killedBert",
+   "t": 15.576,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 271.34375
+   }
+  },
+  {
+   "name": "sh",
+   "t": 20.586,
+   "done": 21.728,
+   "cmd": "docker compose start impersonation_en bert",
+   "out": [
+    "Container scamguard-bert-1  Starting",
+    "Container scamguard-impersonation_en-1  Starting",
+    "Container scamguard-bert-1  Started",
+    "Container scamguard-impersonation_en-1  Started"
+   ],
+   "ok": true
+  },
+  {
+   "name": "restored",
+   "t": 21.729,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 271.34375
+   }
+  },
+  {
+   "name": "verdict",
+   "t": 29.283,
+   "rect": {
+    "x": 9.75,
+    "y": 21.100006103515625,
+    "w": 370.5,
+    "h": 801.800048828125
+   }
+  }
+ ]
+}

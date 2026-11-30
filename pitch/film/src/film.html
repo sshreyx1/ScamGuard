@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Longest Two Seconds · ScamGuard</title>
+<!--
+  ScamGuard · "The Longest Two Seconds" (30 s)
+  One self-contained file: inline SVG, CSS and JavaScript, audio synthesised with Web Audio, the dialogue embedded as
+  base64 (build.mjs inlines audio/voice.wav). Everything on screen is a pure function of one master time t (render(t)),
+  so playback, the ?t= still and the frame-by-frame video render (render.mjs) always match.
+  Keys: Space play/pause · R replay · D developer timestamp overlay. URL: ?t=12.5 shows a still · ?render for the renderer.
+-->
+<style>
+:root {
+  --bg: #0F0D13; --glow: #D0BCFF; --purple2: #4F378B; --ink: #F3F0F7; --soft: rgba(243, 240, 247, .62); --red: #FF5A5F;
+  --sans: "Segoe UI Variable Display", "Segoe UI", -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --light: "Segoe UI Variable Display Light", "Segoe UI Light", "Segoe UI", -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: 50% 50%;
+  overflow: hidden; background: var(--bg); }
+body.render #stage { left: 0; top: 0; margin: 0; transform: none !important; }
+
+/* ---------------------------------------------------------------- the world (moved by the camera) */
+#world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#table { position: absolute; left: -1200px; top: -900px; width: 4320px; height: 2880px;
+  background: radial-gradient(ellipse 34% 30% at 50% 52%, #1B1722 0%, #141119 45%, #0F0D13 75%); }
+#spill, #spillRed { position: absolute; left: 160px; top: -120px; width: 1600px; height: 1400px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(208, 188, 255, .30), rgba(124, 92, 214, .12) 45%, rgba(79, 55, 139, 0) 75%); }
+#spillRed { background: radial-gradient(closest-side, rgba(255, 90, 95, .26), rgba(170, 40, 60, .10) 45%, rgba(120, 20, 40, 0) 75%); opacity: 0; }
+
+#rig { position: absolute; left: 960px; top: 470px; width: 0; height: 0; perspective: 2100px; perspective-origin: 0 -260px; }
+#phone { position: absolute; width: 640px; height: 1340px; left: -320px; top: -670px; border-radius: 92px;
+  transform: rotateX(38deg) rotateZ(-9deg); transform-style: preserve-3d;
+  background: linear-gradient(140deg, #2A2631 0%, #17141C 30%, #0C0A10 62%, #221E29 100%);
+  box-shadow: 0 0 0 2px #0A090D, inset 0 0 0 3px rgba(208, 188, 255, .16), inset 3px 0 0 3px rgba(208, 188, 255, .10), 0 60px 120px rgba(0, 0, 0, .7); }
+#screen { position: absolute; left: 20px; top: 20px; width: 600px; height: 1300px; border-radius: 74px; overflow: hidden; background: #120F17; }
+#screen .ui { position: absolute; inset: 0; }
+#screenDark { position: absolute; inset: 0; background: #000; pointer-events: none; }
+#redTint { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 30%, rgba(255, 90, 95, .22), rgba(255, 90, 95, .08) 60%, rgba(255, 90, 95, .04)); }
+#sheen { position: absolute; left: -400px; top: -200px; width: 1400px; height: 1800px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .055) 46%, rgba(255, 255, 255, .02) 52%, transparent 60%); }
+.mk { position: absolute; width: 2px; height: 2px; }
+
+/* the bank-transfer screen: generic, no real bank */
+.sb { position: absolute; left: 0; right: 0; top: 0; height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 22px 56px 0; font: 600 29px var(--sans); }
+.island { position: absolute; left: 50%; top: 20px; width: 196px; height: 56px; margin-left: -98px; border-radius: 30px; background: #000; }
+.bars { display: flex; gap: 10px; align-items: center; }
+.bars i { display: block; width: 6px; border-radius: 2px; background: var(--ink); }
+.callpill { position: absolute; left: 50%; top: 108px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+  padding: 10px 24px; border-radius: 40px; background: rgba(208, 188, 255, .13); color: #E6DDFF; font: 500 23px var(--sans); white-space: nowrap; }
+.callpill i { width: 12px; height: 12px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+.hdr { position: absolute; left: 48px; right: 48px; top: 196px; display: flex; align-items: center; gap: 22px; font: 600 40px var(--sans); }
+.hdr svg { width: 34px; height: 34px; stroke: var(--ink); fill: none; stroke-width: 2.4; }
+.amt { position: absolute; left: 56px; right: 56px; top: 300px; }
+.amt small { display: block; font: 400 25px var(--sans); color: var(--soft); margin-bottom: 8px; }
+.amt b { display: block; font: 300 88px/1 var(--light); letter-spacing: -.01em; }
+.fields { position: absolute; left: 36px; right: 36px; top: 478px; border-radius: 34px; background: #1C1822; padding: 6px 0; }
+.fld { display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.fld:last-child { border-bottom: 0; }
+.fld .k { width: 140px; font: 400 24px var(--sans); color: var(--soft); }
+.fld .v { font: 500 27px var(--sans); line-height: 1.25; }
+.fld .v small { display: block; font: 400 22px var(--sans); color: var(--soft); }
+.av { width: 58px; height: 58px; border-radius: 50%; background: var(--purple2); color: #EADDFF; display: grid; place-items: center; font: 600 22px var(--sans); flex: none; }
+.go { position: absolute; left: 40px; right: 40px; top: 1068px; height: 116px; border-radius: 58px; background: var(--glow); color: #21005D;
+  display: grid; place-items: center; font: 600 40px var(--sans); box-shadow: 0 10px 40px rgba(208, 188, 255, .28); }
+.fine { position: absolute; left: 0; right: 0; top: 1206px; text-align: center; font: 400 21px var(--sans); color: rgba(243, 240, 247, .45); }
+
+/* ScamGuard's warning card (the first and only red in the film) */
+#card { position: absolute; left: 28px; right: 28px; top: 226px; border-radius: 40px; padding: 34px 36px 32px; opacity: 0;
+  background: linear-gradient(180deg, #221B23, #1A1519); border: 2px solid rgba(255, 90, 95, .55);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .65), 0 0 70px rgba(255, 90, 95, .22); }
+#card .src { display: flex; align-items: center; gap: 12px; font: 500 22px var(--sans); color: var(--soft); }
+#card .src svg { width: 30px; height: 30px; }
+#card .src span:last-child { margin-left: auto; }
+#card .ttl { display: flex; align-items: center; gap: 20px; margin-top: 30px; font: 600 50px var(--sans); letter-spacing: -.01em; }
+#card .ttl .x { width: 58px; height: 58px; border-radius: 50%; background: var(--red); display: grid; place-items: center; flex: none; }
+#card .ttl .x svg { width: 30px; height: 30px; stroke: #fff; stroke-width: 3.4; fill: none; stroke-linecap: round; }
+#card p { margin-top: 18px; max-width: 360px; font: 400 31px/1.35 var(--sans); color: #EDE8F2; }
+#hang { margin-top: 34px; height: 104px; border-radius: 52px; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; gap: 16px;
+  font: 600 37px var(--sans); box-shadow: 0 12px 40px rgba(255, 90, 95, .35); }
+#hang svg { width: 38px; height: 38px; fill: #fff; }
+#card .keep { margin-top: 22px; text-align: center; font: 500 26px var(--sans); color: var(--soft); }
+
+/* the thumb, its reflection in the glass, its shadow */
+svg.layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+
+/* ---------------------------------------------------------------- titles (shots 6 and 7) */
+#titles { position: absolute; inset: 0; pointer-events: none; }
+.line { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font: 300 60px/1 var(--light); letter-spacing: .07em; color: var(--ink); opacity: 0;
+  transform: translateY(-50%); }
+#brand { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; }
+#brand svg { width: 132px; height: 158px; overflow: visible; }
+#wm { margin-top: 30px; font: 400 66px/1 var(--sans); letter-spacing: .03em; opacity: 0; }
+#tag { margin-top: 24px; font: 300 30px/1 var(--light); letter-spacing: .05em; color: var(--soft); opacity: 0; }
+#sub { position: absolute; left: 0; right: 0; bottom: 78px; text-align: center; font: 400 30px var(--sans); color: rgba(255, 255, 255, .88); letter-spacing: .01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8); opacity: 0; }
+
+/* ---------------------------------------------------------------- film finish */
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 55%, rgba(5, 4, 8, .55) 85%, rgba(5, 4, 8, .85) 100%); }
+#grain { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; mix-blend-mode: overlay; opacity: .11; image-rendering: auto; }
+#black { position: absolute; inset: 0; background: #000; pointer-events: none; }
+
+/* ---------------------------------------------------------------- player chrome (not in the rendered video) */
+#ui { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: rgba(0, 0, 0, .35); transition: opacity .4s; }
+#ui.hide { opacity: 0; pointer-events: none; }
+#ui button { display: flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 40px; border: 1px solid rgba(208, 188, 255, .35);
+  background: rgba(20, 17, 26, .8); color: var(--ink); font: 500 20px var(--sans); letter-spacing: .06em; cursor: pointer; backdrop-filter: blur(8px); }
+#ui button svg { width: 18px; height: 18px; fill: var(--glow); }
+#ui p { position: absolute; bottom: 36px; font: 400 14px var(--sans); color: rgba(255, 255, 255, .45); letter-spacing: .08em; }
+#dev { position: fixed; left: 16px; top: 14px; z-index: 11; font: 500 14px/1.5 ui-monospace, Consolas, monospace; color: #9f9; background: rgba(0, 0, 0, .6);
+  padding: 8px 12px; border-radius: 8px; display: none; white-space: pre; }
+#dev.on { display: block; }
+body.render #ui, body.render #dev { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="ScamGuard film: The Longest Two Seconds">
+  <div id="world">
+    <div id="table"></div>
+    <div id="spill"></div><div id="spillRed"></div>
+    <div id="rig">
+      <div id="phone">
+        <div id="screen">
+          <div class="ui" id="bankUi">
+            <div class="island"></div>
+            <div class="sb"><span>9:41</span><span class="bars"><i style="height:12px"></i><i style="height:17px"></i><i style="height:22px"></i><i style="height:27px"></i>
+              <svg width="44" height="24" viewBox="0 0 44 24" style="margin-left:10px"><rect x="1" y="2" width="36" height="20" rx="6" fill="none" stroke="#F3F0F7" stroke-opacity=".5" stroke-width="2"/><rect x="4" y="5" width="26" height="14" rx="3.5" fill="#F3F0F7"/><rect x="39" y="9" width="3" height="6" rx="1.5" fill="#F3F0F7" fill-opacity=".5"/></svg></span></div>
+            <div class="callpill" id="callpill"><i></i><span id="calltxt">On call · Unknown number · 03:12</span></div>
+            <div class="hdr"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Transfer</div>
+            <div class="amt"><small>Amount</small><b>S$12,800.00</b></div>
+            <div class="fields">
+              <div class="fld"><span class="k">To</span><span class="av">TK</span><span class="v">T. Koh<small>Account ending 4021</small></span></div>
+              <div class="fld"><span class="k">From</span><span class="v">Savings ···· 7730<small>Available S$14,206.55</small></span></div>
+              <div class="fld"><span class="k">Reference</span><span class="v">Case 2026-0417</span></div>
+            </div>
+            <div class="go" id="go">Transfer</div>
+            <div class="fine">Transfers are instant and can't be reversed.</div>
+          </div>
+          <div id="redTint"></div>
+          <div id="card">
+            <div class="src"><svg viewBox="0 0 100 120"><path d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="none" stroke="#D0BCFF" stroke-width="8" stroke-linejoin="round"/></svg><span>ScamGuard</span><span>now</span></div>
+            <div class="ttl"><span class="x"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Likely scam</div>
+            <p>This caller is asking for your code.</p>
+            <div id="hang"><svg viewBox="0 0 24 24"><path d="M3.6 14.4c-.5-.5-.5-1.3 0-1.8C5.9 10.3 8.9 9 12 9s6.1 1.3 8.4 3.6c.5.5.5 1.3 0 1.8l-1.7 1.7c-.5.5-1.2.5-1.7.1l-2-1.6c-.3-.3-.5-.7-.4-1.1l.2-1.3c-1.8-.6-3.8-.6-5.6 0l.2 1.3c.1.4-.1.8-.4 1.1l-2 1.6c-.5.4-1.2.4-1.7-.1z"/></svg>Hang up</div>
+            <div class="keep">Keep talking</div>
+          </div>
+          <div id="screenDark"></div>
+          <div id="sheen"></div>
+          <i class="mk" id="mk0" style="left:0;top:0"></i><i class="mk" id="mk1" style="right:0;top:0"></i>
+          <i class="mk" id="mk2" style="right:0;bottom:0"></i><i class="mk" id="mk3" style="left:0;bottom:0"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- the glass: occlusion shadow + reflection of the thumb, clipped to the screen -->
+    <svg class="layer" id="glassSvg" viewBox="0 0 1920 1080">
+      <defs>
+        <clipPath id="screenClip" clipPathUnits="userSpaceOnUse"><polygon id="screenPoly" points="0,0 0,0 0,0"/></clipPath>
+        <radialGradient id="occl"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <filter id="reflF" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values=".55 .2 .35 0 .06  .35 .3 .45 0 .04  .55 .3 .7 0 .12  0 0 0 1 0"/>
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#screenClip)">
+        <ellipse id="occlusion" cx="0" cy="0" rx="150" ry="70" fill="url(#occl)" opacity="0"/>
+        <g id="reflG" filter="url(#reflF)" opacity=".3"><use href="#thumbArt"/></g>
+      </g>
+    </svg>
+
+    <!-- the thumb -->
+    <svg class="layer" id="thumbSvg" viewBox="0 0 1920 1080">
+      <defs>
+        <!-- across the thumb (local y): shadowed far edge, lit top, warm core, screen-lit underside -->
+        <linearGradient id="skinAcross" x1="0" y1="-130" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1C0E15"/>
+          <stop offset=".16" stop-color="#5C3442"/>
+          <stop offset=".36" stop-color="#9A6670"/>
+          <stop offset=".5" stop-color="#B07C80"/>
+          <stop offset=".64" stop-color="#8E5C67"/>
+          <stop offset=".84" stop-color="#4A2A3A"/>
+          <stop offset="1" stop-color="#1A0E17"/>
+        </linearGradient>
+        <!-- along the thumb (local x): falls into darkness away from the screen light -->
+        <linearGradient id="skinAlong" x1="-60" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#000" stop-opacity="0"/>
+          <stop offset=".3" stop-color="#000" stop-opacity=".22"/>
+          <stop offset=".65" stop-color="#000" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".94"/>
+        </linearGradient>
+        <linearGradient id="nailG" x1="0" y1="-70" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#6E4651"/><stop offset=".42" stop-color="#C79AA0"/><stop offset=".78" stop-color="#A8787F"/><stop offset="1" stop-color="#5C3843"/>
+        </linearGradient>
+        <radialGradient id="padLight" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox">
+          <stop offset="0" stop-color="#EDE4FF" stop-opacity=".95"/><stop offset=".45" stop-color="#C9B3FF" stop-opacity=".45"/><stop offset="1" stop-color="#9F86E6" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="warmRim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#FFD9BE" stop-opacity=".95"/><stop offset=".5" stop-color="#FFC8A4" stop-opacity=".45"/><stop offset="1" stop-color="#FFB894" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="thumbClip"><path id="thumbPathClip"/></clipPath>
+        <filter id="skinTex" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="1.15 .9" numOctaves="3" seed="11" result="n"/>
+          <feColorMatrix in="n" type="luminanceToAlpha" result="na"/>
+          <feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="-.10" k4=".04" result="tex"/>
+          <feComposite in="tex" in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="soft4"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="soft10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+        <filter id="soft22" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+
+        <!-- the art, in thumb space: the tip's pad at (0,0), the thumb running along +x -->
+        <g id="thumbArt">
+          <g clip-path="url(#thumbClip)">
+            <g filter="url(#skinTex)">
+              <rect x="-120" y="-200" width="1200" height="400" fill="url(#skinAcross)"/>
+              <!-- creases of the knuckle, mostly lost in the dark -->
+              <g stroke="#3B2025" stroke-opacity=".45" fill="none" stroke-width="3" filter="url(#soft4)">
+                <path d="M520 -96 C 540 -40 545 30 528 104"/><path d="M548 -98 C 566 -30 568 40 552 106"/><path d="M590 -100 C 600 -50 604 20 594 108"/>
+              </g>
+              <!-- nail: seen from above as the thumb reaches down -->
+              <path d="M-6 -50 C -20 -30 -20 4 -6 20 C 40 30 120 30 168 20 C 182 0 182 -40 168 -58 C 120 -70 36 -68 -6 -50Z" fill="url(#nailG)" opacity=".72"/>
+              <path d="M150 -52 C 160 -36 160 4 150 16" stroke="#E9CFD4" stroke-opacity=".35" stroke-width="10" fill="none" filter="url(#soft4)"/>
+              <path d="M-4 -46 C -16 -28 -16 2 -4 16" stroke="#FFF3F6" stroke-opacity=".8" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#soft4)"/>
+              <path d="M10 -58 C 60 -66 120 -64 160 -56" stroke="#FFF1EC" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#soft4)"/>
+              <path d="M168 20 C 182 0 182 -40 168 -58" stroke="#3E2230" stroke-opacity=".55" stroke-width="5" fill="none" filter="url(#soft4)"/>
+            </g>
+            <rect x="-120" y="-200" width="1200" height="400" fill="url(#skinAlong)"/>
+            <!-- a soft specular sheen along the top of the skin -->
+            <path d="M200 -54 C 360 -64 560 -72 820 -82" stroke="#FFE9EE" stroke-opacity=".16" stroke-width="22" fill="none" filter="url(#soft10)"/>
+            <!-- the screen's lavender light bouncing up onto the underside -->
+            <path d="M-40 70 C 80 96 300 108 700 122" stroke="#BBA4FF" stroke-opacity=".5" stroke-width="34" fill="none" filter="url(#soft22)" style="mix-blend-mode:screen"/>
+            <!-- warm highlight along the upper edge of the thumb -->
+            <path d="M-20 -86 C 120 -104 380 -112 860 -122" stroke="url(#warmRim)" stroke-width="16" fill="none" filter="url(#soft10)" opacity=".85"/>
+            <!-- the screen lighting the pad from below: grows as the thumb gets closer -->
+            <ellipse id="padGlow" cx="-20" cy="40" rx="150" ry="95" fill="url(#padLight)" filter="url(#soft22)" opacity=".5" style="mix-blend-mode:screen"/>
+            <ellipse id="padRed" cx="-20" cy="40" rx="150" ry="95" fill="#FF5A5F" filter="url(#soft22)" opacity="0" style="mix-blend-mode:soft-light"/>
+          </g>
+          <!-- thin cool rim where the screen light wraps the silhouette -->
+          <path id="rimPath" fill="none" stroke="#E4D8FF" stroke-width="4" stroke-opacity=".75" filter="url(#soft4)"/>
+        </g>
+      </defs>
+      <g id="thumbG"><use href="#thumbArt"/></g>
+    </svg>
+  </div>
+
+  <div id="sub">Read me the code the bank just sent you.</div>
+
+  <div id="titles">
+    <div class="line" id="l1">Two seconds is all you have.</div>
+    <div class="line" id="l2">ScamGuard uses them.</div>
+    <div id="brand" style="opacity:0">
+      <svg viewBox="0 0 100 120" aria-hidden="true">
+        <defs><linearGradient id="shG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D0BCFF"/><stop offset="1" stop-color="#9C86E0"/></linearGradient></defs>
+        <path id="shield" d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="none" stroke="url(#shG)" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <path id="shieldFill" d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="#4F378B" opacity="0"/>
+        <path id="handset" transform="translate(27 34) scale(1.9)" fill="#EADDFF" opacity="0"
+          d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>
+      </svg>
+      <div id="wm">ScamGuard</div>
+      <div id="tag">Know it's a scam while the call is still on.</div>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+  <canvas id="grain" width="640" height="360"></canvas>
+  <div id="black"></div>
+</div>
+
+<div id="ui"><button id="play" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="playLabel">PLAY</span></button>
+  <p>Sound on · Space play / pause · R replay · D timestamp</p></div>
+<div id="dev"></div>
+
+<script id="voiceData" type="text/plain">__VOICE_BASE64__</script>
+<script>
+"use strict";
+// ============================================================== timeline
+const DUR = 30, FPS = 60;
+const SHOTS = [
+  { n: 1, name: "The setup", a: 0, b: 3 }, { n: 2, name: "The approach", a: 3, b: 10 }, { n: 3, name: "The longest two seconds", a: 10, b: 18 },
+  { n: 4, name: "The interruption", a: 18, b: 21 }, { n: 5, name: "ScamGuard intervenes", a: 21, b: 24 }, { n: 6, name: "The message", a: 24, b: 28 },
+  { n: 7, name: "The brand", a: 28, b: 30 }];
+const VOICE_AT = [4.2, 10.7, 14.15];          // the line, then twice more: slower, lower, further away
+const VOICE_RATE = [1, .86, .70];
+const SUB = [4.15, 7.15];                      // subtitle window (shot 2 only)
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ease = { io: (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, out: (k) => 1 - Math.pow(1 - k, 3), in: (k) => k * k * k,
+  sine: (k) => .5 - .5 * Math.cos(Math.PI * k), outQuint: (k) => 1 - Math.pow(1 - k, 5) };
+/** piecewise keyframes: [[t, v], ...] with an easing per segment */
+function keys(t, list, e = ease.sine) {
+  if (t <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) if (t <= list[i][0]) {
+    const [t0, v0] = list[i - 1], [t1, v1, ee] = list[i]; return lerp(v0, v1, (ee || e)(prog(t, t0, t1)));
+  }
+  return list[list.length - 1][1];
+}
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const shotAt = (t) => SHOTS.find((s) => t < s.b) || SHOTS[SHOTS.length - 1];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]render/.test(location.search);
+
+// ============================================================== elements
+const $ = (id) => document.getElementById(id);
+const stage = $("stage"), world = $("world"), screenDark = $("screenDark"), redTint = $("redTint"), card = $("card"), hang = $("hang"), go = $("go");
+const spill = $("spill"), spillRed = $("spillRed"), thumbG = $("thumbG"), reflG = $("reflG"), occlusion = $("occlusion"), thumbSvg = $("thumbSvg"), glassSvg = $("glassSvg");
+const rig = $("rig"), padGlow = $("padGlow"), padRed = $("padRed"), sub = $("sub"), l1 = $("l1"), l2 = $("l2"), brand = $("brand"), wm = $("wm"), tag = $("tag");
+const shield = $("shield"), shieldFill = $("shieldFill"), handset = $("handset"), black = $("black"), grain = $("grain"), calltxt = $("calltxt"), sheen = $("sheen");
+
+// the thumb's outline in thumb space (tip pad at 0,0, running along +x, about 2 cm wide)
+const THUMB_D = "M 24 -96 C -30 -94 -64 -46 -62 6 C -60 58 -22 98 34 100 C 150 104 260 112 420 118 C 600 124 760 130 980 136 L 980 -150 C 760 -140 600 -132 420 -126 C 260 -120 140 -104 24 -96 Z";
+$("thumbPathClip").setAttribute("d", THUMB_D);
+$("rimPath").setAttribute("d", "M 120 101 C 40 99 -30 82 -56 30 C -66 6 -64 -30 -46 -60");
+const THUMB_ANGLE = -36;                       // the thumb comes in from the top right, pointing down-left at the screen
+
+// measured once, in world coordinates: the Transfer button, Hang up, and the screen's corners
+let M = null, measuring = false;
+function stageK() { return stage.getBoundingClientRect().width / 1920; }
+function centerOf(el) { const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / 1920; return [(r.left + r.width / 2 - s.left) / k, (r.top + r.height / 2 - s.top) / k]; }
+function measure() {
+  measuring = true; render(23.0);
+  const hc = centerOf(hang), hr = hang.getBoundingClientRect(), k = stageK();
+  M = { go: centerOf(go), hang: [hc[0] + hr.width / k * .3, hc[1]], corners: [0, 1, 2, 3].map((i) => centerOf($("mk" + i))) };
+  measuring = false;
+  $("screenPoly").setAttribute("points", M.corners.map((p) => p.join(",")).join(" "));
+}
+
+// ============================================================== the thumb's path
+// h: height above the glass in cm. Contact point moves from Transfer to Hang up in shot 5.
+function thumbState(t) {
+  const G = M.go, H = M.hang;
+  let h, along = 0, cx = G[0] + 4, cy = G[1] + 6;
+  if (t < 3) h = 99;
+  else if (t < 10) { h = keys(t, [[3, 9.5], [6.2, 4.6, ease.out], [10, 3.0, ease.sine]]); along = keys(t, [[3, 520], [7.4, 0, ease.out]]); }
+  else if (t < 18) h = keys(t, [[10, 3.0], [13, 2.05, ease.sine], [15.6, 1.42, ease.sine], [18, 1.08, ease.sine]]);
+  else if (t < 22.35) h = keys(t, [[18, 1.08], [21, 1.0, ease.sine], [22.35, 1.0]]);
+  else {
+    // decision: lift a little, travel to Hang up at normal speed, a light tap, lift
+    const k = ease.io(prog(t, 22.35, 23.15));
+    cx = lerp(G[0] + 4, H[0] + 6, k); cy = lerp(G[1] + 6, H[1] + 8, k);
+    h = keys(t, [[22.35, 1.0], [22.75, 2.1, ease.out], [23.15, 0.9, ease.in], [23.36, 0.05, ease.in], [23.6, 0.7, ease.out], [24, 1.1]]);
+  }
+  return { h, along, cx, cy };
+}
+
+// ============================================================== camera per shot (world point at screen centre, zoom)
+function camera(t) {
+  if (measuring || !M) return { x: 960, y: 540, s: 1, r: 0 };
+  const G = M.go;
+  if (t < 3) return { x: 960, y: lerp(560, 600, ease.io(prog(t, 0, 3))), s: lerp(1.18, 1.34, ease.io(prog(t, 0, 3))), r: 0 };
+  if (t < 10) { const k = ease.sine(prog(t, 3, 10)); return { x: G[0] + lerp(120, 70, k), y: G[1] + lerp(-120, -86, k), s: lerp(2.25, 2.6, k), r: lerp(-1.2, -.6, k) }; }
+  if (t < 18) { const k = ease.sine(prog(t, 10, 18)); return { x: G[0] + lerp(46, 22, k), y: G[1] + lerp(-58, -40, k), s: lerp(2.95, 3.55, k), r: lerp(.2, .7, k) }; }
+  if (t < 21) return { x: G[0] + 20, y: G[1] - 38, s: 3.6, r: .7 };
+  const k = ease.sine(prog(t, 21, 24));
+  return { x: lerp(1000, 994, k), y: lerp(M.hang[1] + 138, M.hang[1] + 128, k), s: lerp(1.3, 1.36, k), r: 0 };
+}
+
+// focus: how blurred the thumb and the screen are (px on the stage), the rack focus of shot 3
+function focus(t) {
+  if (t < 3) return { thumb: 0, screen: lerp(1.2, 0, prog(t, .5, 2.5)) };
+  if (t < 10) { const f = keys(t, [[3, 0], [4.8, 0], [6.4, 1, ease.io], [10, 1]]); return { thumb: lerp(16, 0, f), screen: lerp(0, 7, f) }; }
+  if (t < 18) {
+    const f = keys(t, [[10, 1], [11.6, 1], [12.5, 0, ease.io], [13.7, 0], [14.5, 1, ease.io], [15.5, 1], [16.2, 0, ease.io], [16.9, 0], [17.6, .55, ease.io], [18, .55]]);
+    return { thumb: lerp(12, 0, f), screen: lerp(0, 8, f) };
+  }
+  if (t < 21) return { thumb: .8, screen: 2.6 };
+  return { thumb: 1.4, screen: 0 };
+}
+
+// screen brightness: wakes in shot 1, a faint unstable flicker in shot 3
+function screenLevel(t) {
+  let v = keys(t, [[0, 0], [.35, 0], [2.6, 1, ease.out]]);
+  if (t >= 10 && t < 18 && !reduced) {
+    const r = rng(Math.floor(t * 24) + 77)(); v *= 1 - .025 * r * prog(t, 10, 18);
+    for (const d of [15.18, 16.66, 17.42]) if (t > d && t < d + .07) v *= .9;
+  }
+  return v;
+}
+
+// ============================================================== render(t): everything on screen from one time value
+let lastShot = 0;
+function render(T) {
+  let t = clamp(T, 0, DUR - 1e-6);
+  if (reduced && !measuring) { const s = shotAt(t); t = ({ 1: 2.9, 2: 9.0, 3: 17.0, 4: 20.5, 5: 23.9, 6: t, 7: t })[s.n]; }
+  const sh = shotAt(t);
+  const inFilm = t < 24 || measuring;
+
+  // camera
+  const c = camera(t);
+  world.style.transform = `translate(960px,540px) rotate(${c.r}deg) scale(${c.s}) translate(${-c.x}px,${-c.y}px)`;
+  world.style.opacity = inFilm ? 1 : 0;
+
+  // exposure
+  black.style.opacity = measuring ? 0 : t < 3 ? keys(t, [[0, 1], [.25, 1], [2.4, 0, ease.out]]) : 0;
+
+  // screen + light
+  const lv = measuring ? 1 : screenLevel(t);
+  const red = measuring ? 1 : keys(t, [[21, 0], [21.55, 1, ease.out]]);
+  screenDark.style.opacity = (1 - lv).toFixed(3);
+  spill.style.opacity = (lv * (1 - .75 * red)).toFixed(3);
+  spillRed.style.opacity = (lv * red * .9).toFixed(3);
+  redTint.style.opacity = red.toFixed(3);
+  go.style.opacity = (1 - .5 * red).toFixed(3);
+  go.style.boxShadow = `0 10px 40px rgba(208,188,255,${(.28 * (1 - red)).toFixed(3)})`;
+
+  // ScamGuard's card
+  const ck = measuring ? 1 : ease.outQuint(prog(t, 21.15, 21.85));
+  card.style.opacity = ck.toFixed(3);
+  card.style.transform = `translateY(${(1 - ck) * 46}px) scale(${lerp(.97, 1, ck)})`;
+  const press = keys(t, [[23.22, 0], [23.36, 1, ease.out], [23.62, 0, ease.out]]);
+  hang.style.transform = `scale(${1 - .035 * press})`;
+  hang.style.filter = `brightness(${1 + .18 * press})`;
+
+  // the call timer, and "Call ended" after Hang up
+  const secs = 192 + Math.floor(t);
+  calltxt.textContent = t >= 23.5 && !measuring ? "Call ended" : `On call · Unknown number · ${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+
+  // focus
+  const f = focus(t), s = measuring ? 1 : c.s;
+  rig.style.filter = f.screen > .05 ? `blur(${(f.screen / s).toFixed(2)}px)` : "none";
+  sheen.style.transform = `translateX(${(c.x - 960) * -.12}px)`;
+
+  // the thumb, its reflection and its shadow
+  if (M) {
+    const st = thumbState(t);
+    const vis = t >= 3 && t < 24 && !measuring;
+    const u = [Math.cos(THUMB_ANGLE * Math.PI / 180), Math.sin(THUMB_ANGLE * Math.PI / 180)];   // along the thumb, towards the hand
+    const lift = st.h * 46;                                                       // height above the glass, as seen by the camera
+    const tx = st.cx + u[0] * st.along + lift * .18, ty = st.cy + u[1] * st.along - lift;
+    thumbG.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${THUMB_ANGLE}) scale(${(1 + st.h * .012).toFixed(4)})`);
+    thumbSvg.style.opacity = vis ? 1 : 0;
+    thumbSvg.style.filter = f.thumb > .05 ? `blur(${(f.thumb / s).toFixed(2)}px)` : "none";
+    // reflection: mirrored about the glass, foreshortened, meets the thumb as h -> 0
+    const rx = st.cx + u[0] * st.along * .9 + lift * .1, ry = st.cy + lift * .62 + u[1] * st.along * -.5;
+    reflG.setAttribute("transform", `translate(${rx.toFixed(2)} ${ry.toFixed(2)}) scale(1 -.62) rotate(${THUMB_ANGLE})`);
+    reflG.setAttribute("opacity", (vis ? .34 * lv * (1 - red) : 0).toFixed(3));
+    const near = clamp(1 - st.h / 5.5);
+    occlusion.setAttribute("cx", (st.cx + 30).toFixed(1)); occlusion.setAttribute("cy", (st.cy + 26).toFixed(1));
+    occlusion.setAttribute("rx", (90 + st.h * 34).toFixed(1)); occlusion.setAttribute("ry", (40 + st.h * 14).toFixed(1));
+    occlusion.setAttribute("opacity", (vis ? .62 * near * near : 0).toFixed(3));
+    glassSvg.style.filter = rig.style.filter;
+    padGlow.setAttribute("opacity", (vis ? (.25 + .75 * near) * lv * (1 - .6 * red) : 0).toFixed(3));
+    padRed.setAttribute("opacity", (vis ? .55 * red * (.4 + .6 * near) : 0).toFixed(3));
+  }
+
+  // subtitle (shot 2 only)
+  sub.style.opacity = keys(t, [[SUB[0], 0], [SUB[0] + .35, 1], [SUB[1] - .4, 1], [SUB[1], 0]]).toFixed(3);
+
+  // shot 6: two lines on black
+  l1.style.opacity = keys(t, [[24.35, 0], [24.95, 1, ease.out], [25.85, 1], [26.35, 0, ease.in]]).toFixed(3);
+  l2.style.opacity = keys(t, [[26.5, 0], [27.05, 1, ease.out], [27.6, 1], [27.95, 0, ease.in]]).toFixed(3);
+  l1.style.letterSpacing = `${lerp(.085, .07, ease.out(prog(t, 24.35, 26.3)))}em`;
+  l2.style.letterSpacing = `${lerp(.085, .07, ease.out(prog(t, 26.5, 27.95)))}em`;
+
+  // shot 7: the shield draws, the name and the promise
+  const on7 = t >= 28;
+  brand.style.opacity = on7 ? 1 : 0;
+  shield.setAttribute("stroke-dashoffset", (1 - ease.io(prog(t, 28.02, 28.95))).toFixed(4));
+  shieldFill.setAttribute("opacity", (.55 * ease.out(prog(t, 28.6, 29.3))).toFixed(3));
+  handset.setAttribute("opacity", ease.out(prog(t, 28.7, 29.25)).toFixed(3));
+  wm.style.opacity = ease.out(prog(t, 28.55, 29.15)).toFixed(3);
+  wm.style.transform = `translateY(${(1 - ease.out(prog(t, 28.55, 29.15))) * 10}px)`;
+  tag.style.opacity = ease.out(prog(t, 28.9, 29.45)).toFixed(3);
+
+  // grain: a new seed every frame (static when motion is reduced)
+  drawGrain(reduced ? 1 : Math.floor(t * FPS));
+
+  if (devOn) dev.textContent = `t ${t.toFixed(3)} s   frame ${Math.floor(t * FPS)}\nshot ${sh.n} · ${sh.name}` + (M ? `\nthumb h ${thumbState(t).h.toFixed(2)} cm` : "");
+  lastShot = sh.n;
+}
+
+const g2 = grain.getContext("2d"), gImg = g2.createImageData(640, 360);
+let lastGrain = -1;
+function drawGrain(seed) {
+  if (seed === lastGrain) return; lastGrain = seed;
+  const r = rng(seed * 7919 + 13), d = gImg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() - .5) * 200; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  g2.putImageData(gImg, 0, 0);
+}
+
+// ============================================================== sound (one graph for live playback and the offline render)
+function noiseBuffer(ctx, secs, seed) {
+  const b = ctx.createBuffer(2, Math.floor(ctx.sampleRate * secs), ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const r = rng(seed + ch), d = b.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; }
+  return b;
+}
+function impulse(ctx, secs, decay, seed) {
+  const b = ctx.createBuffer(2, Math.floor(ctx.sampleRate * secs), ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const r = rng(seed + ch * 31), d = b.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / d.length, decay); }
+  return b;
+}
+function heartbeatTimes() {
+  // ~60 BPM, accelerating to ~120 BPM between 0:03 and 0:18; cut at 0:18; calm again after the warning
+  const out = []; let t = .55;
+  while (t < 18) { const bpm = t < 3 ? 60 : 60 * Math.pow(2, (t - 3) / 15); out.push({ t, bpm, amp: keys(t, [[0, .34], [3, .5], [10, .72], [18, 1]]) }); t += 60 / bpm; }
+  t = 21.7;
+  while (t < 27.6) { const bpm = lerp(66, 56, prog(t, 21.7, 27.6)); out.push({ t, bpm, amp: keys(t, [[21.7, .42], [27.6, .05]]), calm: true }); t += 60 / bpm; }
+  return out;
+}
+function buildAudio(ctx, out, T0, voice) {
+  const at = (x) => T0 + x;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -12; comp.knee.value = 8; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .25;
+  const master = ctx.createGain(); master.gain.value = .92; master.connect(comp); comp.connect(out);
+  // everything before the silence goes through `pre`, which is cut hard at 0:18
+  const pre = ctx.createGain(); pre.connect(master);
+  pre.gain.setValueAtTime(1, at(0)); pre.gain.setValueAtTime(1, at(17.985)); pre.gain.linearRampToValueAtTime(0, at(18.0));
+  const verb = ctx.createConvolver(); verb.buffer = impulse(ctx, 2.6, 2.4, 5);
+  const verbOut = ctx.createGain(); verbOut.gain.value = 1; verb.connect(verbOut); verbOut.connect(pre);
+  const verbPost = ctx.createConvolver(); verbPost.buffer = impulse(ctx, 3.2, 2.2, 9); verbPost.connect(master);
+
+  // room tone: low, quiet, disappears through shot 3, returns after the warning
+  const nb = noiseBuffer(ctx, 5, 3);
+  function room(dest, pts) {
+    const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = .3;
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 40;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, at(pts[0][0]));
+    for (const [x, v] of pts) g.gain.linearRampToValueAtTime(v, at(x));
+    src.connect(lp); lp.connect(hp); hp.connect(g); g.connect(dest); src.start(at(pts[0][0])); src.stop(at(pts[pts.length - 1][0] + .05));
+  }
+  room(pre, [[0, 0], [1.8, .05], [10, .045], [17.6, .006], [18, .006]]);
+  room(master, [[21.05, 0], [21.9, .04], [28.6, .035], [29.9, 0]]);
+
+  // heartbeat: layered sine thumps, lub-dub; sub thumps grow through shot 3
+  for (const b of heartbeatTimes()) {
+    const dest = b.calm ? master : pre;
+    const dub = .23 * Math.sqrt(60 / b.bpm);
+    const sub = b.calm ? 0 : keys(b.t, [[10, 0], [18, .75]]);
+    thump(dest, b.t, 62, 38, .17, b.amp * .95);
+    thump(dest, b.t + dub, 54, 34, .2, b.amp * .6);
+    if (sub > 0) thump(dest, b.t, 34, 26, .32, sub * b.amp * .9);
+  }
+  function thump(dest, x, f0, f1, len, amp) {
+    if (x >= 18 && !(dest === master)) return;
+    const o = ctx.createOscillator(); o.type = "sine";
+    o.frequency.setValueAtTime(f0, at(x)); o.frequency.exponentialRampToValueAtTime(f1, at(x + len));
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, at(x)); g.gain.linearRampToValueAtTime(amp * .55, at(x + .012));
+    g.gain.exponentialRampToValueAtTime(.0005, at(x + len)); o.connect(g); g.connect(dest); o.start(at(x)); o.stop(at(x + len + .02));
+    // a soft, felt-not-heard body
+    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.setValueAtTime(f0 * 2.02, at(x)); o2.frequency.exponentialRampToValueAtTime(f1 * 2, at(x + len * .6));
+    const g2 = ctx.createGain(); g2.gain.setValueAtTime(0, at(x)); g2.gain.linearRampToValueAtTime(amp * .08, at(x + .008)); g2.gain.exponentialRampToValueAtTime(.0003, at(x + len * .6));
+    o2.connect(g2); g2.connect(dest); o2.start(at(x)); o2.stop(at(x + len));
+  }
+
+  // the scammer's line: calm on the call, then slower, lower and further away
+  if (voice) VOICE_AT.forEach((x, i) => {
+    const src = ctx.createBufferSource(); src.buffer = voice; src.playbackRate.value = VOICE_RATE[i];
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = i === 0 ? 260 : 180;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = [4200, 2600, 1500][i];
+    const pk = ctx.createBiquadFilter(); pk.type = "peaking"; pk.frequency.value = 1600; pk.gain.value = i === 0 ? 3 : 0; pk.Q.value = .8;
+    const dry = ctx.createGain(); dry.gain.value = [1.0, .62, .38][i];
+    const dl = ctx.createDelay(2); dl.delayTime.value = [.18, .34, .47][i];
+    const fb = ctx.createGain(); fb.gain.value = [.12, .36, .52][i];
+    const dlOut = ctx.createGain(); dlOut.gain.value = [.10, .32, .42][i];
+    const toVerb = ctx.createGain(); toVerb.gain.value = [.10, .38, .7][i];
+    src.connect(hp); hp.connect(pk); pk.connect(lp);
+    lp.connect(dry); dry.connect(pre);
+    lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(dlOut); dlOut.connect(pre);
+    lp.connect(toVerb); toVerb.connect(verb);
+    src.start(at(x));
+  });
+
+  // 0:19 · one soft, clean tone after a second of silence
+  tone(master, 19.0, [[659.25, .16], [987.77, .05], [329.63, .05]], .16, 2.9);
+  // 0:28 · a final low tone resolves the film
+  tone(master, 28.05, [[110, .15], [164.81, .07], [220, .045]], .38, 1.9);
+  function tone(dest, x, parts, attack, len) {
+    for (const [f, a] of parts) {
+      const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, at(x)); g.gain.linearRampToValueAtTime(a, at(x + attack));
+      g.gain.exponentialRampToValueAtTime(.0004, at(x + len)); o.connect(g); g.connect(dest);
+      const s = ctx.createGain(); s.gain.value = .35; g.connect(s); s.connect(verbPost);
+      o.start(at(x)); o.stop(at(x + len + .05));
+    }
+  }
+  // end cleanly at 0:30
+  master.gain.setValueAtTime(.92, at(29.8)); master.gain.linearRampToValueAtTime(0, at(29.98));
+}
+
+function voiceBytes() {
+  const raw = $("voiceData").textContent.trim();
+  if (raw && !raw.startsWith("__")) { const s = atob(raw), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return Promise.resolve(u.buffer); }
+  return fetch("../audio/voice.wav").then((r) => r.arrayBuffer()).catch(() => null);
+}
+async function decodeVoice(ctx) { const b = await voiceBytes(); if (!b) return null; try { return await ctx.decodeAudioData(b.slice(0)); } catch { return null; } }
+
+/** Offline render of the whole soundtrack, as a base64 16-bit stereo WAV (used by render.mjs). */
+async function renderAudio() {
+  const SR = 48000, ctx = new OfflineAudioContext(2, SR * DUR, SR);
+  buildAudio(ctx, ctx.destination, 0, await decodeVoice(ctx));
+  const buf = await ctx.startRendering();
+  const n = buf.length, L = buf.getChannelData(0), R = buf.getChannelData(1), dv = new DataView(new ArrayBuffer(44 + n * 4));
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); dv.setUint32(4, 36 + n * 4, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+  dv.setUint32(24, SR, true); dv.setUint32(28, SR * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 4, true);
+  for (let i = 0, o = 44; i < n; i++, o += 4) { dv.setInt16(o, clamp(L[i], -1, 1) * 32767, true); dv.setInt16(o + 2, clamp(R[i], -1, 1) * 32767, true); }
+  const bytes = new Uint8Array(dv.buffer); let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ============================================================== player
+const dev = $("dev"); let devOn = false;
+let actx = null, T0 = 0, playing = false, raf = 0, pausedAt = 0;
+function fit() { if (document.body.classList.contains("render")) return; const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k})`; }
+async function play(from = 0) {
+  stop(); const ctx = new AudioContext(); actx = ctx;
+  const voice = await decodeVoice(ctx);
+  T0 = ctx.currentTime + .15 - from;
+  buildAudio(ctx, ctx.destination, T0, voice);
+  playing = true; $("ui").classList.add("hide");
+  const loop = () => {
+    const t = ctx.currentTime - T0;
+    render(Math.max(0, t));
+    if (t >= DUR) { playing = false; $("playLabel").textContent = "REPLAY"; $("ui").classList.remove("hide"); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+function stop() { cancelAnimationFrame(raf); playing = false; if (actx) { actx.close(); actx = null; } }
+$("play").addEventListener("click", () => play(0));
+addEventListener("keydown", (e) => {
+  if (e.key === "d" || e.key === "D") { devOn = !devOn; dev.classList.toggle("on", devOn); if (!playing) render(pausedAt); }
+  else if (e.key === "r" || e.key === "R") play(0);
+  else if (e.key === " ") {
+    e.preventDefault();
+    if (playing) { pausedAt = actx.currentTime - T0; stop(); $("playLabel").textContent = "PLAY"; $("ui").classList.remove("hide"); }
+    else play(pausedAt >= DUR ? 0 : 0);   // audio is scheduled from 0:00, so play always starts at the top
+  }
+});
+addEventListener("resize", fit);
+
+// ============================================================== start
+(async function start() {
+  const q = new URLSearchParams(location.search);
+  if (q.has("render")) document.body.classList.add("render");
+  fit();
+  await document.fonts.ready;
+  measure();
+  const still = parseFloat(q.get("t"));
+  render(Number.isFinite(still) ? still : 0);
+  if (Number.isFinite(still)) { $("ui").classList.add("hide"); pausedAt = still; }
+  // for render.mjs
+  window.__seek = (x) => new Promise((res) => { render(x); requestAnimationFrame(() => requestAnimationFrame(res)); });
+  window.__renderAudio = renderAudio;
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

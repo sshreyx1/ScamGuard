@@ -1,0 +1,56 @@
+{
+ "scene": "genuine",
+ "fps": 60,
+ "size": [
+  780,
+  1688
+ ],
+ "cssSize": [
+  390,
+  844
+ ],
+ "duration": 44.704,
+ "frames": 219,
+ "longestGap": 5.549,
+ "failed": null,
+ "cues": [
+  {
+   "name": "ringing",
+   "t": 1.61,
+   "rect": null
+  },
+  {
+   "name": "tap",
+   "sel": "[data-id=\"answer\"]",
+   "t": 1.624,
+   "x": 267.65625,
+   "y": 740.40625,
+   "rect": {
+    "x": 231.65625,
+    "y": 704.40625,
+    "w": 72,
+    "h": 72
+   }
+  },
+  {
+   "name": "answered",
+   "t": 1.971,
+   "rect": {
+    "x": 20,
+    "y": 12,
+    "w": 350,
+    "h": 160.78125
+   }
+  },
+  {
+   "name": "summary",
+   "t": 42.185,
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 844
+   }
+  }
+ ]
+}
