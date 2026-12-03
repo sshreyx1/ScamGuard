@@ -11,7 +11,12 @@
   let cur = 0, step = 0;
 
   // ---------------------------------------------------------------- fit the 1920 x 1080 stage to the window
-  function fit() { if (PRINT) return; const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${k})`; }
+  function fit() {
+    if (PRINT) return;
+    // content stays 1920 x 1080; the stage (background + glow) grows to fill the whole window, so no bars
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080), W = innerWidth / k, H = innerHeight / k;
+    Object.assign(stage.style, { width: W + "px", height: H + "px", margin: `${-H / 2}px 0 0 ${-W / 2}px`, transform: `scale(${k})` });
+  }
   addEventListener("resize", fit); fit();
 
   // ---------------------------------------------------------------- build bits from data attributes
@@ -23,9 +28,74 @@
     r.insertAdjacentHTML("beforeend", [...r.dataset.c].map((c) => `<span class="c"><i class="${c === "y" ? "y" : c === "p" ? "p" : ""}"></i></span>`).join(""));
   }
   for (const s of slides) {
-    const max = Math.max(0, ...$$("[data-step]", s).map((e) => +e.dataset.step));
+    const max = Math.max(0, ...$$("[data-step]", s).map((e) => +e.dataset.step), ...$$("[data-cur-step]", s).map((e) => +e.dataset.curStep));
     s.dataset.steps = s.dataset.steps || String(max);
   }
+
+  // ---------------------------------------------------------------- the demo rail: Set up · Safe call · Scam call (Detect, Warn, Remediate) · Dashboard
+  const RAIL = [["Set up"], ["Safe call"], ["Scam call", "grp"], ["Detect", "sub"], ["Warn", "sub"], ["Remediate", "sub"], ["Dashboard"]];
+  const RAIL_ON = [0, 1, 3, 4, 5, 6];                  // demo 1..6 -> rail item
+  for (const r of $$("[data-rail]")) {
+    const on = RAIL_ON[+r.dataset.rail - 1];
+    r.innerHTML = RAIL.map(([n, k], i) => `<div class="st ${k || ""} ${i === on ? "on" : i < on && k !== "grp" ? "done" : ""} ${k === "grp" && on >= 3 && on <= 5 ? "on-grp" : ""} ${i === RAIL.length - 1 ? "last" : ""}"><i></i>${n}</div>`).join("");
+  }
+
+  // ---------------------------------------------------------------- the animated logo (assets/logo/sglogo.js), live while its slide shows
+  const logos = $$("canvas.logo-c").map((c) => ({ c, slide: c.closest(".slide"), logo: null, t0: 0 }));
+  function logoLoop(now) {
+    for (const L of logos) {
+      if (!L.slide.classList.contains("active")) { L.t0 = 0; continue; }
+      if (!L.logo && window.SGLogo) L.logo = SGLogo.create(L.c, { theme: "light", size: L.c.clientWidth || +L.c.getAttribute("width"), seed: 11 });
+      if (!L.logo) continue;
+      if (!L.t0) L.t0 = now - (+L.c.dataset.skip || 0) * 1000;
+      if (L.c.closest("[data-step]:not(.show)")) { L.t0 = now; continue; }   // wait until its step shows
+      L.logo.draw((now - L.t0) / 1000);
+    }
+    requestAnimationFrame(logoLoop);
+  }
+  requestAnimationFrame(logoLoop);
+
+  // ---------------------------------------------------------------- the architecture walk: one sentence, hop by hop, on each click
+  const ARCH = {
+    caps: ["Follow one caller sentence through the system",
+      "The phone sends one caller sentence over HTTPS to the Ingress",
+      "The gateway fans it out over gRPC, through Envoy, to three detectors at once",
+      "Each detector scores its own warning sign in a few milliseconds",
+      "The scores go to the aggregator, which adds this call's history",
+      "Only if it's unsure or alarmed, the aggregator asks BERT about the last five sentences",
+      "The verdict goes back through the gateway to the phone: 42–91 ms end to end"],
+    paths: [null,
+      [[95, 160], [250, 152], [330, 144], [420, 144]],
+      [[420, 144], [405, 178], [405, 295], [540, 295], [640, 295], [780, 295], [992, 300]],
+      [[992, 300], [860, 280], [992, 280], [1127, 280], [1127, 324], [992, 324], [860, 324], [992, 300]],
+      [[992, 300], [780, 295], [740, 300], [640, 345], [640, 440]],
+      [[640, 440], [740, 440], [885, 440], [885, 440], [740, 450], [640, 440]],
+      [[640, 440], [640, 345], [495, 300], [405, 245], [405, 178], [330, 150], [170, 158], [95, 160]]],
+    lit: [[], ["phones", "ingress"], ["gateway", "envoy", "detectors"], ["detectors"], ["aggregator", "redis"], ["aggregator", "bert"], ["gateway", "ingress", "phones"]],
+  };
+  let archRaf = 0;
+  function archStep(s, n, instant) {
+    const dot = $(".adot", s), cap = $(".archcap", s); if (!dot) return;
+    n = Math.min(n, ARCH.caps.length - 1); cap.querySelector("b").textContent = n || "→"; cap.querySelector("span").textContent = ARCH.caps[n];
+    for (const b of $$(".bx", s)) b.classList.toggle("lit", (ARCH.lit[n] || []).includes(b.dataset.k));
+    cancelAnimationFrame(archRaf);
+    const P = ARCH.paths[n];
+    if (!P) { dot.setAttribute("opacity", 0); return; }
+    const seg = [], lens = []; let total = 0;
+    for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push([P[i - 1], P[i]]); lens.push(l); total += l; }
+    const D = instant ? 1 : Math.max(1600, total * 3.2), t0 = performance.now();
+    const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    dot.setAttribute("opacity", 1);
+    const f = (now) => {
+      let d = ease(Math.min(1, (now - t0) / D)) * total, i = 0;
+      while (i < lens.length - 1 && d > lens[i]) { d -= lens[i]; i++; }
+      const k = lens[i] ? Math.min(1, d / lens[i]) : 1, [a, b] = seg[i] || [P[0], P[0]];
+      dot.setAttribute("cx", a[0] + (b[0] - a[0]) * k); dot.setAttribute("cy", a[1] + (b[1] - a[1]) * k);
+      if (now - t0 < D) archRaf = requestAnimationFrame(f);
+    };
+    archRaf = requestAnimationFrame(f);
+  }
+  function HOOK(s, n, instant) { if (s.classList.contains("s-arch2")) archStep(s, n, instant); }
 
   // ---------------------------------------------------------------- the living glow: where the three lights sit per slide
   const GLOW = {
@@ -54,6 +124,7 @@
     });
     $(".slideno", stage).textContent = li > -1 ? `${String(li + 1).padStart(2, "0")} / ${live.length}` : "backup";
     stage.classList.toggle("chrome-none", s.dataset.chrome === "none");
+    stage.classList.toggle("no-brand", s.hasAttribute("data-nobrand"));
     body.classList.toggle("dark", s.hasAttribute("data-dark"));
     setGlow(s.dataset.glow);
   }
@@ -70,6 +141,8 @@
 
   // ---------------------------------------------------------------- steps
   function applyStep(s, n, instant = false) {
+    for (const e of $$("[data-cur-step]", s)) e.classList.toggle("cur", n === +e.dataset.curStep);
+    HOOK(s, n, instant);
     for (const e of $$("[data-step]", s)) {
       const on = n >= +e.dataset.step;
       if (e.dataset.addclass) e.classList.toggle(e.dataset.addclass, on);
@@ -96,7 +169,7 @@
     const clip = $("video.clip", s);
     if (clip) {
       clip.muted = true; clip.loop = true; try { clip.currentTime = 0; } catch {} clip.play().catch(() => {});
-      const dot = $(".steps .st.on i", s);
+      const dot = $(".steps .st.on i, .rail2 .st.on i", s);
       const loop = () => { if (dot && clip.duration) dot.parentElement.style.setProperty("--p", Math.min(1, clip.currentTime / clip.duration).toFixed(3)); if (dot) dot.style.setProperty("--p", Math.min(1, (clip.currentTime / (clip.duration || 1))).toFixed(3)); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
     }

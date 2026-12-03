@@ -1,0 +1,183 @@
+1
+00:00:06,000 --> 00:00:09,600
+“Read me the code the bank just sent you.”
+
+2
+00:00:24,300 --> 00:00:26,200
+Two seconds is all you have.
+
+3
+00:00:26,400 --> 00:00:28,400
+ScamGuard uses them.
+
+4
+00:00:29,300 --> 00:00:31,700
+Singapore · November 2025
+
+5
+00:00:29,500 --> 00:00:31,700
+A missed call.
+
+6
+00:00:31,700 --> 00:00:34,200
+“MAS staff.”
+
+7
+00:00:32,000 --> 00:00:34,200
+A video call. A work ID. “Share your screen.”
+
+8
+00:00:34,200 --> 00:00:36,200
+Six transfers.
+
+9
+00:00:34,500 --> 00:00:36,200
+“You'll get it all back in four to five days.”
+
+10
+00:00:36,200 --> 00:00:39,000
+S$100,000
+
+11
+00:00:36,800 --> 00:00:39,000
+gone in three days.
+
+12
+00:00:39,000 --> 00:00:41,100
+Nobody hacked him.
+
+13
+00:00:39,600 --> 00:00:41,100
+He was talked into it.
+
+14
+00:00:41,200 --> 00:00:43,600
+S$913 million
+
+15
+00:00:41,700 --> 00:00:43,600
+lost to scams in Singapore in 2025.
+
+16
+00:00:43,600 --> 00:00:46,000
+8 in 10
+
+17
+00:00:43,900 --> 00:00:46,000
+victims sent the money themselves. They were talked into it.
+
+18
+00:00:46,000 --> 00:00:48,100
+The scam doesn't happen in your bank.
+
+19
+00:00:46,600 --> 00:00:48,100
+It happens on the call.
+
+20
+00:00:48,300 --> 00:00:50,100
+What if your phone could hear it too?
+
+21
+00:00:55,920 --> 00:00:58,100
+It listens alongside every call.
+
+22
+00:00:58,200 --> 00:01:03,300
+01 · Safe
+
+23
+00:00:58,320 --> 00:01:03,300
+A real call stays green.
+
+24
+00:00:58,600 --> 00:01:03,300
+“Immigration”, “passport”, “collection”: the same words a scammer uses. It listens for intent, not keywords.
+
+25
+00:01:03,400 --> 00:01:08,500
+02 · Detect
+
+26
+00:01:03,520 --> 00:01:08,500
+It names the trick, as it happens.
+
+27
+00:01:03,800 --> 00:01:08,500
+First sentence: an “officer from the ICA”. Fake official, flagged, with what to check.
+
+28
+00:01:08,600 --> 00:01:14,100
+03 · Warn
+
+29
+00:01:08,720 --> 00:01:14,100
+Two checks agree. Hang up.
+
+30
+00:01:09,000 --> 00:01:14,100
+Full screen, read aloud. One tap to hang up, call family or call the 1799 helpline.
+
+31
+00:01:14,200 --> 00:01:19,000
+04 · After
+
+32
+00:01:14,320 --> 00:01:19,000
+Then it tells you what to do next.
+
+33
+00:01:14,600 --> 00:01:19,000
+Report to ScamShield with the summary ready, and see the exact sentences that set it off.
+
+34
+00:01:19,200 --> 00:01:21,900
+Made for everyone who picks up the phone.
+
+35
+00:01:19,600 --> 00:01:21,900
+English + 中文 · Cloud · Hybrid · On-device: you choose · Set it up for someone you love
+
+36
+00:01:22,100 --> 00:01:25,100
+Under the hood · Cloud-native
+
+37
+00:01:22,300 --> 00:01:25,100
+A warning is useless after two seconds.
+
+38
+00:01:25,300 --> 00:01:31,100
+One sentence. Six detectors. One verdict.
+
+39
+00:01:31,300 --> 00:01:32,800
+33 pods on Kubernetes. CPU only.
+
+40
+00:01:32,850 --> 00:01:36,100
+We killed them mid-call.
+
+41
+00:01:34,000 --> 00:01:36,100
+It kept answering. 0 failed requests.
+
+42
+00:01:36,300 --> 00:01:39,100
+It keeps learning, without collecting your calls.
+
+43
+00:01:39,400 --> 00:01:44,400
+Winner
+
+44
+00:01:39,600 --> 00:01:44,400
+Dell Technologies Innovation Award
+
+45
+00:01:44,700 --> 00:01:47,300
+You can't call back a transfer.
+
+46
+00:01:47,500 --> 00:01:49,900
+But you can hang up before it happens.

@@ -1,4 +1,13 @@
-# "The Longest Two Seconds" (30 s opening film)
+# "The Longest Two Seconds" (opening film)
+
+**In the deck now:** the team's 34-second film (`source/longest-two-seconds-v2.mp4`) with a new ending. After
+"ScamGuard uses them." the screen blooms from black into the deck's own background and the ScamGuard logo
+(`../deck/assets/logo/sglogo.js`, clear-background version) locks in, so the film hands over to slide 2 without a seam.
+Re-make it: `node finish.mjs --deck` (renders `ending.html`, joins it at 28.6 s, keeps the original soundtrack).
+
+The rest of this file describes the earlier synthesised version (`src/film.html`), kept as a fallback.
+
+## Earlier version (30 s, synthesised)
 
 Built from the creative brief: a phone on a dark table, a thumb slowly reaching for **Transfer** while a calm voice says
 *"Read me the code the bank just sent you."*, the heartbeat climbing from 60 to 120 BPM, true silence at 0:18, one soft

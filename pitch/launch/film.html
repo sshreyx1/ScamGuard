@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamGuard · launch film</title>
+<!--
+  The ScamGuard launch film, everything after the team's "Longest Two Seconds" footage (joined by render.mjs at 28.6 s).
+  Every frame is a pure function of t: window.__seek(t). ?ar=45 renders the 4:5 feed version. ?t=12 shows one moment.
+  The music is synthesised by the same page (window.__renderAudio), from the same timeline, so cuts land on hits.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #07061A; color: #fff; font-family: 'Inter', sans-serif; }
+  #bg { position: absolute; inset: 0; }
+  .glow { position: absolute; border-radius: 50%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; }
+  canvas { position: absolute; }
+  #fx { inset: 0; }
+  .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+
+  /* type */
+  .it { position: absolute; will-change: transform, opacity, filter; }
+  .c { left: 0; right: 0; text-align: center; }
+  .mono { font: 500 23px/1 'JetBrains Mono', monospace; letter-spacing: .32em; text-transform: uppercase; color: #A78BFA; }
+  .lt { font-weight: 200; letter-spacing: -.01em; color: #F4F1FF; }
+  .lt em { font-style: normal; color: #B9A2FF; }
+  .big { font: 600 1px/1 'Oswald', sans-serif; letter-spacing: .01em; }
+  .sub { font: 300 34px/1.45 'Inter', sans-serif; color: rgba(236,232,255,.72); }
+  .red { color: #FF4D5E; }
+  .w { display: inline-block; white-space: pre; }
+
+  /* phone */
+  #phone { position: absolute; width: 414px; height: 868px; border-radius: 62px; background: #0D0B16; padding: 12px;
+    box-shadow: 0 0 0 2px #2B2640, 0 0 0 3px #4A4166, 0 60px 120px -30px rgba(0,0,0,.8), 0 0 140px -20px var(--pglow, rgba(124,77,255,.55));
+    transform-origin: 50% 50%; }
+  #phone .scr { position: relative; width: 390px; height: 844px; border-radius: 50px; overflow: hidden; background: #fff; }
+  #phone img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #phone .isl { position: absolute; left: 50%; top: 22px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 2; }
+  #phone .sheen { position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(115deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 32%); pointer-events: none; z-index: 3; }
+  #real { position: absolute; text-transform: uppercase; font: 500 15px/1 'JetBrains Mono', monospace; letter-spacing: .26em; color: rgba(167,139,250,.75); text-align: center; }
+  #real b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px #4ADE80; }
+
+  .pill { display: inline-block; padding: 16px 26px; margin: 8px; border-radius: 40px; font: 400 26px 'Inter'; color: #EDE7FF;
+    background: rgba(124,77,255,.14); box-shadow: inset 0 0 0 1.5px rgba(167,139,250,.45); }
+
+  /* architecture */
+  #arch { position: absolute; overflow: visible; }
+  #arch .nd rect { fill: #110E2A; stroke: rgba(167,139,250,.38); stroke-width: 1.6; }
+  #arch .nd text { font: 400 21px 'Inter'; fill: rgba(240,236,255,.9); text-anchor: middle; }
+  #arch .nd text.s { font: 400 13px 'JetBrains Mono'; fill: rgba(167,139,250,.75); letter-spacing: .08em; }
+  #arch .ln { fill: none; stroke: rgba(167,139,250,.22); stroke-width: 2; }
+  #arch .ln.d { stroke-dasharray: 5 7; }
+  #ms { position: absolute; text-align: center; }
+  #ms b { display: block; font: 600 120px/1 'Oswald'; color: #fff; }
+  #ms span { font: 500 17px 'JetBrains Mono'; letter-spacing: .25em; color: #A78BFA; }
+
+  /* pods */
+  #pods { position: absolute; display: grid; gap: 14px; }
+  #pods i { position: relative; display: block; width: 74px; height: 74px; border-radius: 18px; background: rgba(124,77,255,.16); box-shadow: inset 0 0 0 1.5px rgba(167,139,250,.5); }
+  #pods i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #A78BFA; box-shadow: 0 0 12px #A78BFA; }
+  #pods i.dead { background: rgba(255,77,94,.16); box-shadow: inset 0 0 0 1.5px rgba(255,77,94,.75); }
+  #pods i.dead::after { content: '✕'; width: auto; height: auto; margin: 0; transform: translate(-50%,-50%); background: none; box-shadow: none; color: #FF4D5E; font: 600 24px/1 'Inter'; }
+  #feed { position: absolute; overflow: hidden; }
+  #feed div { display: flex; gap: 18px; align-items: center; height: 46px; font: 400 19px 'JetBrains Mono'; color: rgba(236,232,255,.8); }
+  #feed div i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #22C55E; color: #06210F; font: 700 15px 'Inter'; }
+  #feed div span { color: #A78BFA; margin-left: auto; }
+
+  /* award */
+  #award .rule { width: 120px; height: 2px; margin: 28px auto; background: linear-gradient(90deg, transparent, #A78BFA, transparent); }
+  #names { font: 300 30px/1.5 'Inter'; color: rgba(240,236,255,.88); letter-spacing: .02em; }
+  #names small { display: block; margin-top: 8px; font: 500 16px 'JetBrains Mono'; letter-spacing: .24em; color: #A78BFA; text-transform: uppercase; }
+
+  #logo { position: absolute; }
+  #word { font: 600 96px/1 'Oswald'; letter-spacing: .06em; }
+  #word b { color: #8B5CFF; font-weight: 600; }
+  #tag { font: 500 22px/1 'JetBrains Mono'; letter-spacing: .34em; color: #A78BFA; }
+  #tag i { display: inline-block; width: .55em; height: 1em; vertical-align: -3px; background: #8B5CFF; margin-left: 3px; }
+  #black { position: absolute; inset: 0; background: #000; pointer-events: none; }
+  .a45 #arch .nd text { font-size: 30px; } .a45 #arch .nd text.s { font-size: 18px; }
+  #dbg { position: absolute; left: 10px; top: 10px; font: 14px monospace; color: #0f0; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><i class="glow" id="g1"></i><i class="glow" id="g2"></i></div>
+  <canvas id="fx"></canvas>
+  <div id="items"></div>
+  <div id="phone"><div class="scr"><img id="pA" alt=""><img id="pB" alt=""><div class="sheen"></div></div></div>
+  <div id="real"><b></b>Real app · real backend</div>
+  <svg id="arch"></svg>
+  <div id="ms"><b>0 ms</b><span>median per sentence</span></div>
+  <div id="pods"></div>
+  <div id="feed"></div>
+  <canvas id="logo"></canvas>
+  <div class="vign"></div>
+  <div id="black"></div>
+  <div id="dbg"></div>
+</div>
+<script src="../deck/assets/logo/sglogo.js"></script>
+<script>
+"use strict";
+const Q = new URLSearchParams(location.search);
+const AR45 = Q.get("ar") === "45";
+const W = AR45 ? 1080 : 1920, H = AR45 ? 1350 : 1080;
+const DUR = 87;
+const $ = (s) => document.querySelector(s);
+const stage = $("#stage"); if (AR45) document.body.classList.add("a45"); stage.style.width = W + "px"; stage.style.height = H + "px";
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const win = (t, a, b, fi = .6, fo = .45) => Math.min(eo((t - a) / fi), eo((b - t) / fo));   // 0..1 visibility
+
+/* ------------------------------------------------------------------ the timeline (also drives the music) */
+const TL = {
+  story: 0, scale: 12.6, reveal: 19.6, logo: 21.4, product: 27.0, hood: 53.4, arch: 56.6, pods: 62.6, kill: 64.2,
+  learn: 67.6, award: 70.6, close: 76.0, logo2: 81.4, end: DUR,
+};
+const HITS = [];   // times of visual "hits", filled from the items below; the music puts an impact on each
+
+/* ------------------------------------------------------------------ text items */
+// size: px of the main line at 16:9; 4:5 uses fs45 or a scale
+const S = AR45 ? .8 : 1;
+const items = [];
+function add(o) { if (o.a < 19.6) o.y += H * (AR45 ? .04 : .06); if (o.a > 53.4 && o.a < 56.6) o.y += H * .05; items.push(o); if (o.hit) HITS.push(o.a); return o; }
+const cy = (k) => H * k;
+const pc = AR45 ? { x: W / 2, y: 500, s: .92 } : { x: 600, y: H / 2, s: 1 };      // phone centre and scale
+const capBox = AR45 ? { left: 90, right: 90, top: 965, align: "center" } : { left: 1000, right: 140, top: 0, align: "left" };
+
+// 1 · it's real
+add({ a: .7, b: 3.1, y: cy(.38), mono: "Singapore · November 2025", hit: true });
+add({ a: .9, b: 3.1, y: cy(.47), lt: "A missed call.", fs: 104 });
+add({ a: 3.1, b: 5.6, y: cy(.38), lt: "“MAS staff.”", fs: 104, hit: true });
+add({ a: 3.4, b: 5.6, y: cy(.53), sub: "A video call. A work ID. “Share your screen.”" });
+add({ a: 5.6, b: 7.6, y: cy(.36), lt: "Six transfers.", fs: 104, hit: true });
+add({ a: 5.9, b: 7.6, y: cy(.51), sub: "“You'll get it all back in four to five days.”" });
+add({ a: 7.6, b: 10.4, y: cy(.33), big: "S$100,000", fs: 220, cls: "red", count: [0, 100000, 7.7, 9.3, "S$"], hit: true });
+add({ a: 8.2, b: 10.4, y: cy(.58), lt: "gone in three days.", fs: 64 });
+add({ a: 10.4, b: 12.5, y: cy(.38), lt: "Nobody hacked him.", fs: 92, hit: true });
+add({ a: 11.0, b: 12.5, y: cy(.52), lt: "<em>He was talked into it.</em>", fs: 92 });
+// 2 · the scale
+add({ a: 12.6, b: 15.0, y: cy(.30), big: "S$913 million", fs: 190, count: [0, 913, 12.7, 14.0, "S$", " million"], hit: true });
+add({ a: 13.1, b: 15.0, y: cy(.56), sub: "lost to scams in Singapore in 2025." });
+add({ a: 15.0, b: 17.4, y: cy(.30), big: "8 in 10", fs: 190, hit: true, dots: true });
+add({ a: 15.3, b: 17.4, y: cy(.66), sub: "victims sent the money themselves. They were talked into it." });
+add({ a: 17.4, b: 19.5, y: cy(.38), lt: "The scam doesn't happen in your bank.", fs: 72, hit: true });
+add({ a: 18.0, b: 19.5, y: cy(.50), lt: "<em>It happens on the call.</em>", fs: 72 });
+// 3 · reveal
+add({ a: 19.7, b: 21.5, y: cy(.45), lt: "What if your phone could hear it too?", fs: 76, out: .3 });
+// 4 · product captions
+const PROD = [
+  { a: 27.2, b: 29.5, m: "", l: "It listens alongside<br>every call.", s: "" },
+  { a: 29.6, b: 34.7, m: "01 · Safe", l: "A real call<br>stays green.", s: "“Immigration”, “passport”, “collection”: the same words a scammer uses. It listens for intent, not keywords." },
+  { a: 34.8, b: 39.9, m: "02 · Detect", l: "It names the trick,<br>as it happens.", s: "First sentence: an “officer from the ICA”. Fake official, flagged, with what to check." },
+  { a: 40.0, b: 45.5, m: "03 · Warn", l: "Two checks agree.<br><em>Hang up.</em>", s: "Full screen, read aloud. One tap to hang up, call family or call the 1799 helpline." },
+  { a: 45.6, b: 50.4, m: "04 · After", l: "Then it tells you<br>what to do next.", s: "Report to ScamShield with the summary ready, and see the exact sentences that set it off." },
+];
+for (const p of PROD) {
+  const base = AR45 ? capBox.top : (p.m ? cy(.31) : cy(.40));
+  if (p.m) add({ a: p.a, b: p.b, y: base, mono: p.m, box: 1, hit: true });
+  add({ a: p.a + .12, b: p.b, y: base + (p.m ? 48 : 0), lt: p.l, fs: AR45 ? 60 : 78, box: 1, lh: 1.08, hit: !p.m });
+  if (p.s) add({ a: p.a + .4, b: p.b, y: base + (AR45 ? 200 : 260), sub: p.s, box: 1, fs: AR45 ? 25 : 27 });
+}
+add({ a: 50.6, b: 53.3, y: cy(AR45 ? .27 : .30), lt: "Made for everyone who picks up the phone.", fs: AR45 ? 58 : 70, hit: true });
+add({ a: 51.0, b: 53.3, y: cy(AR45 ? .48 : .50), pills: ["English + 中文", "Cloud · Hybrid · On-device: you choose", "Set it up for someone you love"] });
+// 5 · under the hood
+add({ a: 53.5, b: 56.5, y: cy(.33), mono: "Under the hood · Cloud-native", hit: true });
+add({ a: 53.7, b: 56.5, y: cy(.43), lt: "A warning is useless<br><em>after two seconds.</em>", fs: AR45 ? 76 : 92, lh: 1.1 });
+add({ a: 56.7, b: 62.5, y: AR45 ? cy(.10) : cy(.10), lt: "One sentence. Six detectors. <em>One verdict.</em>", fs: AR45 ? 44 : 56, hit: true });
+add({ a: 62.7, b: 64.2, y: AR45 ? cy(.10) : cy(.12), lt: "33 pods on Kubernetes. <em>CPU only.</em>", fs: AR45 ? 48 : 60, hit: true });
+add({ a: 64.25, b: 67.5, y: AR45 ? cy(.10) : cy(.12), lt: "We killed them mid-call.", fs: AR45 ? 48 : 60, hit: true });
+add({ a: 65.4, b: 67.5, y: AR45 ? cy(.86) : cy(.84), lt: "<em>It kept answering. 0 failed requests.</em>", fs: AR45 ? 40 : 46 });
+add({ a: 67.7, b: 70.5, y: cy(AR45 ? .70 : .74), lt: "It keeps learning,<br><em>without collecting your calls.</em>", fs: AR45 ? 54 : 62, lh: 1.12, hit: true });
+// 6 · award
+add({ a: 70.8, b: 75.8, y: cy(AR45 ? .30 : .26), mono: "Winner", hit: true });
+add({ a: 71.0, b: 75.8, y: cy(AR45 ? .35 : .32), big: "Dell Technologies<br>Innovation Award", fs: AR45 ? 96 : 112, lh: 1.05 });
+add({ a: 71.8, b: 75.8, y: cy(AR45 ? .58 : .62), html: '<div id="names">Mufliha · Rhaylene · Maryam · Mridula · Shreya · Goutham<small>Singapore Institute of Technology · University of Glasgow</small></div>' });
+// 7 · close
+add({ a: 76.1, b: 78.7, y: cy(.44), lt: "You can't call back a transfer.", fs: AR45 ? 62 : 84, hit: true, out: .7 });
+add({ a: 78.9, b: 81.3, y: cy(.44), lt: "But you can hang up <em>before it happens.</em>", fs: AR45 ? 62 : 84, hit: true, out: .7 });
+
+/* build the DOM for every item */
+const box = $("#items");
+for (const o of items) {
+  const e = document.createElement("div"); e.className = "it";
+  const inBox = o.box && !AR45;
+  if (inBox) { e.style.left = capBox.left + "px"; e.style.right = capBox.right + "px"; e.style.textAlign = "left"; }
+  else if (o.box && AR45) { e.style.left = capBox.left + "px"; e.style.right = capBox.right + "px"; e.style.textAlign = "center"; }
+  else e.classList.add("c");
+  if (!o.box && AR45) { e.style.paddingLeft = "70px"; e.style.paddingRight = "70px"; }
+  let inner = "";
+  const words = (s) => s.split(/(<br>|\s+)/).filter((x) => x && !/^\s+$/.test(x)).map((x) => x === "<br>" ? "<br>" : `<span class="w">${x} </span>`).join("");
+  if (o.mono) { e.classList.add("mono"); inner = o.mono; if (AR45) e.style.fontSize = "17px"; }
+  else if (o.lt) { e.classList.add("lt"); e.style.font = `200 ${Math.round(o.fs * (AR45 && !o.box ? .74 : 1))}px/${o.lh || 1.15} Inter`; inner = words(o.lt.replace(/<em>(.*?)<\/em>/g, (m, g) => g.split(" ").map((w) => `<em>${w}</em>`).join(" "))); }
+  else if (o.big) { e.classList.add("big"); if (o.cls) e.classList.add(o.cls); e.style.fontSize = Math.round(o.fs * (AR45 ? .62 : 1)) + "px"; e.style.lineHeight = o.lh || 1; inner = o.big; }
+  else if (o.sub) { e.classList.add("sub"); if (o.fs) e.style.fontSize = o.fs + "px"; if (!o.box) e.style.padding = AR45 ? "0 90px" : "0 300px"; inner = o.sub; }
+  else if (o.pills) { inner = `<div style="max-width:${AR45 ? 900 : 1400}px;margin:0 auto">` + o.pills.map((p) => `<span class="pill">${p}</span>`).join("") + "</div>"; }
+  else if (o.html) inner = o.html;
+  if (o.dots) inner += `<div class="dots" style="display:flex;gap:${AR45 ? 18 : 26}px;justify-content:center;margin-top:${AR45 ? 40 : 54}px">` + Array.from({ length: 10 }, () => `<i style="display:block;width:${AR45 ? 44 : 56}px;height:${AR45 ? 44 : 56}px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(167,139,250,.5)"></i>`).join("") + "</div>";
+  e.innerHTML = inner; e.style.top = o.y + "px"; o.el = e; o.ws = [...e.querySelectorAll(".w")]; o.dotEls = [...e.querySelectorAll(".dots i")];
+  box.appendChild(e);
+}
+function renderItems(t) {
+  for (const o of items) {
+    const on = t > o.a - .05 && t < o.b + .05;
+    o.el.style.display = on ? "" : "none"; if (!on) continue;
+    const out = eo((o.b - t) / (o.out || .45));
+    if (o.ws.length) {
+      o.ws.forEach((w, i) => { const k = eo((t - o.a - i * .055) / .55);
+        w.style.opacity = (k * out).toFixed(3); w.style.transform = `translateY(${(1 - k) * 26}px)`; w.style.filter = `blur(${((1 - k) * 10 + (1 - out) * 6).toFixed(1)}px)`; });
+      o.el.style.opacity = 1;
+    } else {
+      const k = eo((t - o.a) / .6);
+      o.el.style.opacity = (k * out).toFixed(3);
+      o.el.style.transform = `translateY(${(1 - k) * 24}px) scale(${o.big ? lerp(1.06, 1, k) : 1})`;
+      o.el.style.filter = `blur(${((1 - k) * 12 + (1 - out) * 8).toFixed(1)}px)`;
+      o.el.style.letterSpacing = o.mono ? `${lerp(.6, .32, k)}em` : "";
+    }
+    if (o.count) { const [v0, v1, c0, c1, pre, suf = ""] = o.count; const v = Math.round(lerp(v0, v1, eo((t - c0) / (c1 - c0))));
+      o.el.textContent = pre + v.toLocaleString("en-US") + suf; }
+    if (o.dotEls.length) o.dotEls.forEach((d, i) => { const lit = i < 8 && t > o.a + .5 + i * .13;
+      d.style.background = lit ? "#8B5CFF" : "transparent"; d.style.boxShadow = lit ? "0 0 24px rgba(139,92,255,.8), inset 0 0 0 2px #A78BFA" : "inset 0 0 0 2px rgba(167,139,250,.4)"; });
+  }
+}
+
+/* ------------------------------------------------------------------ background: glows + particles */
+const g1 = $("#g1"), g2 = $("#g2"), fx = $("#fx"); fx.width = W; fx.height = H; const fc = fx.getContext("2d");
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const P = Array.from({ length: AR45 ? 150 : 190 }, () => ({ x: rnd() * W, y: rnd() * H, vx: (rnd() - .5) * 8, vy: -4 - rnd() * 10, r: .6 + rnd() * 1.6, p: rnd() * 6.28 }));
+function mix(a, b, k) { return a.map((v, i) => Math.round(lerp(v, b[i], k))); }
+function renderBg(t) {
+  const red = Math.min(eo((t - 43.3) / .25), eo((45.8 - t) / .8));                       // the room turns red at WARN
+  const hood = Math.min(eo((t - TL.hood) / 1.2), eo((TL.award - t) / 1.2));
+  const story = 1 - eo((t - TL.reveal) / 1.5);
+  let c1 = [124, 77, 255], c2 = [56, 70, 200];
+  c1 = mix(c1, [255, 70, 80], story * .0); c1 = mix(c1, [40, 110, 255], hood * .5); c2 = mix(c2, [20, 140, 220], hood * .4);
+  c1 = mix(c1, [255, 50, 70], red); c2 = mix(c2, [190, 30, 60], red);
+  const a1 = .30 + .08 * Math.sin(t * .5) + red * .25 - story * .08, a2 = .22 + .06 * Math.sin(t * .37 + 1);
+  g1.style.left = (W * (.30 + .08 * Math.sin(t * .11))) + "px"; g1.style.top = (H * (.30 + .06 * Math.cos(t * .13))) + "px";
+  g2.style.left = (W * (.75 + .06 * Math.cos(t * .09))) + "px"; g2.style.top = (H * (.72 + .05 * Math.sin(t * .12))) + "px";
+  g1.style.background = `radial-gradient(closest-side, rgba(${c1},${a1.toFixed(3)}), rgba(${c1},0))`;
+  g2.style.background = `radial-gradient(closest-side, rgba(${c2},${a2.toFixed(3)}), rgba(${c2},0))`;
+  fc.clearRect(0, 0, W, H);
+  for (const q of P) {
+    const x = ((q.x + q.vx * t) % W + W) % W, y = ((q.y + q.vy * t) % H + H) % H;
+    const a = (.25 + .35 * Math.sin(q.p + t * 1.3)) * (1 - red * .3);
+    fc.fillStyle = `rgba(${red > .3 ? "255,150,160" : "190,170,255"},${clamp(a).toFixed(3)})`;
+    fc.beginPath(); fc.arc(x, y, q.r, 0, 6.283); fc.fill();
+  }
+  // the call's waveform: a thin line of light through the story section
+  const wv = Math.min(eo((t - .3) / 1), eo((TL.logo + .3 - t) / 1.2));
+  if (wv > .01) {
+    fc.lineWidth = 2; const yy = H * (AR45 ? .80 : .82);
+    for (let k = 0; k < 2; k++) {
+      fc.strokeStyle = k ? `rgba(255,181,71,${(.35 * wv).toFixed(3)})` : `rgba(167,139,250,${(.55 * wv).toFixed(3)})`; fc.beginPath();
+      for (let x = 0; x <= W; x += 6) {
+        const env = Math.exp(-Math.pow((x - W / 2) / (W * .22), 2));
+        const y = yy + env * (18 + 16 * Math.sin(t * 2.1 + k)) * Math.sin(x * .018 + t * (3 + k) + k * 1.7) * Math.sin(x * .0041 + t * .7);
+        x ? fc.lineTo(x, y) : fc.moveTo(x, y);
+      }
+      fc.stroke();
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ phone */
+const phone = $("#phone"), pA = $("#pA"), pB = $("#pB"), real = $("#real");
+const SEG = [   // [start, end, clip, frames]  (frames are 30 fps from the real-app recordings)
+  [27.0, 29.6, "ring", 81], [29.6, 34.8, "safe", 162], [34.8, 40.0, "detect", 162], [40.0, 45.6, "warn", 174], [45.6, 50.6, "after", 150],
+];
+const fsrc = (clip, i) => `frames/${clip}/${String(i).padStart(4, "0")}.jpg`;
+function frameAt(t) {
+  for (const [a, b, clip, n] of SEG) if (t >= a && t < b) return fsrc(clip, clamp(Math.floor((t - a) * 30) + 1, 1, n));
+  const last = SEG[SEG.length - 1]; return t >= last[1] ? fsrc(last[2], last[3]) : fsrc("ring", 1);
+}
+function prevFrameAt(t) {   // the outgoing clip's last frame, for a short cross-fade at each cut
+  for (let i = 1; i < SEG.length; i++) { const [a] = SEG[i]; if (t >= a && t < a + .3) { const p = SEG[i - 1]; return [fsrc(p[2], p[3]), (t - a) / .3]; } }
+  return null;
+}
+const pw = 414, ph = 868;
+function renderPhone(t) {
+  const vis = Math.min(eo((t - TL.product) / .9), eo((51.4 - t) / .7));
+  phone.style.display = real.style.display = vis > .001 ? "" : "none";
+  if (vis <= .001) return [];
+  const loads = [];
+  const want = frameAt(t); if (!pA.src.endsWith(want)) { pA.src = want; loads.push(pA.decode().catch(() => {})); }
+  const pf = prevFrameAt(t);
+  if (pf) { if (!pB.src.endsWith(pf[0])) { pB.src = pf[0]; loads.push(pB.decode().catch(() => {})); } pB.style.opacity = (1 - eo(pf[1])).toFixed(3); pB.style.display = ""; }
+  else pB.style.display = "none";
+  const enter = eo((t - TL.product) / 1.1), leave = eo((t - 50.6) / .8);
+  const ry = lerp(-18, -7, enter) + 4 * Math.sin(t * .35) + leave * 12, rx = 4 + 2 * Math.sin(t * .27);
+  const bob = 8 * Math.sin(t * .8);
+  const s = pc.s * lerp(.92, 1, enter) * lerp(1, .9, leave);
+  phone.style.left = (pc.x - pw / 2) + "px"; phone.style.top = (pc.y - ph / 2 + (1 - enter) * 260 + bob + leave * 40) + "px";
+  phone.style.transform = `perspective(2200px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+  phone.style.opacity = vis.toFixed(3); phone.style.filter = `blur(${((1 - vis) * 10).toFixed(1)}px)`;
+  const red = Math.min(eo((t - 43.3) / .25), eo((45.8 - t) / .8));
+  phone.style.setProperty("--pglow", `rgba(${red > .5 ? "255,60,80" : "124,77,255"},${(.55 + red * .25).toFixed(2)})`);
+  real.style.opacity = (vis * .9).toFixed(3);
+  real.style.left = (pc.x - 300) + "px"; real.style.width = "600px";
+  real.style.top = (AR45 ? pc.y + ph * pc.s / 2 + 30 : pc.y + ph / 2 + 34) + "px";
+  if (!AR45) real.style.top = (H - 62) + "px";
+  return loads;
+}
+
+/* ------------------------------------------------------------------ architecture: one sentence's journey */
+const arch = $("#arch"), ms = $("#ms");
+const AW = 1600, AH = 560;
+const N = {
+  phone: [80, 280, "Phone", "HTTPS"], ingress: [300, 280, "Ingress", "TLS"], gw: [520, 280, "Gateway", "RUST · gRPC"], envoy: [740, 280, "Envoy", "PER-REQUEST LB"],
+  d0: [985, 60, "Urgency", "EN"], d1: [985, 140, "Money / OTP", "EN"], d2: [985, 220, "Fake official", "EN"],
+  d3: [985, 340, "Urgency", "中文"], d4: [985, 420, "Money / OTP", "中文"], d5: [985, 500, "Fake official", "中文"],
+  agg: [1240, 280, "Aggregator", "CALL HISTORY"], bert: [1480, 280, "BERT", "ONLY IF UNSURE"],
+};
+const D = ["d0", "d1", "d2", "d3", "d4", "d5"];
+const seg = (a, b) => [N[a][0], N[a][1], N[b][0], N[b][1]];
+let svg = "";
+const line = (a, b, d) => { const [x1, y1, x2, y2] = seg(a, b); const mx = (x1 + x2) / 2; svg += `<path class="ln${d ? " d" : ""}" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`; };
+line("phone", "ingress"); line("ingress", "gw"); line("gw", "envoy"); D.forEach((d) => { line("envoy", d); line(d, "agg"); }); line("agg", "bert", 1);
+const RET = `M1240 308 C1240 600 80 600 80 308`;
+svg += `<path class="ln d" d="${RET}"/><g id="pk"></g>`;
+for (const [k, [x, y, l, s]] of Object.entries(N)) {
+  const w = (k.startsWith("d") ? 190 : 170) * (AR45 ? 1.18 : 1), hh = AR45 ? 72 : 62;
+  svg += `<g class="nd" id="n-${k}"><rect x="${x - w / 2}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="16"/><text x="${x}" y="${y + (AR45 ? 0 : -2)}">${l}</text><text class="s" x="${x}" y="${y + (AR45 ? 25 : 19)}">${s}</text></g>`;
+}
+arch.setAttribute("viewBox", `0 0 ${AW} ${AH}`); arch.innerHTML = svg;
+const AS = AR45 ? (W - 60) / AW : 1;
+arch.style.width = AW * AS + "px"; arch.style.height = AH * AS + "px";
+arch.style.left = (W - AW * AS) / 2 + "px"; arch.style.top = (AR45 ? 330 : 250) + "px";
+const pk = $("#pk");
+// legs of the journey: [from, to, start, dur]
+const J0 = TL.arch + .9;
+const LEGS = [["phone", "ingress", 0, .55], ["ingress", "gw", .55, .5], ["gw", "envoy", 1.05, .45],
+  ...D.map((d) => ["envoy", d, 1.5, .5]), ...D.map((d) => [d, "agg", 2.2, .5]), ["agg", "bert", 2.9, .45], ["bert", "agg", 3.4, .4]];
+const RET0 = 3.95, RETD = 1.0;
+function bez(x1, y1, x2, y2, k) { const mx = (x1 + x2) / 2; const u = 1 - k;
+  return [u * u * u * x1 + 3 * u * u * k * mx + 3 * u * k * k * mx + k * k * k * x2, u * u * u * y1 + 3 * u * u * k * y1 + 3 * u * k * k * y2 + k * k * k * y2]; }
+const retPath = document.createElementNS("http://www.w3.org/2000/svg", "path"); retPath.setAttribute("d", RET); const retLen = retPath.getTotalLength();
+function renderArch(t) {
+  const vis = Math.min(eo((t - TL.arch) / .7), eo((TL.pods - t) / .5));
+  arch.style.display = ms.style.display = vis > .001 ? "" : "none"; if (vis <= .001) return;
+  arch.style.opacity = ms.style.opacity = vis.toFixed(3);
+  arch.style.transform = `translateY(${(1 - vis) * 20}px)`;
+  const u = t - J0; let dots = "";
+  const lit = new Set();
+  for (const [a, b, s, d] of LEGS) {
+    const k = (u - s) / d;
+    if (k >= 0 && k <= 1) { const [x1, y1, x2, y2] = seg(a, b); const [x, y] = bez(x1, y1, x2, y2, eo(k));
+      dots += `<circle cx="${x}" cy="${y}" r="9" fill="#C4B5FD" style="filter:drop-shadow(0 0 10px #8B5CFF)"/>`; }
+    if (u >= s && u < s + d + .5) lit.add(a), lit.add(b);
+  }
+  const rk = (u - RET0) / RETD;
+  if (rk >= 0 && rk <= 1) { const p = retPath.getPointAtLength(retLen * eo(rk)); dots += `<circle cx="${p.x}" cy="${p.y}" r="11" fill="#4ADE80" style="filter:drop-shadow(0 0 12px #22C55E)"/>`; }
+  if (u >= RET0 + RETD - .1) lit.add("phone");
+  pk.innerHTML = dots;
+  for (const k of Object.keys(N)) { const g = document.getElementById("n-" + k), r = g.firstChild, on = lit.has(k);
+    const green = k === "phone" && u >= RET0 + RETD - .1;
+    r.style.fill = on ? (green ? "rgba(34,197,94,.22)" : "rgba(124,77,255,.30)") : ""; r.style.stroke = on ? (green ? "#4ADE80" : "#A78BFA") : "";
+    r.style.filter = on ? `drop-shadow(0 0 14px ${green ? "#22C55E" : "#8B5CFF"})` : ""; }
+  // the clock: real time is ~41 ms median; the walk is slowed right down
+  const v = Math.round(41 * clamp(u / (RET0 + RETD)));
+  ms.firstChild.textContent = (u < 0 ? 0 : v) + " ms";
+  ms.lastChild.textContent = u >= RET0 + RETD ? "median per sentence · budget 2,000 ms" : "slowed down to watch";
+  ms.style.left = 0; ms.style.right = 0; ms.style.top = (AR45 ? 330 + AH * AS + 60 : 250 + AH + 70) + "px";
+  if (!AR45) { ms.style.top = (250 + AH + 40) + "px"; ms.firstChild.style.fontSize = "96px"; }
+}
+
+/* ------------------------------------------------------------------ pods: 33 of them, some killed mid-call */
+const pods = $("#pods"), feed = $("#feed");
+const COLS = AR45 ? 11 : 11; pods.style.gridTemplateColumns = `repeat(${COLS}, ${AR45 ? 64 : 74}px)`;
+pods.innerHTML = Array.from({ length: 33 }, () => "<i></i>").join("");
+const podEls = [...pods.children];
+const KILL = [2, 9, 15, 21, 27];
+const gridW = COLS * (AR45 ? 64 : 74) + (COLS - 1) * 14;
+if (AR45) { pods.style.left = (W - gridW) / 2 + "px"; pods.style.top = "300px"; feed.style.left = "150px"; feed.style.right = "150px"; feed.style.top = "620px"; feed.style.height = "460px"; }
+else { pods.style.left = "120px"; pods.style.top = "400px"; feed.style.left = "1200px"; feed.style.width = "600px"; feed.style.top = "330px"; feed.style.height = "520px"; }
+function renderPods(t) {
+  const vis = Math.min(eo((t - TL.pods) / .6), eo((TL.learn - t) / .5));
+  pods.style.display = feed.style.display = vis > .001 ? "" : "none"; if (vis <= .001) return;
+  pods.style.opacity = feed.style.opacity = vis.toFixed(3);
+  podEls.forEach((p, i) => {
+    const k = eo((t - TL.pods - i * .025) / .4);
+    const kill = KILL.indexOf(i), dead = kill >= 0 && t > TL.kill + .2 + kill * .18 && t < TL.kill + 2.3 + kill * .12;
+    p.className = dead ? "dead" : ""; p.style.opacity = k.toFixed(3); p.style.transform = `scale(${lerp(.6, 1, k) * (dead ? 1 + .1 * Math.sin(t * 20) * eo((TL.kill + .6 + kill * .18 - t) / .4) : 1)})`;
+  });
+  // verdict feed: never stops, even while pods die
+  const rate = .33, n = Math.max(0, Math.floor((t - TL.pods - .3) / rate)), rows = 10, frac = ((t - TL.pods - .3) / rate) % 1;
+  let h = "";
+  for (let i = Math.max(0, n - rows); i <= n; i++) {
+    const ms = 33 + ((i * 37) % 19);
+    h += `<div style="opacity:${i === n ? eo(frac / .5).toFixed(2) : 1}"><i>✓</i>sentence ${String(i + 14).padStart(2, "0")} · verdict<span>${ms} ms</span></div>`;
+  }
+  feed.innerHTML = h; feed.scrollTop = 0;
+  const off = Math.max(0, (Math.min(n, rows) + 1) * 46 - parseFloat(feed.style.height) + 20) + (n >= rows ? eo(frac / .5) * 46 - 46 : 0);
+  [...feed.children].forEach((c) => c.style.transform = `translateY(${-off}px)`);
+}
+
+/* ------------------------------------------------------------------ learning loops (mini) */
+const loopsSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); loopsSvg.id = "loops"; loopsSvg.style.position = "absolute";
+loopsSvg.setAttribute("viewBox", "0 0 1000 420"); stage.insertBefore(loopsSvg, $("#logo"));
+loopsSvg.innerHTML = `<circle cx="300" cy="210" r="150" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" id="lc1"/>
+<circle cx="700" cy="210" r="150" fill="none" stroke="#4ADE80" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" id="lc2"/>
+<circle r="9" fill="#C4B5FD" id="ld1" style="filter:drop-shadow(0 0 10px #8B5CFF)"/><circle r="9" fill="#86EFAC" id="ld2" style="filter:drop-shadow(0 0 10px #22C55E)"/>
+<rect x="420" y="178" width="160" height="64" rx="16" fill="#1A1433" stroke="#E0B25A" stroke-width="2.5"/>
+<text x="500" y="217" text-anchor="middle" style="font:500 20px Inter;fill:#F4E6C8">Release check</text>
+<text x="230" y="215" text-anchor="middle" style="font:500 15px 'JetBrains Mono';letter-spacing:.14em;fill:#C4B5FD">CLOUD</text>
+<text x="770" y="205" text-anchor="middle" style="font:500 15px 'JetBrains Mono';letter-spacing:.14em;fill:#86EFAC">ON THE</text>
+<text x="770" y="227" text-anchor="middle" style="font:500 15px 'JetBrains Mono';letter-spacing:.14em;fill:#86EFAC">PHONE</text>`;
+const LS = AR45 ? .96 : 1.15;
+loopsSvg.style.width = 1000 * LS + "px"; loopsSvg.style.height = 420 * LS + "px"; loopsSvg.style.left = (W - 1000 * LS) / 2 + "px"; loopsSvg.style.top = (AR45 ? 330 : 190) + "px";
+function renderLoops(t) {
+  const vis = Math.min(eo((t - TL.learn) / .6), eo((TL.award - t) / .5));
+  loopsSvg.style.display = vis > .001 ? "" : "none"; if (vis <= .001) return;
+  loopsSvg.style.opacity = vis.toFixed(3);
+  const a = (t - TL.learn) * 1.6;
+  document.getElementById("ld1").setAttribute("cx", 300 + 150 * Math.cos(a)); document.getElementById("ld1").setAttribute("cy", 210 + 150 * Math.sin(a));
+  document.getElementById("ld2").setAttribute("cx", 700 - 150 * Math.cos(a)); document.getElementById("ld2").setAttribute("cy", 210 + 150 * Math.sin(a));
+  document.getElementById("lc1").style.strokeDashoffset = (-t * 18).toFixed(1); document.getElementById("lc2").style.strokeDashoffset = (-t * 18).toFixed(1);
+}
+
+/* ------------------------------------------------------------------ logo (twice: the reveal and the close) */
+const LOGO = AR45 ? 680 : 640;
+const logoC = $("#logo"); const logo = SGLogo.create(logoC, { theme: "dark", size: LOGO, dpr: 1, seed: 11 });
+logoC.style.left = (W - LOGO) / 2 + "px";
+const word = document.createElement("div"), tag = document.createElement("div");
+word.id = "word"; word.className = "it c"; word.innerHTML = "SCAM<b>GUARD</b>"; tag.id = "tag"; tag.className = "it c";
+stage.insertBefore(word, $(".vign")); stage.insertBefore(tag, $(".vign"));
+const LINE = "MAKING EVERY CONVERSATION SAFER.";
+function renderLogo(t) {
+  let t0 = null, out = 1;
+  if (t > TL.logo - .1 && t < TL.product + .1) { t0 = TL.logo; out = eo((TL.product - .1 - t) / .7); }
+  if (t > TL.logo2 - .1) { t0 = TL.logo2; out = 1; }
+  const on = t0 !== null;
+  logoC.style.display = word.style.display = tag.style.display = on ? "" : "none"; if (!on) return;
+  const top = AR45 ? 260 : 40;
+  logoC.style.top = top + "px";
+  logoC.style.opacity = out.toFixed(3);
+  logo.draw(Math.max(0, t - t0));
+  const w = eo((t - t0 - 2.2) / .8);
+  word.style.top = (top + LOGO * .74) + "px"; word.style.fontSize = (AR45 ? 88 : 96) + "px";
+  word.style.opacity = (w * out).toFixed(3); word.style.transform = `translateY(${(1 - w) * 18}px)`; word.style.letterSpacing = `${lerp(.2, .06, w)}em`;
+  tag.style.top = (top + LOGO * .74 + 132) + "px"; tag.style.opacity = out.toFixed(3); if (AR45) tag.style.fontSize = "19px";
+  const n = clamp(Math.floor((t - t0 - 2.7) / .034), 0, LINE.length);
+  tag.innerHTML = t < t0 + 2.65 ? "" : LINE.slice(0, n) + (Math.floor(t * 2) % 2 === 0 || n < LINE.length ? "<i></i>" : "<i style='opacity:0'></i>");
+}
+
+/* ------------------------------------------------------------------ frame */
+const black = $("#black");
+function render(t) {
+  renderBg(t); renderItems(t); renderArch(t); renderPods(t); renderLoops(t); renderLogo(t);
+  const loads = renderPhone(t);
+  // open from the film's black; fade out at the very end
+  black.style.opacity = Math.max(1 - eo(t / 1.0), eo((t - (DUR - 1.2)) / 1.0)).toFixed(3);
+  if (Q.has("dbg")) $("#dbg").textContent = t.toFixed(2);
+  return loads;
+}
+window.__duration = DUR; window.__W = W; window.__H = H; window.__TL = TL; window.__HITS = HITS;
+window.__items = () => items.map((o) => ({ a: o.a, b: o.b, text: (o.mono || o.lt || o.big || o.sub || (o.pills || []).join(" · ") || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "") }));
+window.__seek = async (t) => { await Promise.all(render(t)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); };
+document.fonts.ready.then(async () => {
+  // warm every phone frame so seeking never waits on disk
+  await Promise.all(SEG.flatMap(([, , clip, n]) => Array.from({ length: n }, (_, i) => { const im = new Image(); im.src = fsrc(clip, i + 1); return im.decode().catch(() => {}); })));
+  await window.__seek(+(Q.get("t") || 0)); window.__ready = true;
+});
+</script>
+<script src="music.js"></script>
+</body>
+</html>

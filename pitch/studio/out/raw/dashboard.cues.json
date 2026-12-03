@@ -1,0 +1,51 @@
+{
+ "scene": "dashboard",
+ "fps": 60,
+ "size": [
+  780,
+  1688
+ ],
+ "cssSize": [
+  390,
+  844
+ ],
+ "duration": 11.808,
+ "frames": 76,
+ "longestGap": 2.899,
+ "failed": null,
+ "cues": [
+  {
+   "name": "home",
+   "t": 1.204,
+   "rect": null
+  },
+  {
+   "name": "tap",
+   "sel": "[data-id=\"tab.dashboard\"]",
+   "t": 1.215,
+   "x": 195,
+   "y": 805.3046875,
+   "rect": {
+    "x": 136,
+    "y": 774.609375,
+    "w": 118,
+    "h": 61.390625
+   }
+  },
+  {
+   "name": "dashboard",
+   "t": 3.159,
+   "rect": null
+  },
+  {
+   "name": "insights",
+   "t": 7.825,
+   "rect": null
+  },
+  {
+   "name": "end",
+   "t": 11.502,
+   "rect": null
+  }
+ ]
+}

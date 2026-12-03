@@ -4,25 +4,23 @@
 const FAMILY = "demoFamily=" + encodeURIComponent("Mei Ling|91234567");
 
 export const SCENES = {
-  // D1 · a family member sets the phone up for an older parent
+  // D1 · set it up for yourself (the first screen also offers "simpler" and "for someone else")
   setup: {
     url: "./?demoReset=1",
-    async run({ hold, tap, type, until, cue, q }) {
-      await hold(1.4); await cue("who", '[data-screen="setup-who"]');
-      await tap('[data-id="who_family"]'); await hold(.6);
+    async run({ hold, tap, until, cue, q }) {
+      await hold(1.0); await cue("who", ".scroller, .content, main");
+      await hold(1.6);
+      await tap('[data-id="who_me"]'); await hold(.5);
       await tap('[data-id="setupNext"]');
-      await until(q('[data-screen="setup-helper"]')); await hold(.8);
-      await tap('[data-id="text_xlarge"]'); await hold(.6);
+      await until(q('[data-screen="setup-welcome"]')); await hold(1.6); await cue("welcome");
       await tap('[data-id="setupNext"]');
-      await until(q('[data-screen="setup-family"]')); await hold(.6); await cue("family", '[data-screen="setup-family"]');
-      await tap('[data-id="familyName"]'); await type('[data-id="familyName"]', "Mei Ling");
-      await tap('[data-id="familyPhone"]'); await type('[data-id="familyPhone"]', "9123 4567"); await hold(.4);
-      await tap('[data-id="setupFamilyNext"]');
-      await until(q('[data-screen="setup-pin"]')); await hold(.5);
-      await tap('[data-id="pinNew"]'); await type('[data-id="pinNew"]', "2468", 6);
-      await tap('[data-id="pinAgain"]'); await type('[data-id="pinAgain"]', "2468", 6); await hold(.3);
+      await until(q('[data-screen="setup-privacy"]')); await hold(.8); await cue("privacy");
+      await tap('[data-id="privacy_hybrid"]'); await hold(.8);
+      await tap('[data-id="privacy_cloud"]').catch(() => {}); await hold(1.4);
       await tap('[data-id="setupNext"]');
-      await until(q('[data-screen="setup-handover"]')); await cue("handover", '[data-screen="setup-handover"]'); await hold(2.4);
+      await until(q('[data-screen="setup-data"]')); await hold(1.4); await cue("data");
+      await tap('[data-id="setupNext"]');
+      await until(q('[data-screen="setup-done"]')); await cue("done"); await hold(2.2);
     },
   },
 
@@ -56,16 +54,15 @@ export const SCENES = {
     },
   },
 
-  // D6 · the family's view (simple mode, sample week) and the privacy choice
-  family: {
-    url: `./?demoReset=1&demoSkipSetup=1&demoSimple=1&demoLoadSample=1&${FAMILY}&demoPin=off`,
-    async run({ hold, tap, until, cue, scroll, q }) {
-      await hold(1.2); await cue("home", '[data-screen="simpleHome"]');
-      await tap('[data-id="tab.dashboard"]'); await hold(1.4); await cue("dashboard");
-      await scroll(".scroller", 260, 1.4); await hold(1.2);
-      await tap('[data-id="tab.settings"]'); await hold(.9);
-      await tap('[data-id="rowAdvanced"]'); await hold(.9);          // simple mode keeps privacy under Advanced
-      await tap('[data-id="rowPrivacy"]'); await hold(.4); await cue("privacy"); await hold(2.6);
+  // D6 · the dashboard: the week's calls at a glance (standard mode, sample history)
+  dashboard: {
+    url: `./?demoReset=1&demoSkipSetup=1&demoSimple=0&demoLoadSample=1&demoPin=off`,
+    async run({ hold, tap, cue, scroll }) {
+      await hold(1.2); await cue("home");
+      await tap('[data-id="tab.dashboard"]'); await hold(1.6); await cue("dashboard");
+      await hold(1.4);
+      await scroll(".scroller", 320, 1.6); await hold(1.6); await cue("insights");
+      await scroll(".scroller", 320, 1.6); await hold(2.0); await cue("end");
     },
   },
 

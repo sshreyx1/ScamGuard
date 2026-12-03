@@ -47,6 +47,16 @@
   #svc div small i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #2B7530; }
   #svc div.down small i { background: #C62828; } #svc div.down { box-shadow: 0 0 0 2px rgba(198, 40, 40, .35), 0 16px 40px -22px rgba(198, 40, 40, .4); }
   #svc div.busy small i { background: #F9A825; }
+  /* callouts: the phone stays whole on the left; the key moment, magnified, in a card on the right */
+  #co { position: absolute; left: 1010px; width: 780px; opacity: 0; transform-origin: 0 50%; }
+  #co .lab { padding: 0 6px 18px; }
+  #co .lab b { display: block; font: 600 34px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #1B1726; letter-spacing: -.01em; }
+  #co .lab span { display: block; margin-top: 8px; font: 400 23px/1.4 "Segoe UI", system-ui, sans-serif; color: #4E4A5A; }
+  #co .vp { position: relative; overflow: hidden; border-radius: 30px; background: #fff;
+    box-shadow: 0 1px 2px rgba(27,23,38,.06), 0 40px 90px -30px rgba(52,32,110,.45), 0 0 0 1px rgba(102,80,164,.12); }
+  #co .vp img { position: absolute; left: 0; top: 0; }
+  #hl { position: absolute; border: 3px solid #7C4DFF; border-radius: 18px; box-shadow: 0 0 0 6px rgba(124,77,255,.14); opacity: 0; pointer-events: none; }
+  #wire { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: visible; }
   #fade { position: absolute; inset: 0; background: #FBF9FF; pointer-events: none; }
   #hud { position: fixed; right: 10px; bottom: 10px; font: 12px ui-monospace, Consolas, monospace; color: #555; background: rgba(255,255,255,.8); padding: 6px 8px; border-radius: 6px; }
   body.render #hud { display: none; }
@@ -62,7 +72,10 @@
         <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" fill-opacity=".4"/></svg></span></div>
         <img id="frame" alt=""><div id="island"></div></div></div>
   </div>
-  <div id="ops"><div class="card"><div class="bar"><i></i><i></i><i></i><span>scamguard · docker compose</span><span class="live"><b></b>LIVE BACKEND</span></div><div id="term"></div></div>
+  <svg id="wire" viewBox="0 0 1920 1080"><path id="wp" fill="none" stroke="#7C4DFF" stroke-width="2.5" stroke-linecap="round" opacity="0"/><circle id="wd" r="6" fill="#7C4DFF" opacity="0"/></svg>
+  <div id="hl"></div>
+  <div id="co"><div class="lab"><b id="coT"></b><span id="coS"></span></div><div class="vp" id="coV"><img id="coI" alt=""></div></div>
+  <div id="ops"><div class="card"><div class="bar"><i></i><i></i><i></i><span>scamguard · docker compose</span><span class="live"><b></b>LOCAL CLUSTER</span></div><div id="term"></div></div>
     <div id="svc"><div data-s="impersonation_en">impersonation_en<small><i></i><span>running</span></small></div><div data-s="aggregator">aggregator<small><i></i><span>running</span></small></div><div data-s="bert">bert<small><i></i><span>running</span></small></div></div></div>
   <div id="fade"></div>
 </div>
@@ -137,6 +150,34 @@ function camera(t) {
   return { z, tx: cx - p[0] * z, ty: cy - p[1] * z };
 }
 
+// ---- callouts: [{from, to, rect: [x, y, w, h] in screen CSS px, title, sub}]
+const CO = (clip.callouts || []).map((c) => ({ ...c, a: outTime(at(c.from)), b: outTime(at(c.to)) }));
+const coEl = document.getElementById("co"), coT = document.getElementById("coT"), coS = document.getElementById("coS"), coV = document.getElementById("coV"), coI = document.getElementById("coI");
+const hl = document.getElementById("hl"), wp = document.getElementById("wp"), wd = document.getElementById("wd");
+const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+let lastCo = null;
+function drawCallout(t, src) {
+  const c = CO.find((x) => t >= x.a - .05 && t <= x.b + .45);
+  if (!c) { coEl.style.opacity = 0; hl.style.opacity = 0; wp.setAttribute("opacity", 0); wd.setAttribute("opacity", 0); return; }
+  const inK = easeOut((t - c.a) / .55), outK = easeOut((t - c.b) / .4), v = inK * (1 - outK);
+  const [rx, ry, rw, rh] = c.rect, PADC = 10;
+  const VW = 780, s = Math.min(VW / (rw + PADC * 2), 500 / (rh + PADC * 2)), VH = (rh + PADC * 2) * s;
+  if (lastCo !== c) { lastCo = c; coT.textContent = c.title; coS.textContent = c.sub || ""; }
+  const labH = 120, top = Math.round(540 - (VH + labH) / 2);
+  Object.assign(coEl.style, { top: top + "px", opacity: v.toFixed(3), transform: `translateX(${(1 - inK) * 40}px) scale(${.97 + .03 * inK})` });
+  Object.assign(coV.style, { width: VW + "px", height: VH + "px" });
+  coI.src = img.src;
+  Object.assign(coI.style, { width: CW * s + "px", height: CH * s + "px", left: ((VW - (rw + PADC * 2) * s) / 2 - (rx - PADC) * s) + "px", top: (-(ry - PADC) * s) + "px" });
+  // highlight on the phone and a thin line to the card
+  const [hx, hy] = toStage(rx - 4, ry - 4), [hx2, hy2] = toStage(rx + rw + 4, ry + rh + 4);
+  Object.assign(hl.style, { left: hx + "px", top: hy + "px", width: hx2 - hx + "px", height: hy2 - hy + "px", opacity: v.toFixed(3) });
+  const x1 = hx2, y1 = (hy + hy2) / 2, x2 = 1004, y2 = top + labH + VH / 2;
+  const mx = (x1 + x2) / 2;
+  wp.setAttribute("d", `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+  wp.setAttribute("stroke-dasharray", "1000"); wp.setAttribute("stroke-dashoffset", (1000 * (1 - inK)).toFixed(1));
+  wp.setAttribute("opacity", v.toFixed(3)); wd.setAttribute("cx", x1); wd.setAttribute("cy", y1); wd.setAttribute("opacity", v.toFixed(3));
+}
+
 // ---- frames
 const img = document.getElementById("frame"), world = document.getElementById("world"), fade = document.getElementById("fade"), hud = document.getElementById("hud");
 const cache = new Map();
@@ -150,6 +191,7 @@ async function draw(t) {
   const src = await load(i); if (src) { img.src = src; await img.decode().catch(() => {}); }
   for (let j = 1; j <= 4; j++) load(Math.min(NFRAMES - 1, i + j * Math.max(1, Math.round((SEG.find((g) => t <= g.o1)?.speed || 1)))));
   drawOps(s);
+  drawCallout(t, s);
   const c = camera(t);
   world.style.transform = `translate(${c.tx}px,${c.ty}px) scale(${c.z})`;
   // gentle fades at the loop point so the clip loops cleanly on the slide

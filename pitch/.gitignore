@@ -8,3 +8,9 @@ film/out/*.mp4
 studio/out/deck-snaps/
 # rendered clips: the deck keeps its own copies in deck/assets/clips
 studio/out/clips/
+
+launch/frames/
+launch/out/part-*.mp4
+launch/out/stills/
+launch/out/*.log
+launch/out/sheet*.jpg

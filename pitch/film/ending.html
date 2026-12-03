@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamGuard film · light ending</title>
+<!--
+  The new ending of "The Longest Two Seconds": from the black after "ScamGuard uses them." the screen blooms into the
+  deck's own background (slide 2's glows), the caller's waveform locks into the ScamGuard shield, then the name and the
+  line type in. Pure function of t: window.__seek(t). Rendered by render-ending.mjs and joined to the film by finish.mjs.
+-->
+<link rel="stylesheet" href="../deck/assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: #FDFCFF; }
+  .gl { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; }
+  /* the deck's "hero" glow preset (slide 2), so the hand-over is invisible */
+  .g1 { left: -390px; top: -490px; transform: scale(1.1); opacity: .7; background: radial-gradient(closest-side, rgba(205,185,255,.9), rgba(205,185,255,0)); }
+  .g2 { left: 1050px; top: 330px; opacity: .55; background: radial-gradient(closest-side, rgba(246,196,226,.75), rgba(246,196,226,0)); }
+  .g3 { left: 1000px; top: -530px; transform: scale(.8); opacity: .45; background: radial-gradient(closest-side, rgba(191,211,255,.7), rgba(191,211,255,0)); }
+  #logo { position: absolute; left: 580px; top: 40px; width: 760px; height: 760px;
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 290px, transparent 380px); mask-image: radial-gradient(circle at 50% 40%, #000 290px, transparent 380px); }
+  #word { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font: 700 68px/1 'Inter', sans-serif; letter-spacing: .09em; color: #1B1726; }
+  #word b { font-weight: 700; color: #6650A4; }
+  #tag { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font: 500 21px/1 'Cascadia Mono', Consolas, monospace; letter-spacing: .3em; color: #6650A4; }
+  #tag i { display: inline-block; width: .6em; height: 1em; vertical-align: -2px; background: #7C4DFF; margin-left: 2px; }
+  #black { position: absolute; inset: 0; background: #000; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i>
+  <canvas id="logo"></canvas>
+  <div id="word">SCAM<b>GUARD</b></div>
+  <div id="tag"></div>
+  <div id="black"></div>
+</div>
+<script src="../deck/assets/logo/sglogo.js"></script>
+<script>
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const DUR = 5.4, LINE = "MAKING EVERY CONVERSATION SAFER.";
+  const logo = SGLogo.create(document.getElementById("logo"), { theme: "light", size: 760, dpr: 1, seed: 11 });
+  const black = document.getElementById("black"), word = document.getElementById("word"), tag = document.getElementById("tag");
+  function render(t) {
+    // bloom: a soft circle of light opens from the centre of the black frame
+    const k = ease(t / 1.0), r = 20 + k * 1500;
+    black.style.opacity = (1 - ease((t - .55) / .5)).toFixed(3);
+    black.style.webkitMaskImage = black.style.maskImage = `radial-gradient(circle at 50% 42%, transparent ${r * .55}px, #000 ${r}px)`;
+    logo.draw(Math.max(0, t - .15));
+    const w = ease((t - 3.0) / .7);
+    word.style.opacity = w.toFixed(3); word.style.transform = `translateY(${(1 - w) * 14}px)`;
+    const n = clamp(Math.floor((t - 3.5) / .034), 0, LINE.length);
+    tag.innerHTML = t < 3.45 ? "" : LINE.slice(0, n) + (Math.floor(t * 2) % 2 === 0 || n < LINE.length ? "<i></i>" : "<i style='opacity:0'></i>");
+  }
+  window.__seek = (t) => new Promise((res) => { render(t); requestAnimationFrame(() => requestAnimationFrame(res)); });
+  window.__duration = DUR;
+  document.fonts.ready.then(() => { render(+(new URLSearchParams(location.search).get("t") || 0)); window.__ready = true; });
+</script>
+</body>
+</html>

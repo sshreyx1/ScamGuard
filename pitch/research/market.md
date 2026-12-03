@@ -412,3 +412,12 @@ Source: *Guidelines on Shared Responsibility Framework*, MAS and IMDA, issued 24
 - *Caveat:* averted losses accrue to customers. The bank's direct benefit is avoided goodwill payouts, servicing cost and trust. Present this as "pays for itself if it stops five scams a year", not as bank P&L savings.
 
 **SEA expansion headline (context only):** GASA estimates **US$23.6bn** stolen across 6 SEA markets (2024 data, SECONDARY) and **US$136.5bn** across 13 Asian markets (2026, VERIFIED press release). Do not add these into the SG SOM.
+
+## Update (Dec 2026): the family-plan market used in the deck
+
+The deck counts one ScamGuard Family plan per household with someone aged 65+, not "1.5 seniors per plan".
+
+- Resident households, 2020: **1.37 million**; share with at least one member aged 65+: **34.5%** (SingStat Census of Population 2020, Statistical Release 2, https://www.singstat.gov.sg/-/media/files/publications/cop2020/sr2/findings2.pdf). VERIFIED (search result summary).
+- 1,370,000 × 34.5% ≈ **472,700 households** (DERIVED). × S$35.88 a year (S$2.99 × 12) ≈ **S$17.0m a year** (SAM, DERIVED).
+- 30,000 paying families by year 3 ≈ 6.3% of those households (DERIVED, proposed plan).
+- Caveat: 2020 data; the share has risen each census (24.1% in 2010, 29.1% in 2015), so 2026 is likely higher. Smartphone ownership is not applied to households.

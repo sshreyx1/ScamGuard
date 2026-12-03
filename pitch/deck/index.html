@@ -3,93 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScamGuard · CSC3104 Group 15</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z' fill='%236650A4'/%3E%3C/svg%3E">
+<title>ScamGuard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M50 4 L93 28 L93 62 C93 86 74 100 50 108 C26 100 7 86 7 62 L7 28 Z' fill='%23fff' stroke='%234F378B' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M18 56 C26 56 28 38 36 38 S46 74 54 74 S64 40 72 44 S80 56 84 56' fill='none' stroke='%237C4DFF' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="deck2.css">
 </head>
 <body>
-<!-- shared symbols: the logo and a few icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5CD6"/><stop offset="1" stop-color="#4F378B"/></linearGradient>
-    <symbol id="logo" viewBox="0 0 100 120"><path d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="url(#lg)"/>
-      <path transform="translate(27 34) scale(1.9)" fill="#fff" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 112"><path d="M50 4 L93 28 L93 62 C93 86 74 100 50 108 C26 100 7 86 7 62 L7 28 Z" fill="none" stroke="#4F378B" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M18 56 C26 56 28 38 36 38 S46 74 54 74 S64 40 72 44 S80 56 84 56" fill="none" stroke="#7C4DFF" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M22 56 C30 56 32 66 40 64 S50 44 58 48 S70 64 78 56" fill="none" stroke="#A78BFA" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 6v8M12 18.5v.01"/></symbol>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F7A5C"/></marker>
   </defs>
 </svg>
 
 <div id="stage">
   <div class="glow"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
   <div class="glint"></div>
+  <div id="frame">
   <nav class="rail" aria-label="Sections"></nav>
   <div class="slideno"></div>
-  <div class="brand"><svg><use href="#logo"/></svg>ScamGuard</div>
+  <div class="brand"><svg class="mk"><use href="#mark"/></svg>ScamGuard</div>
 
-  <!-- ============================================================ PART 1 · PROBLEM -->
-  <!-- 1 · opening film -->
+  <!-- ================================================================ PART 1 · PROBLEM (P1) -->
   <section class="slide s-open" data-chrome="none" data-dark data-sec="Problem" data-at="0" data-steps="1">
     <video class="full-video" data-film src="assets/clips/opening.mp4" poster="assets/clips/opening-poster.jpg" preload="auto" playsinline></video>
     <div class="hint">Press → to play</div>
-    <aside class="notes">P1 · (Lights low if you can. Press → to play the film: 30 s, with sound. Don't talk over it. It moves to the next slide by itself.)</aside>
+    <aside class="notes">P1 · [0:00] (Lights low if possible. Stand still, facing the screen.) (→) (Plays the 34-second film with sound. Say nothing. It moves to slide 2 by itself. Turn to the audience as the logo appears, and wait a beat.)</aside>
   </section>
 
-  <!-- 2 · hook -->
-  <section class="slide s-hook slow" data-chrome="none" data-sec="Problem" data-glow="hero" data-at="32">
-    <h1 class="title a soft">She was on the phone for 47 minutes. <em>Nobody else was.</em></h1>
-    <p class="who a" style="--d:.5s"><b>Mdm Tan, 68.</b> A call from “the Immigration and Checkpoints Authority”, then “the Chinese police”. By the end she had moved her savings herself, to keep them “safe”.</p>
+  <section class="slide s-hook2 slow" data-chrome="none" data-sec="Problem" data-glow="hero" data-at="34">
+    <h1 class="title a soft">He lost S$100,000<br>in three days. <em class="l2">It started with a missed call.</em></h1>
+    <p class="who a" style="--d:.5s"><b>Mr Zhang, 67.</b> Callers posing as staff of the Monetary Authority of Singapore told him his bank account was compromised, and talked him through every step.</p>
     <div class="legend a fade" style="--d:1s"><span class="sig imp">Fake official</span><span class="sig urg">Rushing you</span><span class="sig money">Money / OTP</span></div>
-    <div class="bubbles">
-      <div class="bub a right" style="--d:.4s">Good afternoon, this is <span class="u imp" style="--ud:1.2s">Officer Lim from the Immigration</span> and Checkpoints Authority.<small><span>Caller</span><b>0:00</b></small></div>
-      <div class="bub a right" style="--d:1.1s">That number was used in a money laundering case, so <span class="u urg wrap" style="--ud:1.9s">a notice has been issued under your name.</span><small><span>“Inspector Zhang”</span><b>0:14</b></small></div>
-      <div class="bub a right" style="--d:1.8s">To clear your name, <span class="u money wrap" style="--ud:2.6s">move all your savings to a safe account.</span> <span class="u urg" style="--ud:3s">Do not tell the bank.</span><small><span>“Inspector Zhang”</span><b>0:39</b></small></div>
+    <div class="case">
+      <div class="ev a right" style="--d:.4s"><i class="dot"></i><div class="card"><small>Day 1 · a missed call</small><p>He calls back. His insurance is “about to expire”, and <span class="u imp wrap" style="--ud:1.2s">MAS will contact him.</span></p></div></div>
+      <div class="ev a right" style="--d:.9s"><i class="dot"></i><div class="card"><small>“MAS staff”</small><p><span class="u imp wrap" style="--ud:1.7s">A work ID on a video call.</span> Download this app, <span class="u urg wrap" style="--ud:2.1s">share your screen, raise your transfer limit.</span></p></div></div>
+      <div class="ev a right" style="--d:1.4s"><i class="dot"></i><div class="card"><small>Six transfers</small><p>The first is S$31,740. <span class="u money wrap" style="--ud:2.6s">“You'll get it all back in four to five days.”</span></p></div></div>
+      <div class="ev loss a pop" data-step="1"><i class="dot"></i><div class="card"><b>Over S$100,000, gone</b><p>He finally called the 1799 ScamShield helpline, and the account was frozen.</p></div></div>
     </div>
-    <div class="sent a pop" data-step="1"><span class="x">✕</span><div><b>0:47 · S$72,229 transferred</b>the average loss to this exact scam, in 2025</div></div>
-    <div class="foot wide" style="left:120px">Mdm Tan is a composite, not a real person. Her calls are our test script <code>scam_en_20</code>; the average loss is for government-official impersonation scams (SPF Annual Scam and Cybercrime Brief 2025, Annex C).</div>
-    <aside class="notes">P1 · Good morning. ⏸ This is Mdm Tan. She's made up, but her call isn't.
-An officer from the ICA rings. Then he hands her to "Inspector Zhang". ⏸ Fourteen seconds in, she's a suspect. Forty seconds in, she's told to move her savings, and not to tell the bank.
-(→) ⏸ She does. She sends it herself. Seventy-two thousand dollars is the average for this exact scam. ⏸ And through the whole call, nobody else was on the line. (→) [0:32 → 1:20]</aside>
+    <div class="foot wide">AsiaOne, “Man, 67, loses $100k to impersonation scam over 3 days”, 24 Nov 2025 (from Shin Min Daily News). Zhang is a pseudonym.</div>
+    <aside class="notes">P1 · [0:34] That film was fiction. ⏸ This story isn't. ⏸⏸ In November last year, a sixty-seven-year-old man in Singapore, the papers called him Mr Zhang, saw a missed call. ⏸ So he did what most of us would do. He called back. ⏸ He was told his insurance was about to expire, and that someone from MAS, the Monetary Authority of Singapore, would contact him. ⏸ They did. On a video call, they showed him a work ID, and got him to share his screen and raise his transfer limit. ⏸ Six transfers followed, each time with the same promise: "You'll get it all back in four to five days." ⏸⏸ (→) Three days later, over a hundred thousand dollars was gone. ⏸ Nobody hacked his bank. ⏸ He was talked into it, one phone call at a time.</aside>
   </section>
 
-  <!-- 3 · the numbers -->
-  <section class="slide s-numbers" data-sec="Problem" data-glow="left" data-at="80">
+  <section class="slide s-agenda" data-sec="Problem" data-glow="left" data-at="96">
+    <div class="kicker a fade">Today</div>
+    <h1 class="title a soft" style="--d:.1s">Six parts, <em>four questions you're judging.</em></h1>
+    <div class="agenda">
+      <div class="row card a" style="--d:.25s"><span class="no">01</span><h4>The problem<small>why the phone call is where scams are won</small></h4><div class="crit"><span>Business viability</span></div></div>
+      <div class="row card a" style="--d:.33s"><span class="no">02</span><h4>The demo<small>the real app on our backend</small></h4><div class="crit"><span>Product innovation</span></div></div>
+      <div class="row card a" style="--d:.41s"><span class="no">03</span><h4>Business and rollout<small>who pays, what it costs, how we launch</small></h4><div class="crit"><span>Product-market fit</span></div></div>
+      <div class="row card a" style="--d:.49s"><span class="no">04</span><h4>Cloud-native design<small>why it's built this way, and how it survives failure</small></h4><div class="crit"><span>Architecture</span><span>Resiliency</span></div></div>
+      <div class="row card a" style="--d:.57s"><span class="no">05</span><h4>AI<small>where it helps, with a number for each</small></h4><div class="crit"><span>AI adoption</span></div></div>
+      <div class="row card a" style="--d:.65s"><span class="no">06</span><h4>Close<small>risks, the plan, our ask</small></h4><div class="crit"><span>All four</span></div></div>
+    </div>
+    <aside class="notes">P1 · [1:36] In the next eighteen minutes, we'll show you a way to stop that while the call is still happening. ⏸ The problem, a demo, the business, how it's built, and how we use AI, each lined up with what you're judging. (→)</aside>
+  </section>
+
+  <section class="slide s-numbers" data-sec="Problem" data-glow="left" data-at="113">
     <div class="kicker a fade">The problem</div>
-    <h1 class="title a soft" style="--d:.1s">S$913 million lost in a year. <em>Most of it sent by the victims themselves.</em></h1>
-    <div class="stats" style="top:470px">
+    <h1 class="title a soft" style="--d:.1s">S$913 million lost in a year. <em class="l2">Most of it sent by the victims themselves.</em></h1>
+    <div class="stats">
       <div class="stat a" style="--d:.3s"><div class="n" data-count="913.1" data-dec="1" data-pre="S$" data-suf="m">S$0m</div><div class="l">lost to scams in Singapore in 2025, <b>the most common crime</b></div></div>
       <div class="stat a" style="--d:.5s"><div class="n" data-count="81.8" data-dec="1" data-suf="%">0%</div><div class="l">of scam cases were <b>self-effected transfers</b>: the victim was talked into sending it</div></div>
     </div>
     <div class="dots a fade" style="--d:.7s;left:1240px;top:470px;grid-template-columns:repeat(10,22px);gap:16px" data-dots="100" data-on="82" data-step="1" data-addclass="lit"></div>
-    <div class="lede a" style="--d:.9s;top:800px;width:1000px">Banks can freeze an account. <b style="color:var(--ink)">They can't stop you pressing Transfer.</b></div>
-    <div class="foot">SPF Annual Scam and Cybercrime Brief 2025 (Feb 2026): S$913.1m lost, 81.8% of cases self-effected. Minister of State Goh Pei Ming: “the most prevalent crime type in Singapore”. H1 2026: S$410.6m, 16,821 scam cases, 80.8%.</div>
-    <aside class="notes">P1 · Mdm Tan is not rare. ⏸ Last year Singapore lost 913 million dollars to scams. It's the most common crime here.
-(→ the dots fill) ⏸ And in eight cases out of ten, the victim sent the money themselves. ⏸ A bank can freeze an account. It can't stop you pressing Transfer. (→) [2:00]</aside>
+    <div class="lede a" style="--d:.9s;top:820px;width:1000px">A bank can freeze an account. <b style="color:var(--ink)">It can't stop you pressing Transfer.</b></div>
+    <div class="foot">SPF Annual Scam and Cybercrime Brief 2025 (Feb 2026): S$913.1m lost, 81.8% of cases self-effected; “the most prevalent crime type in Singapore”. H1 2026: S$410.6m, 16,821 scam cases, 80.8%.</div>
+    <aside class="notes">P1 · [1:53] And Mr Zhang is not a rare case. ⏸ Singapore lost over nine hundred million dollars to scams last year. It's now the most common crime in the country. ⏸ (→) And in eight out of ten cases, the victim sent the money themselves. ⏸ No break-in. Just a person, a phone, and someone very convincing. ⏸ A bank can freeze an account afterwards. It can't stop you pressing Transfer. (→)</aside>
   </section>
 
-  <!-- 4 · government impersonation starts with a call -->
-  <section class="slide s-gois" data-sec="Problem" data-glow="right" data-at="115">
+  <section class="slide s-gois" data-sec="Problem" data-glow="right" data-at="143">
     <div class="kicker a fade">The scam that costs the most</div>
     <h1 class="title a soft" style="--d:.1s">The scam that hurts seniors most <em>starts with a phone call.</em></h1>
     <div class="ring94 a fade" style="--d:.2s"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="86" fill="none" stroke-width="14"/><circle class="fg" cx="100" cy="100" r="86" fill="none" stroke-width="14" pathLength="1"/></svg>
-      <svg class="phone ico" style="stroke:var(--brand);transform:none"><use href="#i-phone"/></svg>
       <div class="in"><b data-count="94" data-suf="%">0%</b><span>of government-impersonation<br>cases came through a call</span></div></div>
     <div class="gfacts">
       <div class="gfact card a right" style="--d:.5s"><div class="n" data-count="242.9" data-dec="1" data-pre="S$" data-suf="m">S$0m</div><p>lost to <b>government-official impersonation</b> in 2025, <b>up 60.5%</b></p></div>
       <div class="gfact card a right" style="--d:.7s"><div class="n red">S$72,229</div><p><b>average loss per case</b>, the highest of the top 10 scam types</p></div>
-      <div class="gfact card a right" style="--d:.9s"><div class="n">4 in 10</div><p>victims of these scams were <b>aged 65 or over</b> (H1 2026). Seniors lose the most per victim: <b>S$42,347</b></p></div>
+      <div class="gfact card a right" style="--d:.9s"><div class="n">4 in 10</div><p>victims were <b>aged 65 or over</b> (H1 2026). Seniors lose the most per victim: <b>S$42,347</b></p></div>
     </div>
-    <div class="foot">SPF Annual Scam and Cybercrime Brief 2025 (GOIS: 3,363 cases, S$242.9m, avg S$72,229; 65+ avg loss S$37,053). H1 2026: 94% via calls, 4 in 10 victims 65+, S$42,347 per elderly victim (SPF Mid-Year Brief 2026, via The Straits Times, 27 Aug 2026).</div>
-    <aside class="notes">P1 · Most scams start on messaging apps. But not the one that hurts most. ⏸ Government-impersonation scams: 243 million dollars last year, up 60%.
-⏸ 94% of them start with a phone call. Four in ten victims are over 65. ⏸ And they lose more than anyone: over 42 thousand dollars each. (→) [2:35]</aside>
+    <div class="foot">SPF Annual Scam and Cybercrime Brief 2025 (GOIS: 3,363 cases, S$242.9m, avg S$72,229). H1 2026: 94% via calls, 4 in 10 victims 65+, S$42,347 per elderly victim (SPF Mid-Year Brief 2026, via The Straits Times, 27 Aug 2026).</div>
+    <aside class="notes">P1 · [2:23] His scam has a name: government-official impersonation. Someone pretending to be the police, MAS, or ICA. ⏸ It took two hundred and forty-three million dollars last year, up sixty percent. ⏸ Ninety-four percent of these cases start with a phone call. ⏸ The average case costs seventy-two thousand dollars. ⏸ And four in ten victims are over sixty-five: our parents and grandparents. (→)</aside>
   </section>
 
-  <!-- 5 · the moment -->
-  <section class="slide s-moment" data-sec="Problem" data-glow="left" data-at="150">
+  <section class="slide s-moment" data-sec="Problem" data-glow="left" data-at="170">
     <div class="kicker a fade">The gap</div>
-    <h1 class="title a soft" style="--d:.1s">Today's tools act before the call, or after the money. <em>The scam happens in between.</em></h1>
+    <h1 class="title a soft" style="--d:.1s">Today's tools act before the call, or after the money. <em class="l2">The scam happens in between.</em></h1>
     <div class="tl a fade" style="--d:.3s">
       <div class="track"><div class="zone z1"></div><div class="zone z2"></div><div class="zone z3"></div></div>
       <div class="tick" style="left:16%"></div><div class="tick" style="left:74%"></div>
@@ -97,550 +102,522 @@ An officer from the ICA rings. Then he hands her to "Inspector Zhang". ⏸ Fourt
       <div class="call us a pop" data-step="1" style="left:30%">ScamGuard warns here, sentence by sentence</div>
       <div class="call grey a" style="--d:.8s;left:76%">Bank alerts · freeze · report</div>
       <div class="lab" style="left:0">Phone rings<small>the number is new or spoofed</small></div>
-      <div class="lab" style="left:24%">The call: authority, urgency, secrecy<small>minutes of pressure, with nobody else on the line</small></div>
+      <div class="lab" style="left:24%">The call<small>minutes of pressure, with nobody else on the line</small></div>
       <div class="lab" style="left:76%">Money moves<small>and it's usually gone</small></div>
+      <div class="tactics a fade" style="--d:1s"><span class="t1">Authority</span><span class="t2">Urgency</span><span class="t3">Secrecy</span></div>
     </div>
     <div class="blocked a fade" style="--d:1.1s"><span class="pill" style="background:var(--brand-tint);color:var(--brand)">260 million+ scam calls blocked by telcos in 2025, and these still get through</span></div>
     <div class="foot">Blocked calls: SPF Annual Scam and Cybercrime Brief 2025. Number-based tools: ScamShield app, Singtel Scam Call Protect, StarHub ScamSafe (research/market.md §4).</div>
-    <aside class="notes">P1 · Look at where today's tools act. ⏸ Before the call: blocking known numbers. Telcos blocked over 260 million calls last year. Scammers just use new ones.
-⏸ After the call: alerts, freezes, police reports. By then the money's gone.
-(→) ⏸ The scam happens in between. That's where we act: during the call, sentence by sentence. Which means every sentence needs a verdict in about two seconds. (→) [3:05]</aside>
+    <aside class="notes">P1 · [2:50] So what protects you today? ⏸ Before the call, number blocking. But scammers just switch numbers. ⏸ After the call, freezes and police reports, when the money's already gone. ⏸ In between is the call itself, and the same three tricks every time. ⏸ Authority: "I'm calling from MAS." ⏸ Urgency: "Act now, or your account gets frozen." ⏸ Secrecy: "Don't tell your bank. Don't tell your family." ⏸ Each one is built to stop you thinking, and to cut you off from the one person who might say, "wait, this sounds wrong." ⏸⏸ (→) That gap, during the call, is where ScamGuard works. (→)</aside>
   </section>
 
-  <!-- 6 · competitors -->
-  <section class="slide s-gap" data-sec="Problem" data-glow="right" data-at="185">
+  <section class="slide s-gap" data-sec="Problem" data-glow="right" data-at="216">
     <div class="kicker a fade">What exists</div>
-    <h1 class="title a soft" style="--d:.1s">In-call protection exists in Singapore, <em>if you own a Pixel 9.</em></h1>
-    <div class="matrix a fade" style="--d:.25s" data-step="1" data-addclass="focus">
-      <div class="hd"><span></span><span>During<br>the call</span><span>Not just a<br>number list</span><span>Any Android<br>or iPhone</span><span>Says<br>why</span><span>Mandarin</span><span>Family<br>set-up</span></div>
-      <div class="row us" data-c="yyyyyy"><span class="nm">ScamGuard<small>sentence by sentence, with reasons</small></span></div>
+    <h1 class="title a soft" style="--d:.1s">In-call protection exists in Singapore, <em class="l2">if you own a Pixel 9.</em></h1>
+    <div class="matrix a fade" style="--d:.25s;top:350px" data-step="1" data-addclass="focus">
+      <div class="hd"><span></span><span>During<br>the call</span><span>Not just a<br>number list</span><span>Any Android<br>or iPhone</span><span>Says<br>why</span><span>Mandarin</span><span>Set up for<br>someone else</span></div>
+      <div class="row us" data-c="yypyyy"><span class="nm">ScamGuard<small>sentence by sentence, with reasons</small></span></div>
       <div class="row" data-c="yynp-n"><span class="nm">Google Pixel Scam Detection<small>Pixel 9 and newer only, in Singapore</small></span></div>
       <div class="row" data-c="nynp-n"><span class="nm">AntiScam Pango (GovTech, beta)<small>messages only · English · Android</small></span></div>
       <div class="row" data-c="pnyn-y"><span class="nm">Truecaller<small>number labels · family alerts</small></span></div>
       <div class="row" data-c="nny--n"><span class="nm">ScamShield · Singtel · StarHub ScamSafe<small>block known numbers before the phone rings</small></span></div>
     </div>
-    <div class="foot">Full dot: does it. Half: partly (generic alert, no per-sentence reason). Empty: doesn't. –: not stated. Sources and dates for every cell: backup A6 and research/market.md §4. ScamGuard's iPhone app is built; live call audio on iOS is discussed in backup A8.</div>
-    <aside class="notes">P1 · So who else does this? ⏸ Google does, on Pixel 9 and newer. Most seniors don't own one. ⏸ GovTech's new Pango reads messages, not calls. Truecaller and the telcos block known numbers.
-(→ the others fade) ⏸ Nobody here warns during the call, says why, in Mandarin, on any phone, set up by the family. ⏸ So let us show you. (→) [3:55]
-(Hand over to P2.)</aside>
+    <div class="foot">Full dot: does it. Half: partly. Empty: doesn't. –: not stated. ScamGuard's iPhone app is built, but iOS gives apps no live call audio. Sources: Google Phone Help (Pixel Scam Detection, read 30 Nov 2026); GovTech AntiScam Pango; Truecaller; ScamShield, Singtel and StarHub product pages.</div>
+    <aside class="notes">P1 · [3:36] Is anyone doing this? ⏸ Google is, but only on a Pixel 9 or newer. ⏸ GovTech's Pango checks messages, not calls. The telco apps block known numbers. ⏸ (→) Nobody warns you during the call, on the phone you already own, tells you why, in Mandarin too, and lets you set it up for someone else. ⏸ That's what we built. (→)
+(Hand over to Speaker 2.)</aside>
   </section>
 
-  <!-- ============================================================ PART 2 · DEMO -->
-  <!-- 7 · reveal -->
-  <section class="slide s-reveal" data-sec="Demo" data-glow="hero" data-at="240">
-    <div class="reveal">
-      <svg class="mark" viewBox="0 0 100 120"><path class="fill" d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="url(#lg)"/>
-        <path class="s" pathLength="1" d="M50 6C66 14 82 18 94 19 94 60 82 96 50 114 18 96 6 60 6 19 18 18 34 14 50 6Z" fill="none" stroke="#6650A4" stroke-width="4" stroke-linejoin="round"/>
-        <path class="hs" transform="translate(27 34) scale(1.9)" fill="#fff" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-      <div class="wm a soft" style="--d:.4s">ScamGuard</div>
-      <div class="tag a" style="--d:.8s">Know it's a scam <em>while the call is still on.</em></div>
-    </div>
-    <div class="states">
-      <div class="state a" data-step="1"><span class="pill p-safe"><i>✓</i>Safe so far</span>Nothing worrying yet. It keeps listening.</div>
-      <div class="state a" data-step="1" style="--d:.2s"><span class="pill p-warn"><i>!</i>Be careful</span>A warning sign, named in plain words.</div>
-      <div class="state a" data-step="1" style="--d:.4s"><span class="pill p-scam"><i>✕</i>Scam</span>Two voices agree. Full-screen: hang up, call family.</div>
-    </div>
-    <div class="vcard a right" style="--d:.6s"><img src="assets/clips/d3-spot.jpg" alt="ScamGuard during a call: Be careful, Fake official"></div>
-    <aside class="notes">P2 · This is ScamGuard. ⏸ It listens alongside the call, on Android and iPhone, in English and Mandarin, and tells you while it's happening.
-(→) ⏸ Three states. Green: safe so far. Amber: be careful, and it says why. Red: two independent checks agree it's a scam. ⏸ Everything you'll see now is recorded from our real app, talking to our real backend. (→) [4:30]</aside>
+  <!-- ================================================================ PART 2 · DEMO (P2) -->
+  <section class="slide s-reveal2" data-sec="Demo" data-glow="hero" data-nobrand data-at="243">
+    <canvas class="logo-c" width="760" height="760" data-skip="1.2"></canvas>
+    <div class="wm a soft" style="--d:.3s">SCAM<b>GUARD</b></div>
+    <div class="tag a" style="--d:.7s">Making Every Conversation <em>Safer.</em></div>
+    <div class="promise a fade" style="--d:1.1s"><span>During the call</span><span>Says why</span><span>English + 中文</span><span>You choose the privacy</span></div>
+    <div class="vcard a right" style="--d:.5s"><img src="assets/clips/d3-detect.jpg" alt="ScamGuard during a scam call: Be careful, fake official"></div>
+    <aside class="notes">P2 · [4:03] This is ScamGuard: making every conversation safer. ⏸ It listens alongside a call and, sentence by sentence, tells you if something sounds wrong, and why. ⏸ English and Mandarin, and you choose how private it is. (→)</aside>
   </section>
 
-  <!-- 8–13 · demo -->
-  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="270">
-    <div class="kicker a fade">The demo · 1 of 6</div>
-    <h1 class="title a soft">Set up in a minute, <em>by the family.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>“An older family member”, extra-large text, the family's number, and a PIN so settings stay put.</div>
-    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d1-setup.mp4" poster="assets/clips/d1-setup.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st on"><i></i>Set up</div><div class="st"><i></i>Real call</div><div class="st"><i></i>Spot</div><div class="st"><i></i>Warn</div><div class="st"><i></i>After</div><div class="st"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend (Cloud mode), 30 Nov 2026</div>
-    <aside class="notes">P2 · (The clip plays by itself and loops. Talk over it, then →.)
-A family member sets it up for their mum or dad. ⏸ "An older family member", bigger text, their own number as the family contact, and a PIN so nobody changes the settings. About a minute. (→)</aside>
+  <section class="slide s-states" data-sec="Demo" data-glow="calm" data-at="258">
+    <div class="kicker a fade">How it talks to you</div>
+    <h1 class="title a soft" style="--d:.1s">Three states. <em>One glance.</em></h1>
+    <div class="states3">
+      <div class="card s-safe a" data-step="1"><span class="vb safe big"><i><svg><use href="#i-check"/></svg></i>Safe so far</span><h4>Nothing worrying yet</h4><p>It keeps listening quietly. No noise, no pop-ups.</p><div class="eg"><small>Example</small>A real ICA reminder about a passport</div></div>
+      <div class="card s-warn a" data-step="2"><span class="vb warn big"><i><svg><use href="#i-alert"/></svg></i>Be careful</span><h4>A warning sign, named</h4><p>It says which trick it heard, in plain words, and what to check.</p><div class="eg"><small>Example</small>“I'm an officer from the ICA”: Fake official</div></div>
+      <div class="card s-scam a" data-step="3"><span class="vb scam big"><i><svg><use href="#i-x"/></svg></i>Scam</span><h4>Two checks agree</h4><p>Full screen, read aloud: hang up, call family, or call 1799.</p><div class="eg"><small>Example</small>“Move your savings to a safe account”</div></div>
+    </div>
+    <div class="audio-note a fade" style="--d:.6s"><i>i</i><span>The demo plays scripted calls through the real app on our backend, running locally.</span></div>
+    <aside class="notes">P2 · [4:18] We kept it to three states, so you get it in one glance, even when you're stressed. ⏸ (→) Green: safe so far. It stays quiet. ⏸ (→) Amber: be careful. It names the trick it heard, like "this person claims to be an official." ⏸ (→) Red: scam. Only when two separate checks agree, and then it goes full screen and reads the warning aloud. ⏸ One honest note: the demo is our real app on our real backend, running on a laptop, with scripted calls played in. (→)</aside>
   </section>
+
   <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="295">
+    <div class="kicker a fade">The demo · 1 of 6</div>
+    <h1 class="title a soft">Set up for you, <em>or for someone else.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>who it's for, then where calls are checked: cloud, hybrid or on the phone.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d1-setup.mp4" poster="assets/clips/d1-setup.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="rail2" data-rail="1"></div>
+    <div class="live"><b></b>Real app, running locally on our backend (Docker Compose)</div>
+    <aside class="notes">P2 · [4:55] (Clips play by themselves. Talk over them.) Set-up takes a minute, and it's for anyone: yourself, yourself with bigger text, or someone else, like your mum, with you as her contact. ⏸ Then you choose where calls get checked: cloud, phone, or a mix. (→)</aside>
+  </section>
+  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="311">
     <div class="kicker a fade">The demo · 2 of 6</div>
-    <h1 class="title a soft">A real call with scary words <em>stays green.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>“Immigration”, “passport”, “collection”. All words a scammer uses, in a genuine ICA reminder. Safe so far.</div>
-    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d2-genuine.mp4" poster="assets/clips/d2-genuine.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st done"><i></i>Set up</div><div class="st on"><i></i>Real call</div><div class="st"><i></i>Spot</div><div class="st"><i></i>Warn</div><div class="st"><i></i>After</div><div class="st"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend (Cloud mode)</div>
-    <aside class="notes">P2 · First, a genuine call. The real ICA, reminding about a passport collection. ⏸ Same words a scammer uses. ⏸ It stays green. A warning nobody trusts is worse than none. (→)</aside>
+    <h1 class="title a soft">A safe call <em>stays green.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>“Immigration”, “passport”, “collection”: a genuine reminder, with the words scammers use.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d2-safe.mp4" poster="assets/clips/d2-safe.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="rail2" data-rail="2"></div>
+    <div class="live"><b></b>Real app, running locally on our backend (Docker Compose)</div>
+    <aside class="notes">P2 · [5:11] First, a genuine call: ICA, reminding you to collect your passport. ⏸ Immigration, passport, collection. A scammer uses the very same words. ⏸ But it stays green, because it's listening for what the caller wants you to do, not for scary keywords. (→)</aside>
   </section>
-  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="320">
-    <div class="kicker a fade">The demo · 3 of 6</div>
-    <h1 class="title a soft">It names the trick <em>as it happens.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>“Fake official” lights up on the very first sentence, with what to do in plain words.</div>
-    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d3-spot.mp4" poster="assets/clips/d3-spot.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st done"><i></i>Set up</div><div class="st done"><i></i>Real call</div><div class="st on"><i></i>Spot</div><div class="st"><i></i>Warn</div><div class="st"><i></i>After</div><div class="st"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend (Cloud mode)</div>
-    <aside class="notes">P2 · Now Mdm Tan's call. ⏸ First sentence: "Officer Lim from the ICA". Fake official, right away. ⏸ Be careful: they say they're an official, check by calling the official number yourself. (→)</aside>
+  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="329">
+    <div class="kicker a fade">The demo · 3 of 6 · Scam call</div>
+    <h1 class="title a soft">Detect: it names the trick <em>as it happens.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>“Fake official” lights up on the first sentence, with what to check.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d3-detect.mp4" poster="assets/clips/d3-detect.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="rail2" data-rail="3"></div>
+    <div class="live"><b></b>Real app, running locally on our backend (Docker Compose)</div>
+    <aside class="notes">P2 · [5:29] Now a scam call. ⏸ "Good afternoon, I'm an officer from the ICA." ⏸ Straight away: amber, fake official, and what to do about it: call the official number yourself. (→)</aside>
   </section>
-  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="345">
-    <div class="kicker a fade">The demo · 4 of 6</div>
-    <h1 class="title a soft">Red means <em>hang up now.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>One tap to hang up, call family or 1799. On a phone it's read aloud and it vibrates.</div>
+  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="342">
+    <div class="kicker a fade">The demo · 4 of 6 · Scam call</div>
+    <h1 class="title a soft">Warn: red means <em>hang up now.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>why it's a scam, and one tap to hang up, call family or 1799.</div>
     <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d4-warn.mp4" poster="assets/clips/d4-warn.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st done"><i></i>Set up</div><div class="st done"><i></i>Real call</div><div class="st done"><i></i>Spot</div><div class="st on"><i></i>Warn</div><div class="st"><i></i>After</div><div class="st"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend (Cloud mode)</div>
-    <aside class="notes">P2 · When "Inspector Zhang" pushes for money, it goes red. ⏸ Full screen, read aloud. Hang up, call family, or 1799, one tap each. (→)</aside>
+    <div class="rail2" data-rail="4"></div>
+    <div class="live"><b></b>Real app, running locally on our backend (Docker Compose)</div>
+    <aside class="notes">P2 · [5:42] Then they push for money, and it goes red. ⏸ It says why: real officers never ask for money or codes over the phone. ⏸ And one tap hangs up, calls your family, or calls the 1799 helpline. (→)</aside>
   </section>
-  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="368">
-    <div class="kicker a fade">The demo · 5 of 6</div>
-    <h1 class="title a soft">After the call: <em>what to do now.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>Report to ScamShield with the summary copied, the helpline, and the exact sentences that triggered it.</div>
-    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d5-after.mp4" poster="assets/clips/d5-after.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st done"><i></i>Set up</div><div class="st done"><i></i>Real call</div><div class="st done"><i></i>Spot</div><div class="st done"><i></i>Warn</div><div class="st on"><i></i>After</div><div class="st"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend (Cloud mode)</div>
-    <aside class="notes">P2 · Afterwards, it tells her what to do. ⏸ Report to ScamShield, with the summary already copied. Call 1799. And it shows exactly which sentences triggered it. (→)</aside>
+  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="358">
+    <div class="kicker a fade">The demo · 5 of 6 · Scam call</div>
+    <h1 class="title a soft">Remediate: <em>what to do now.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>a plain summary, report to ScamShield, call 1799, and the sentences that triggered it.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d5-remediate.mp4" poster="assets/clips/d5-remediate.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="rail2" data-rail="5"></div>
+    <div class="live"><b></b>Real app, running locally on our backend (Docker Compose)</div>
+    <aside class="notes">P2 · [5:58] After the call, it doesn't leave you alone with it. ⏸ Report to ScamShield, with the summary already written. Call 1799. Tell your family. ⏸ And it shows the exact sentences that set it off, so you know it wasn't guessing. (→)</aside>
   </section>
-  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="392">
+  <section class="slide s-demo" data-sec="Demo" data-glow="calm" data-at="376">
     <div class="kicker a fade">The demo · 6 of 6</div>
-    <h1 class="title a soft">The family sees the week, <em>and picks the privacy.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>Calls this week at a glance, then three privacy levels: checked online, balanced, or only on the phone.</div>
-    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d6-family.mp4" poster="assets/clips/d6-family.jpg" muted loop playsinline preload="auto"></video></div>
-    <div class="steps"><div class="st done"><i></i>Set up</div><div class="st done"><i></i>Real call</div><div class="st done"><i></i>Spot</div><div class="st done"><i></i>Warn</div><div class="st done"><i></i>After</div><div class="st on"><i></i>Family</div></div>
-    <div class="live"><b></b>Recorded from the real app on our live backend</div>
-    <aside class="notes">P2 · The family gets the week at a glance. ⏸ And they choose the privacy level: checked in our cloud, balanced, or entirely on the phone. We'll come back to that. (→)</aside>
+    <h1 class="title a soft">The dashboard: <em>your week at a glance.</em></h1>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>calls this week, and what scammers tried most.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/d6-dashboard.mp4" poster="assets/clips/d6-dashboard.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="rail2" data-rail="6"></div>
+    <div class="live"><b></b>Real app, sample history</div>
+    <aside class="notes">P2 · [6:16] And the dashboard: your week at a glance, and which tricks scammers tried most. ⏸ If you set it up for your parents, this is how you know they're okay. (→)</aside>
   </section>
 
-  <!-- 14 · objection: false alarms -->
-  <section class="slide s-wolf" data-sec="Demo" data-glow="right" data-at="415">
+  <section class="slide s-fa" data-sec="Demo" data-glow="right" data-at="389">
     <div class="kicker a fade">But you might be thinking…</div>
-    <h1 class="title a soft" style="--d:.1s">“Won't it cry wolf?” <em>Same words. Different intent.</em></h1>
-    <div class="duo">
-      <div class="card a left" style="--d:.3s"><span class="k">A genuine ICA call</span><q>“…reminder from the Immigration and Checkpoints Authority about your passport renewal.”</q>
-        <div class="v"><span class="pill p-safe"><i>✓</i>Safe</span><div class="bar"><i style="--w:17%;background:var(--safe)"></i></div><span class="score" style="color:var(--safe)">risk 0.17</span></div></div>
-      <div class="card a right" style="--d:.5s"><span class="k">A customs scam</span><q>“…your parcel is held. Pay the customs fee now via PayNow, or it goes to the police.”</q>
-        <div class="v"><span class="pill p-scam"><i>✕</i>Scam</span><div class="bar"><i style="--w:97%;background:var(--scam)"></i></div><span class="score" style="color:var(--scam)">risk 0.97</span></div></div>
+    <h1 class="title a soft" style="--d:.1s">“Won't it cry wolf?” <em class="l2">We'd rather warn than miss.</em></h1>
+    <div class="cost2">
+      <div class="card miss a left" style="--d:.3s"><b>S$72,229</b><p>what a <b style="color:var(--ink)">missed</b> government-impersonation scam costs, on average</p></div>
+      <div class="card fa a right" style="--d:.45s"><b>A moment</b><p>what a <b style="color:var(--ink)">false alarm</b> costs: a pause, a call back on the official number</p></div>
     </div>
-    <div class="kpis">
-      <div class="a" style="--d:.8s"><b>12 of 13</b>scam calls caught</div>
-      <div class="a" style="--d:.95s"><b>1 of 10</b>genuine calls flagged</div>
-      <div class="a" style="--d:1.1s"><b>0.923</b>call-level F1, 23 scripted calls, English + Mandarin</div>
+    <div class="limits3">
+      <div class="card a" style="--d:.6s"><h4>Amber only advises</h4><p>“Be careful” names a sign. It never ends a call for you.</p></div>
+      <div class="card a" style="--d:.72s"><h4>Red needs two voices</h4><p>The fast detectors and BERT must agree. If BERT disagrees, red drops to amber.</p></div>
+      <div class="card a" style="--d:.84s"><h4>The thresholds are tunable</h4><p>We can trade sensitivity for quiet, and the pilot measures both.</p></div>
     </div>
-    <div class="foot">Replay of 23 scripted calls (13 scam, 10 normal) through the live stack. The one false alarm: a real bank fraud team using the scam's exact words. Limits: backup A4.</div>
-    <aside class="notes">P2 · You might be thinking: won't it cry wolf? ⏸ A real ICA call scores 0.17. Safe. A customs scam scores 0.97.
-⏸ Across 23 scripted calls, it caught 12 of 13 scams and flagged 1 of 10 genuine ones. That one was a real bank fraud team using the scam's exact words. (→) [7:40]
-(Hand over to P3.)</aside>
+    <div class="honest a" data-step="1"><b>Honestly:</b> on 23 scripted calls it caught 12 of 13 scams and flagged 1 of 10 genuine calls (a real bank fraud team using the scam's exact words). It's a small set. Too many alarms and people stop listening, so the pilot tracks false alarms per user per week.</div>
+    <div class="foot">S$72,229: average loss per government-official impersonation case, SPF Annual Scam and Cybercrime Brief 2025 (Annex C). Test calls: our 23 scripted end-to-end calls.</div>
+    <aside class="notes">P2 · [6:29] You might be wondering: won't it cry wolf? ⏸ Sometimes, and that's on purpose. ⏸ A missed scam costs seventy-two thousand dollars on average. A false alarm costs a moment: you pause and call the official number. ⏸⏸ So we'd rather warn than miss. ⏸ But we keep the cost down: amber only advises, red needs two checks to agree, and the sensitivity is tunable. ⏸ (→) Honestly: on twenty-three test calls, it caught twelve of thirteen scams, and flagged one genuine call, a real bank's fraud team using the scam's exact words. ⏸ It's a small test, and too many alarms make people stop listening, so the pilot measures false alarms every week. (→)
+(Hand over to Speaker 3.)</aside>
   </section>
 
-  <!-- ============================================================ PART 3 · BUSINESS -->
-  <!-- 15 · who it's for -->
-  <section class="slide s-who" data-sec="Business" data-glow="left" data-at="480">
-    <div class="kicker a fade">Who it's for</div>
-    <h1 class="title a soft" style="--d:.1s">Built for the people scammers <em>target most.</em></h1>
-    <div class="cols3">
-      <div class="card a" style="--d:.3s"><span class="ic"><svg class="ico"><use href="#i-user"/></svg></span><span class="tag">User</span><h3>Older adults</h3><p>Simple mode: bigger text, a spoken warning, one tap to hang up, call family or 1799.</p>
-        <div class="fact"><b data-count="825000">0</b>residents aged 65+; 89% of those over 60 own a smartphone</div></div>
-      <div class="card a" style="--d:.45s"><span class="ic"><svg class="ico"><use href="#i-users"/></svg></span><span class="tag">Set-up</span><h3>Their families</h3><p>Sets it up in a minute, locks it with a PIN, gets a weekly summary. Families are already the safety net.</p>
-        <div class="fact"><b>2 people</b>a CPF member can appoint as Trusted Contacts for key alerts (CPF Board, 2026)</div></div>
-      <div class="card a" style="--d:.6s"><span class="ic"><svg class="ico"><use href="#i-bank"/></svg></span><span class="tag">Distribution</span><h3>Banks and telcos</h3><p>They already own the relationship with seniors, and already pay for scam losses in goodwill, servicing and trust.</p>
-        <div class="fact"><b>S$35m+</b>in scams averted by banks and police in one Sep–Oct 2026 operation</div></div>
+  <!-- ================================================================ PART 3 · BUSINESS (P3) -->
+  <section class="slide s-model2" data-sec="Business" data-glow="left" data-at="438">
+    <div class="kicker a fade">Business model</div><span class="proposed a fade">Proposed plan</span>
+    <h1 class="title a soft" style="--d:.1s">Free to protect anyone. <em class="l2">Families pay for more.</em></h1>
+    <div class="plans">
+      <div class="card a" style="--d:.3s"><span class="tag">Free</span><h3>ScamGuard</h3><div class="price">S$0</div>
+        <ul><li>Warnings during every call</li><li>Hybrid and on-device checking</li><li>Simple mode, read-aloud warnings</li><li>Call summary and what to do now</li></ul></div>
+      <div class="card pay a" style="--d:.45s"><span class="tag">Paid</span><h3>ScamGuard Family</h3><div class="price">S$2.99<small> / month, up to 5 people</small></div>
+        <ul><li>Cloud checking: the most accurate, with BERT</li><li>Protect yourself and up to four others</li><li>The family dashboard and weekly summary</li><li>S$29.90 a year</li></ul></div>
+      <div class="card a" style="--d:.6s"><span class="tag">How we reach them</span><h3>Direct to families</h3>
+        <ul><li>App stores, and family invites from inside the app</li><li>Community centres and senior activity centres</li><li>Scam-awareness talks with a live demo</li></ul></div>
     </div>
-    <div class="foot">SingStat Population Trends 2026 (19.5% of 4.23m residents); IMDA 2024 (88.9% of 60+ own a smartphone); CPF Trusted Contact (in SPF ASCB 2025, Annex G); AsiaOne, Nov 2026.</div>
-    <aside class="notes">P3 · Who pays, and who uses it? ⏸ The user is an older adult: 825 thousand Singaporeans over 65, and nine in ten over-60s have a smartphone.
-⏸ The family sets it up. They're already the safety net: CPF lets members name trusted contacts.
-⏸ And we reach them through banks and telcos, who already own that relationship. (→) [8:30]</aside>
+    <div class="why-row a fade" style="--d:.8s"><span><b>Rejected:</b> ads, selling data</span><span><b>Rejected:</b> per-person pricing</span><span><b>Price:</b> StarHub ScamSafe is S$2.99–4.99 per person; ours covers five</span></div>
+    <div class="foot">StarHub ScamSafe pricing: StarHub product page, read Nov 2026. Plan and price are our proposal.</div>
+    <aside class="notes">P3 · [7:18] So who pays? ⏸ First: protection is free, for anyone. Checking on the phone costs us almost nothing, and we don't want price to be why someone's grandmother isn't protected. ⏸ Families who want more pay two ninety-nine a month: our most accurate cloud checking, for up to five people, plus the dashboard. ⏸ StarHub charges about that per person, just to block numbers. ⏸ We said no to ads and to selling data. It's a privacy product; do either, and nobody should trust us. ⏸ We reach families through the app stores, invites from inside the app, and talks at community centres. (→)</aside>
   </section>
 
-  <!-- 16 · business model -->
-  <section class="slide s-model" data-sec="Business" data-glow="right" data-at="510">
-    <div class="kicker a fade">Business model</div>
-    <h1 class="title a soft" style="--d:.1s">Free for families. <em>Paid for by the institutions that carry the cost.</em></h1>
-    <div class="cols3">
-      <div class="card a" style="--d:.3s"><span class="tag">Free</span><h3>Families</h3><p>The full app, all three privacy levels, Simple mode and the weekly summary. No ads, no data sold.</p>
-        <div class="fact"><b>S$0</b>for the senior and their family</div></div>
-      <div class="card a" style="--d:.45s;background:var(--brand)"><span class="tag" style="background:rgba(255,255,255,.18);color:#fff">Licence</span><h3 style="color:#fff">Banks and telcos</h3><p style="color:rgba(255,255,255,.85)">Per protected customer, in their app or ours. Hosted by us, or in their own cloud: it's plain Kubernetes.</p>
-        <div class="fact" style="color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.25)"><b style="color:#fff">S$1.50</b>per protected senior per month (our proposed price)</div></div>
-      <div class="card a" style="--d:.6s"><span class="tag">Partner</span><h3>Government</h3><p>One tap to call the 1799 ScamShield helpline, and a ready-made summary to report to ScamShield.</p>
-        <div class="fact"><b>1 tap</b>from a red warning to 1799</div></div>
+  <section class="slide s-market2" data-sec="Business" data-glow="right" data-at="482">
+    <div class="kicker a fade">The market</div><span class="proposed a fade">Proposed plan</span>
+    <h1 class="title a soft" style="--d:.1s">Families are the buyer. <em class="l2">S$17m a year in Singapore alone.</em></h1>
+    <div class="funnel">
+      <div class="lv a" style="--d:.25s"><b>825,100</b><p>residents aged 65+, the people who lose the most</p><em>TAM</em></div>
+      <div class="lv a" style="--d:.38s"><b>733,800</b><p>of them with a smartphone (88.93%)</p><em>Reachable</em></div>
+      <div class="lv a" style="--d:.51s"><b>472,700</b><p>households with a member aged 65+, one plan each · <b style="color:var(--ink);font:600 19px var(--sans)">S$17.0m / yr</b></p><em>SAM</em></div>
+      <div class="lv a" style="--d:.64s"><b>30,000</b><p>paying families by year 3 (6%) · S$1.08m a year</p><em>SOM</em></div>
     </div>
-    <div class="foot">Price is our assumption, about half StarHub ScamSafe's retail S$2.99–4.99/month (TechCoffeeHouse, Aug 2025). No 1799 integration is claimed: it's a phone call and a copied summary.</div>
-    <aside class="notes">P3 · Our model: free for families. ⏸ The paying customer is the institution: a bank or telco licenses it per protected customer, about a dollar fifty a month. That's half what StarHub charges consumers for a number-blocking app.
-⏸ It runs on our cluster or theirs, because it's plain Kubernetes. Government gets one-tap 1799. (→) [9:05]</aside>
+    <div class="upside card a right" style="--d:.7s"><h4>Upside not counted</h4><ul>
+      <li><b>Ages 50–64:</b> 23.6% of 2025 victims</li>
+      <li><b>Everyone else:</b> the app is for anyone who gets a call</li>
+      <li><b>More languages:</b> Malay, Tamil, then Hokkien, Cantonese and Singlish</li>
+      <li><b>Malaysia next:</b> our English and Mandarin detectors carry over</li></ul></div>
+    <div class="foot">SingStat Population Trends 2026 (4,231,500 residents × 19.5% aged 65+); IMDA 2024 smartphone ownership (88.93%, ages 60+); SingStat Census 2020 (1.37m resident households × 34.5% with a member aged 65+). S$2.99 × 12 = S$35.88 a year.</div>
+    <aside class="notes">P3 · [8:02] The buyer usually isn't the senior. It's the family, the son or daughter who worries. ⏸ About four hundred and seventy-three thousand households in Singapore have someone over sixty-five. ⏸ One plan each, at two ninety-nine a month: a seventeen-million-dollar market every year, here alone. ⏸ We're aiming for thirty thousand paying families by year three, about six percent. ⏸ And on the right is what we're not counting: people in their fifties, everyone else, more languages, and Malaysia. (→)</aside>
   </section>
 
-  <!-- 17 · market -->
-  <section class="slide s-market" data-sec="Business" data-glow="left" data-at="545">
-    <div class="kicker a fade">The market</div>
-    <h1 class="title a soft" style="--d:.1s">S$15 million a year in Singapore. <em>Then the region.</em></h1>
-    <div class="rings a fade" style="--d:.2s">
-      <div class="r r1"><div class="k">TAM</div><b>S$14.9m / yr</b><span>825,100 residents aged 65+</span></div>
-      <div class="r r2"><div class="k">SAM</div><b>S$13.2m / yr</b><span>733,800 who own a smartphone</span></div>
-      <div class="r r3"><div class="k">SOM · YEAR 3</div><b>S$1.32m</b><span>73,400 seniors via a bank + a telco</span></div>
+  <section class="slide s-econ2" data-sec="Business" data-glow="left" data-at="516">
+    <div class="kicker a fade">Unit economics</div><span class="proposed a fade">Proposed plan</span>
+    <h1 class="title a soft" style="--d:.1s">Five cents to run. <em class="l2">S$37,053 saved if it stops one scam.</em></h1>
+    <div class="eq" style="top:330px">
+      <div class="card a" style="--d:.3s"><b>50 / s</b><span>sentences on one 16-CPU node, 0 failed</span><small class="m">Measured</small></div><span class="op a fade" style="--d:.4s">→</span>
+      <div class="card a" style="--d:.5s"><b>≈ 250</b><span>live calls per node</span><small class="a">Assumption</small></div><span class="op a fade" style="--d:.6s">→</span>
+      <div class="card a" style="--d:.7s"><b>US$736</b><span>per node a month, Singapore, list price</span><small class="m">AWS, Nov 2026</small></div><span class="op a fade" style="--d:.8s">=</span>
+      <div class="card res a pop" style="--d:.9s"><b>S$0.05</b><span>per person per month, <b style="color:#fff">compute only</b>, cloud mode</span><small>Hybrid and on-device: less</small></div>
     </div>
-    <div class="mkt">
-      <div class="card a right" style="--d:.4s"><b>5,000</b><p>seniors in a year-1 bank pilot: <b style="color:var(--ink)">S$90k ARR</b>, and the evidence for the next bank</p></div>
-      <div class="card a right" style="--d:.55s"><b>10%</b><p>of the serviceable market by year 3, through one bank and one telco bundle</p></div>
-      <div class="card a right" style="--d:.7s"><b>US$136.5bn</b><p>lost to scams across Asia in a year. <b style="color:var(--ink)">Phone calls are the #1 channel (56%)</b></p></div>
+    <div class="value">
+      <div class="card a" data-step="1"><h4>For us</h4><div class="big">S$0.25 <em>vs S$2.99</em></div><p>A family of five, all in cloud mode, costs about <b>S$0.25</b> a month to run: <b>~92% of the price left</b> before app-store fees (15–30%, assumption) and staff.</p></div>
+      <div class="card a" data-step="1" style="--d:.15s"><h4>For the family</h4><div class="big">1,000+ <em>years</em></div><p>The average elderly victim loses <b>S$37,053</b>. That's over a thousand years of ScamGuard Family, and the family is who carries that loss.</p></div>
     </div>
-    <div class="foot">S$18 per senior per year (assumption). SingStat 2026; IMDA 2024. GASA State of Scams in Asia 2026 (22 Oct 2026). Arithmetic and assumptions: backup A9.</div>
-    <aside class="notes">P3 · The market. ⏸ Every Singaporean over 65, at eighteen dollars a year: about 15 million a year. Smartphone owners: 13 million.
-⏸ We start with one bank pilot, five thousand seniors. By year three, one bank and one telco gets us to ten percent: 1.3 million a year.
-⏸ And across Asia, calls are the number one scam channel: 136 billion US dollars a year. (→) [9:50]</aside>
+    <div class="foot">S$37,053: average loss per victim aged 65+, SPF Annual Scam and Cybercrime Brief 2025. Node price: AWS m7i.4xlarge, Singapore, list.</div>
+    <aside class="notes">P3 · [8:36] Can we afford to run it? ⏸ We load-tested one server and priced it at Singapore cloud rates: about five cents per person per month. ⏸ (→) So a family of five costs us about twenty-five cents, and pays two ninety-nine. ⏸ And for the family: the average older victim loses thirty-seven thousand dollars. ⏸ Stop one scam, and that's over a thousand years of the plan, paid back. (→)</aside>
   </section>
 
-  <!-- 18 · unit economics -->
-  <section class="slide s-econ" data-sec="Business" data-glow="right" data-at="580">
-    <div class="kicker a fade">Unit economics</div>
-    <h1 class="title a soft" style="--d:.1s">Protecting one senior costs <em>about 5 cents a month.</em></h1>
-    <div class="eq">
-      <div class="card a" style="--d:.3s"><b>50 / s</b><span>sentences scored on one 16-CPU node, 0 failed</span><small class="m">Measured</small></div><span class="op a fade" style="--d:.4s">→</span>
-      <div class="card a" style="--d:.5s"><b>≈ 250</b><span>live calls per node (a caller says about one sentence every 5 s)</span><small class="a">Assumption</small></div><span class="op a fade" style="--d:.6s">→</span>
-      <div class="card a" style="--d:.7s"><b>5 nodes</b><span>for 100,000 seniors: 2 calls a day, 3 min each, ×3 for peaks</span><small class="a">Assumption</small></div><span class="op a fade" style="--d:.8s">→</span>
-      <div class="card a" style="--d:.9s"><b>US$736</b><span>per 16 vCPU / 64 GB node a month, Singapore region, list price</span><small class="m">AWS, Nov 2026</small></div><span class="op a fade" style="--d:1s">=</span>
-      <div class="card res a pop" style="--d:1.1s"><b>S$0.05</b><span>per senior per month, compute. Hybrid and on-device users cost less.</span><small>vs S$1.50 price</small></div>
+  <section class="slide s-roll" data-sec="Business" data-glow="low" data-at="546">
+    <div class="kicker a fade">Rollout</div><span class="proposed a fade">Proposed plan</span>
+    <h1 class="title a soft" style="--d:.1s;font-size:62px">Two years, four phases, <em>a number to hit in each.</em></h1>
+    <div class="tl4" style="top:330px">
+      <div class="ph card a" style="--d:.25s"><span class="n">1</span><code>Months 0–3</code><h4>Ready</h4><div class="k">Business</div><p>Closed beta: 50 people from our circles and a community centre</p><div class="k">Tech</div><p>Android call-audio route; app-store release; two zones from the same manifests</p><div class="ok">50 users · every false alarm logged</div></div>
+      <div class="ph card a" style="--d:.4s"><span class="n">2</span><code>Months 3–6</code><h4>Pilot</h4><div class="k">Business</div><p>500 families through community centres and scam-awareness talks</p><div class="k">Tech</div><p>Scheduled BERT retraining with canary releases</p><div class="ok">≤ 1 false alarm per 50 genuine calls · 60% still active at month 6</div></div>
+      <div class="ph card a" style="--d:.55s"><span class="n">3</span><code>Months 6–12</code><h4>Launch</h4><div class="k">Business</div><p>Public launch in Singapore; ScamGuard Family at S$2.99</p><div class="k">Tech</div><p>Malay and Tamil detectors</p><div class="ok">40,000 installs · 2,000 paying families</div></div>
+      <div class="ph card a" style="--d:.7s"><span class="n">4</span><code>Months 12–24</code><h4>Grow</h4><div class="k">Business</div><p>Malaysia from month 18; Hokkien, Cantonese, Singlish</p><div class="k">Tech</div><p>Multi-region cluster, same manifests</p><div class="ok">30,000 paying families by year 3</div></div>
     </div>
-    <div class="roi">
-      <div class="card a" data-step="1"><h4>For a bank</h4><p>Protecting <b>10,000 seniors</b> costs <b>S$180,000 a year</b>. It pays for itself if it stops <b>five</b> scams: the average elderly victim loses <b>S$37,053</b>.</p>
-        <div class="five"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i></div></div>
-      <div class="card a" data-step="1" style="--d:.2s"><h4>Why it's cheap</h4><p>CPU only, no GPU. <b>33 pods in under 4 GiB</b>. BERT runs on only <b>56%</b> of sentences. Open-source parts, plain Kubernetes: no licences, no lock-in.</p></div>
-    </div>
-    <div class="foot">5 × US$736 ≈ S$4,800/month for 100,000 seniors (US$1 ≈ S$1.30). Node price: AWS m7i.4xlarge, ap-southeast-1 (GCP and Azure within 5%). Elderly average loss: SPF ASCB 2025. Assumptions in backup A3.</div>
-    <aside class="notes">P3 · And it's cheap to run. ⏸ We measured 50 sentences a second on one 16-CPU node. That's about 250 live calls. ⏸ A hundred thousand seniors needs about five nodes, around seven hundred US dollars each.
-⏸ That's five cents per senior per month, against a dollar fifty.
-(→) ⏸ For a bank protecting ten thousand seniors, it pays for itself if it stops five scams a year. (→) [10:35]</aside>
+    <div class="foot wide">We'll track scams flagged, false alarms per user per week, families onboarded, and taps to 1799.</div>
+    <aside class="notes">P3 · [9:06] Here's our proposed rollout. Every phase has a number we have to hit before moving on. ⏸ Three months to get ready: a beta with fifty people, real call audio on Android, and the cluster in two zones. ⏸ Then a pilot with five hundred families. False alarms under one in fifty genuine calls, and sixty percent still using it after six months. ⏸ Public launch within a year, with Malay and Tamil. ⏸ Then Malaysia, and thirty thousand paying families by year three. (→)</aside>
   </section>
 
-  <!-- 19 · go to market -->
-  <section class="slide s-gtm" data-sec="Business" data-glow="low" data-at="625">
-    <div class="kicker a fade">Go to market</div>
-    <h1 class="title a soft" style="--d:.1s">One bank, <em>then a telco, then the region.</em></h1>
-    <div class="road a fade" style="--d:.2s"><i class="ln"></i>
-      <div class="stp" style="left:0"><span class="dot">1</span><code>PILOT · 6 MONTHS</code><h4>One bank's senior customers</h4><p>5,000 seniors. We measure scams flagged, false alarms, families signed up, calls to 1799.</p></div>
-      <div class="stp" style="left:580px"><span class="dot">2</span><code>BUNDLE</code><h4>A telco plan add-on</h4><p>Telcos already sell scam add-ons at S$2.99–5.90 a month. Ours works during the call.</p></div>
-      <div class="stp" style="left:1160px"><span class="dot">3</span><code>EXPAND</code><h4>Malay, Tamil, then SEA</h4><p>New detectors per language, same cluster. Calls are Asia's top scam channel.</p></div>
-    </div>
-    <div class="foot">StarHub ScamSafe S$2.99–4.99/month; Singtel Mobile Protect S$5.90/month (research/market.md §10).</div>
-    <aside class="notes">P3 · We go to market in three steps. ⏸ A six-month pilot with one bank's senior customers, measuring scams flagged and false alarms. ⏸ Then a telco add-on: they already sell scam protection for three to six dollars a month. ⏸ Then Malay, Tamil, and the region. (→) [11:00]</aside>
-  </section>
-
-  <!-- 20 · objection: why would a bank pay -->
-  <section class="slide s-bank" data-sec="Business" data-glow="right" data-at="650">
+  <section class="slide s-why" data-sec="Business" data-glow="right" data-at="582">
     <div class="kicker a fade">But you might be thinking…</div>
-    <h1 class="title a soft" style="--d:.1s">“Why would a bank pay for this?”</h1>
-    <div class="answer a" data-step="1">Not because a rule makes it. <em>Because it's cheaper than the alternative.</em></div>
+    <h1 class="title a soft" style="--d:.1s">“Why would anyone install this, or pay for it?”</h1>
+    <div class="answer a" data-step="1">Protection is free. <em>Families pay for accuracy and peace of mind.</em></div>
     <div class="reasons">
-      <div class="card no a" data-step="1" style="--d:.3s"><h4>No mandate, honestly</h4><p>The Shared Responsibility Framework covers phishing, not call scams where the victim sends the money. We don't pitch liability.</p></div>
-      <div class="card a" data-step="1" style="--d:.45s"><h4>They already spend on this</h4><p>Money Lock, kill switches, anti-scam teams, goodwill payouts. Every senior who doesn't transfer is a cost avoided.</p></div>
-      <div class="card a" data-step="1" style="--d:.6s"><h4>Five scams pays for it</h4><p>S$180k a year protects 10,000 seniors. It also keeps their most loyal customers, and their trust.</p></div>
+      <div class="card a" data-step="1" style="--d:.3s"><h4>Installing is free</h4><p>No card. Anyone sets it up in a minute, for themselves or a parent.</p></div>
+      <div class="card a" data-step="1" style="--d:.45s"><h4>Paying is for more</h4><p>Cloud accuracy, five people, and a weekly view. One stopped scam covers it a thousand times over.</p></div>
+      <div class="card a" data-step="1" style="--d:.6s"><h4>How we'll prove it</h4><p>In the pilot: installs that stay active, conversion to Family, scams flagged.</p></div>
     </div>
-    <div class="bridge a" data-step="1" style="--d:.9s">But to live inside a bank's app, it has to answer in two seconds, and never go down.</div>
-    <div class="foot">MAS/IMDA Shared Responsibility Framework (effective 16 Dec 2024): digital phishing with unauthorised transactions only. See backup A7.</div>
-    <aside class="notes">P3 · You might be thinking: why would a bank pay? (→) ⏸ Honestly, no rule makes them. The Shared Responsibility Framework covers phishing, not this.
-⏸ They pay because it's cheaper. They already spend on Money Lock, anti-scam teams and goodwill payouts. Five stopped scams a year covers ten thousand seniors.
-⏸ But to live inside a bank's app, it has to answer in two seconds, and never go down. (→) [11:30]
-(Hand over to P4.)</aside>
+    <div class="bridge a" data-step="1" style="--d:.9s">To earn that trust, it has to answer in time, and keep answering when parts fail.</div>
+    <aside class="notes">P3 · [9:42] The fair question is: why would anyone install this, or pay? ⏸ (→) Installing is free and takes a minute. Paying buys accuracy and peace of mind. And the pilot is where we prove it: who stays, and who upgrades. ⏸⏸ But to earn that trust, it has to answer in time, and keep answering when things go wrong. ⏸ So, how did we build it? (→)
+(Hand over to Speaker 4.)</aside>
   </section>
 
-  <!-- ============================================================ PART 4 · CLOUD -->
-  <!-- 21 · requirements -->
-  <section class="slide s-reqs" data-sec="Cloud" data-glow="left" data-at="690">
+  <!-- ================================================================ PART 4 · CLOUD (P4) -->
+  <section class="slide s-reqs" data-sec="Cloud" data-glow="left" data-at="611">
     <div class="kicker a fade">Design goals</div>
-    <h1 class="title a soft" style="--d:.1s">A warning is useless <em>after two seconds.</em> Seven goals shaped every choice.</h1>
+    <h1 class="title a soft" style="--d:.1s">A warning is useless <em>after two seconds.</em></h1>
+    <div class="why2 a" style="--d:.3s"><b>2.75 s</b><p>In our 25 scripted calls, the caller's next sentence comes a median <em>2.75 s</em> after the last, and a quarter within 2.1 s. Under two seconds, the warning lands <em>before the next sentence</em>: right beside the one that caused it, while “read me the code” is still in the air.</p></div>
     <div class="reqs">
-      <div class="req card big a" style="--d:.25s"><code>R1</code><h4>2 seconds</h4><p>a verdict for every sentence</p></div>
-      <div class="req card a" style="--d:.33s"><code>R2</code><h4>Any phone</h4><p>only text goes to the server</p></div>
-      <div class="req card a" style="--d:.41s"><code>R3</code><h4>Two languages</h4><p>English and Mandarin</p></div>
-      <div class="req card a" style="--d:.49s"><code>R4</code><h4>Fault tolerant</h4><p>no single failure stops a verdict</p></div>
-      <div class="req card a" style="--d:.57s"><code>R5</code><h4>Elastic</h4><p>each detector scales on its own</p></div>
-      <div class="req card a" style="--d:.65s"><code>R6</code><h4>Private</h4><p>nothing kept without consent</p></div>
-      <div class="req card a" style="--d:.73s"><code>R7</code><h4>Keeps learning</h4><p>new models with no downtime</p></div>
-      <div class="req card a" style="--d:.81s;background:var(--brand-tint);box-shadow:none"><code>HOW</code><h4>Small services</h4><p>stateless, autoscaled, health-checked, on Kubernetes</p></div>
+      <div class="req card a" style="--d:.35s" data-cur-step="1"><code>R1</code><h4>2 seconds</h4><p>a verdict for every sentence</p></div>
+      <div class="req card a" style="--d:.41s" data-cur-step="2"><code>R2</code><h4>Any phone</h4><p>only text goes to the server</p></div>
+      <div class="req card a" style="--d:.47s" data-cur-step="3"><code>R3</code><h4>Two languages</h4><p>English and Mandarin</p></div>
+      <div class="req card a" style="--d:.53s" data-cur-step="4"><code>R4</code><h4>Fault tolerant</h4><p>no single failure stops a verdict</p></div>
+      <div class="req card a" style="--d:.59s" data-cur-step="5"><code>R5</code><h4>Elastic</h4><p>each detector scales on its own</p></div>
+      <div class="req card a" style="--d:.65s" data-cur-step="6"><code>R6</code><h4>Private</h4><p>nothing kept without consent</p></div>
+      <div class="req card a" style="--d:.71s" data-cur-step="7"><code>R7</code><h4>Keeps learning</h4><p>new models with no downtime</p></div>
+      <div class="req card a" style="--d:.77s" data-cur-step="8"><code>HOW</code><h4>Small services</h4><p>stateless, autoscaled, health-checked, on Kubernetes</p></div>
     </div>
-    <aside class="notes">P4 · So how is it built? ⏸ Everything starts from one number: two seconds. After that, the warning is useless.
-⏸ Seven goals: two seconds, any phone, two languages, no single failure stops a verdict, each piece scales alone, nothing kept without consent, and new models with no downtime. (→) [12:05]</aside>
+    <div class="foot">Our measurement: gaps between caller sentences in our 25 scripted call transcripts (median 2.75 s, lower quartile 2.1 s).</div>
+    <aside class="notes">P4 · [10:11] Everything starts from one number: two seconds. ⏸ Why two? ⏸ In our call scripts, after a scammer finishes a sentence, the next one comes about two and three-quarter seconds later. ⏸ Slower than that, and the warning shows up next to a sentence you've already moved past. ⏸ Under two seconds, it lands right beside the one that caused it. ⏸ So we set seven goals. (→) Two seconds. (→) Any phone, because only text goes to the server. (→) Two languages. (→) No single failure stops a verdict. (→) Each part scales on its own. (→) Nothing kept without consent. (→) New models, no downtime. (→) And how: small, stateless services on Kubernetes. (→)</aside>
   </section>
 
-  <!-- 22 · architecture -->
-  <section class="slide s-arch" data-sec="Cloud" data-glow="calm" data-at="715">
+  <section class="slide s-arch2" data-sec="Cloud" data-glow="calm" data-at="656" data-steps="6" data-nobrand>
     <div class="kicker a fade">Architecture</div>
-    <h1 class="title a soft" style="--d:.1s;font-size:60px">One sentence, <em>four tiers.</em> Only the Ingress is public.</h1>
-    <svg class="arch" viewBox="0 0 1780 790">
-      <g class="tier" style="--k:0"><rect class="frame" x="230" y="0" width="1550" height="140" rx="22"/><text class="tl" x="250" y="30">Edge</text>
-        <g class="box key"><rect x="300" y="38" width="560" height="86" rx="18"/><text class="t" x="580" y="76">Ingress · TLS ends here</text><text class="s" x="580" y="104">/api → gateway · / → web app · /models · /fl</text></g></g>
-      <g class="tier" style="--k:1"><rect class="frame" x="230" y="160" width="1550" height="380" rx="22"/><text class="tl" x="250" y="190">App · namespace scamguard</text>
-        <g class="box key"><rect x="270" y="220" width="270" height="120" rx="18"/><text class="t" x="405" y="268">Gateway</text><text class="s" x="405" y="296">Rust · fans out each sentence</text><text class="s" x="405" y="320">detectors ≤ 1.4 s</text></g>
-        <g class="box"><rect x="600" y="220" width="270" height="120" rx="18"/><text class="t" x="735" y="268">Envoy</text><text class="s" x="735" y="296">per-request gRPC balancing</text><text class="s" x="735" y="320">health checks, retries</text></g>
-        <text class="s" x="1300" y="216" style="font:600 16px var(--sans);fill:var(--brand);text-anchor:middle;letter-spacing:.06em">6 DETECTORS · PYTHON gRPC · AUTOSCALE 1–4</text>
-        <g class="box"><rect x="935" y="232" width="240" height="56" rx="14"/><text class="t" x="1055" y="268" style="font-size:20px">urgency · en</text></g>
-        <g class="box"><rect x="1185" y="232" width="240" height="56" rx="14"/><text class="t" x="1305" y="268" style="font-size:20px">money / OTP · en</text></g>
-        <g class="box"><rect x="1435" y="232" width="250" height="56" rx="14"/><text class="t" x="1560" y="268" style="font-size:20px">impersonation · en</text></g>
-        <g class="box"><rect x="935" y="298" width="240" height="56" rx="14"/><text class="t" x="1055" y="334" style="font-size:20px">urgency · 中文</text></g>
-        <g class="box"><rect x="1185" y="298" width="240" height="56" rx="14"/><text class="t" x="1305" y="334" style="font-size:20px">money / OTP · 中文</text></g>
-        <g class="box"><rect x="1435" y="298" width="250" height="56" rx="14"/><text class="t" x="1560" y="334" style="font-size:20px">impersonation · 中文</text></g>
-        <g class="box key"><rect x="600" y="400" width="270" height="116" rx="18"/><text class="t" x="735" y="446">Aggregator</text><text class="s" x="735" y="474">Rust · stateless · 2 replicas</text><text class="s" x="735" y="498">the judge</text></g>
-        <g class="box"><rect x="935" y="400" width="370" height="116" rx="18"/><text class="t" x="1120" y="446">BERT · second opinion</text><text class="s" x="1120" y="474">DistilBERT int8 · last 5 sentences</text><text class="s" x="1120" y="498">asked only when unsure</text></g>
-        <g class="box"><rect x="1370" y="400" width="315" height="116" rx="18"/><text class="t" x="1527" y="446">Web app</text><text class="s" x="1527" y="474">nginx · the same app</text><text class="s" x="1527" y="498">in a browser</text></g></g>
-      <g class="tier" style="--k:2"><rect class="frame" x="230" y="560" width="1550" height="110" rx="22"/><text class="tl" x="250" y="590">Data</text>
-        <g class="box"><rect x="270" y="598" width="270" height="60" rx="14"/><text class="t" x="405" y="636" style="font-size:20px">Review queue · encrypted</text></g>
-        <g class="box key"><rect x="600" y="598" width="270" height="60" rx="14"/><text class="t" x="735" y="636" style="font-size:20px">Redis · call memory, 1 h</text></g>
-        <g class="box"><rect x="935" y="598" width="370" height="60" rx="14"/><text class="t" x="1120" y="636" style="font-size:20px">Model registry · versioned</text></g>
-        <g class="box"><rect x="1370" y="598" width="315" height="60" rx="14"/><text class="t" x="1527" y="636" style="font-size:20px">Prometheus + Grafana</text></g></g>
-      <g class="tier" style="--k:3"><rect class="frame" x="230" y="690" width="1550" height="100" rx="22"/><text class="tl" x="250" y="720">Learning</text>
-        <g class="box"><rect x="270" y="728" width="430" height="50" rx="14"/><text class="t" x="485" y="761" style="font-size:19px">Weekly retrain · CronJob + release check</text></g>
-        <g class="box"><rect x="760" y="728" width="480" height="50" rx="14"/><text class="t" x="1000" y="761" style="font-size:19px">Federated learning · Flower + 10 phone pods</text></g>
-        <g class="box"><rect x="1300" y="728" width="385" height="50" rx="14"/><text class="t" x="1492" y="761" style="font-size:19px">Model download · update inbox</text></g></g>
-      <g class="box key"><rect x="0" y="300" width="190" height="150" rx="22"/><text class="t" x="95" y="364">Phone</text><text class="s" x="95" y="392">Android · iPhone</text><text class="s" x="95" y="416">or browser</text></g>
-      <path class="wire hot" d="M190 375 C 245 375 250 81 300 81"/>
-      <path class="wire hot" d="M405 124 L 405 220"/>
-      <path class="wire hot" d="M540 280 L 600 280"/>
-      <path class="wire hot" d="M870 280 L 935 280"/>
-      <path class="wire hot" d="M735 340 L 735 400"/>
-      <path class="wire hot" d="M735 516 L 735 598"/>
-      <path class="wire hot" d="M870 458 L 935 458"/>
-      <circle r="11" fill="#6650A4" style="filter:drop-shadow(0 0 10px rgba(102,80,164,.8))">
-        <animateMotion dur="5s" repeatCount="indefinite" begin="2s" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"
-          path="M190 375 C 245 375 250 81 300 81 L 405 81 L 405 280 L 935 280 L 735 280 L 735 458 L 735 598 L 735 458 L 935 458 L 735 458 L 540 458 L 405 458 L 190 400"/></circle>
-    </svg>
-    <aside class="notes">P4 · Here's one sentence's journey. ⏸ The phone sends it over HTTPS to the Ingress, the only public door. The gateway fans it out to three detectors at once, through Envoy.
-⏸ The aggregator judges, using the call's history in Redis. And it asks BERT only when the fast detectors are unsure.
-⏸ Underneath: data, and a learning tier that retrains models without collecting calls. Every service here scales and restarts on its own. (→) [12:55]</aside>
+    <h1 class="title a soft" style="--d:.1s;font-size:56px">One sentence, <em>four tiers.</em></h1>
+    <div class="archcap a fade" style="--d:.3s"><b>→</b><span></span></div>
+    <div class="archx a fade" style="--d:.2s"><svg viewBox="0 0 1600 830">
+      <g class="bx" data-k="phones"><rect x="10" y="100" width="160" height="120" rx="14" stroke="#C2410C"/><text class="t" x="90" y="140">Phones</text><text class="s" x="90" y="166">Android + iPhone</text><text class="s" x="90" y="186">levels 1–3</text><text class="s" x="90" y="206">(or a browser)</text></g>
+      <rect x="200" y="40" width="1190" height="790" rx="22" fill="rgba(255,255,255,.45)" stroke="#D9D2E6" stroke-width="2"/>
+      <text x="222" y="76" style="font-size:21px;font-weight:700;fill:#1B1726">Laptop · Docker Desktop · minikube (single-node Kubernetes cluster)</text>
+      <rect class="fr" x="215" y="92" width="1160" height="100" rx="14" stroke="#C2410C"/><text class="tl" x="232" y="116" fill="#C2410C">Edge tier</text>
+      <g class="bx" data-k="ingress"><rect x="330" y="104" width="920" height="76" rx="12" stroke="#C2410C" style="fill:#FFF7F0"/><text class="t" x="790" y="136">Ingress · ingress-nginx, TLS ends here</text><text class="s" x="790" y="162">/api → gateway · / → web app · /models → model-download · /fl → fl-inbox</text></g>
+      <rect class="fr" x="215" y="210" width="1160" height="295" rx="14" stroke="#1D4ED8"/><text class="tl" x="232" y="234" fill="#1D4ED8">App tier · namespace scamguard</text>
+      <g class="bx" data-k="gateway"><rect x="310" y="248" width="190" height="96" rx="12" stroke="#1D4ED8"/><text class="t" x="405" y="282">Gateway</text><text class="s" x="405" y="306">Rust · 1 replica</text><text class="s" x="405" y="326">parallel fan-out</text></g>
+      <g class="bx" data-k="envoy"><rect x="540" y="248" width="200" height="96" rx="12" stroke="#1D4ED8"/><text class="t" x="640" y="282">Envoy</text><text class="s" x="640" y="306">per-request gRPC balancing</text><text class="s" x="640" y="326">health checks, retries</text></g>
+      <text class="lbl" x="503" y="286" fill="#1D4ED8">gRPC</text>
+      <g class="bx" data-k="detectors"><rect x="780" y="250" width="430" height="100" rx="12" stroke="#1D4ED8" stroke-dasharray="6 5" style="fill:rgba(255,255,255,.6)"/></g>
+      <text class="lbl" x="790" y="242" fill="#1D4ED8">6 detector workers · Python gRPC · HPA 1–4</text>
+      <g class="bx" data-k="d"><rect x="795" y="262" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="860" y="287" style="font-size:17px">urgency-en</text></g>
+      <g class="bx" data-k="d"><rect x="930" y="262" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="995" y="287" style="font-size:17px">money-en</text></g>
+      <g class="bx" data-k="d"><rect x="1065" y="262" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="1130" y="287" style="font-size:17px">impers.-en</text></g>
+      <g class="bx" data-k="d"><rect x="795" y="306" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="860" y="331" style="font-size:17px">urgency-zh</text></g>
+      <g class="bx" data-k="d"><rect x="930" y="306" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="995" y="331" style="font-size:17px">money-zh</text></g>
+      <g class="bx" data-k="d"><rect x="1065" y="306" width="130" height="36" rx="9" stroke="#1D4ED8"/><text class="t" x="1130" y="331" style="font-size:17px">impers.-zh</text></g>
+      <g class="bx" data-k="aggregator"><rect x="540" y="395" width="200" height="94" rx="12" stroke="#7C3AED"/><text class="t" x="640" y="429">Aggregator</text><text class="s" x="640" y="453">Rust · 2 replicas</text><text class="s" x="640" y="473">decision table</text></g>
+      <text class="lbl" x="650" y="376" fill="#1D4ED8">scores</text>
+      <g class="bx" data-k="bert"><rect x="780" y="395" width="210" height="94" rx="12" stroke="#7C3AED"/><text class="t" x="885" y="429">BERT</text><text class="s" x="885" y="453">DistilBERT int8 ONNX</text><text class="s" x="885" y="473">HPA 2–4 · only if unsure</text></g>
+      <g class="bx" data-k="web"><rect x="1035" y="395" width="175" height="94" rx="12" stroke="#1D4ED8"/><text class="t" x="1122" y="433">web app</text><text class="s" x="1122" y="458">nginx · browser UI</text></g>
+      <rect class="fr" x="215" y="522" width="1160" height="130" rx="14" stroke="#7C3AED"/><text class="tl" x="232" y="546" fill="#7C3AED">Data tier</text>
+      <g class="bx"><rect x="245" y="558" width="215" height="80" rx="12" stroke="#7C3AED"/><text class="t" x="352" y="590">Review queue</text><text class="s" x="352" y="614">consented · masked · encrypted</text></g>
+      <g class="bx" data-k="redis"><rect x="500" y="558" width="200" height="80" rx="12" stroke="#7C3AED"/><text class="t" x="600" y="590">Redis</text><text class="s" x="600" y="614">call memory · TTL 1 h</text></g>
+      <g class="bx"><rect x="740" y="558" width="250" height="80" rx="12" stroke="#7C3AED"/><text class="t" x="865" y="590">Model registry</text><text class="s" x="865" y="614">versioned · release check</text></g>
+      <g class="bx"><rect x="1030" y="558" width="180" height="80" rx="12" stroke="#7C3AED"/><text class="t" x="1120" y="590">Prometheus</text><text class="s" x="1120" y="614">+ Grafana · counts only</text></g>
+      <rect class="fr" x="215" y="670" width="1160" height="145" rx="14" stroke="#0F7A5C"/><text class="tl" x="232" y="694" fill="#0F7A5C">Learning &amp; delivery tier</text>
+      <g class="bx"><rect x="245" y="710" width="215" height="88" rx="12" stroke="#0F7A5C"/><text class="t" x="352" y="745">Retrain</text><text class="s" x="352" y="770">CronJob, weekly + release check</text></g>
+      <g class="bx"><rect x="500" y="710" width="300" height="88" rx="12" stroke="#0F7A5C"/><text class="t" x="650" y="745">Flower + 10 phone pods</text><text class="s" x="650" y="770">FedAvg · clipping + noise</text></g>
+      <g class="bx"><rect x="840" y="710" width="370" height="88" rx="12" stroke="#0F7A5C"/><text class="t" x="1025" y="745">model-download ×2 · fl-inbox</text><text class="s" x="1025" y="770">phones download models, upload noisy updates</text></g>
+      <g class="bx"><rect x="1420" y="210" width="175" height="295" rx="14" stroke="#7C7891"/><text class="t" x="1507" y="246">Container images</text><text class="s" x="1507" y="280">13 images built</text><text class="s" x="1507" y="300">on the laptop and</text><text class="s" x="1507" y="320">loaded into minikube</text><text class="s" x="1507" y="350">gateway, aggregator,</text><text class="s" x="1507" y="370">6 detectors, BERT,</text><text class="s" x="1507" y="390">review, retrain, web,</text><text class="s" x="1507" y="410">model-download</text></g>
+      <path class="w" d="M1420 360 L1392 360" stroke="#7C7891"/>
+      <path class="w" d="M170 158 L330 150" stroke="#C2410C"/>
+      <path class="w" d="M405 180 L405 248" stroke="#C2410C"/>
+      <path class="w" d="M1250 160 L1300 160 L1300 442 L1210 442" stroke="#C2410C"/>
+      <path class="w" d="M1300 442 L1300 760 L1210 760" stroke="#C2410C"/>
+      <path class="w" d="M500 296 L540 296" stroke="#1D4ED8"/>
+      <path class="w" d="M740 296 L780 296" stroke="#1D4ED8"/>
+      <path class="w" d="M640 344 L640 395" stroke="#1D4ED8"/>
+      <path class="w" d="M740 432 L780 432" stroke="#7C3AED"/><path class="w" d="M780 452 L740 452" stroke="#7C3AED"/>
+      <path class="w" d="M590 489 L590 558" stroke="#7C3AED"/><path class="w" d="M640 558 L640 489" stroke="#7C3AED"/>
+      <path class="w" d="M352 344 L352 558" stroke="#0F7A5C" stroke-dasharray="7 6"/><text class="lbl" x="362" y="460" fill="#0F7A5C">/v1/report (consented)</text>
+      <path class="w" d="M352 638 L352 710" stroke="#0F7A5C"/>
+      <path class="w" d="M940 638 L940 710" stroke="#0F7A5C"/>
+      <path class="w" d="M840 754 L800 754" stroke="#0F7A5C"/>
+      <path class="w" d="M460 742 L478 742 L478 662 L900 662 L900 638" stroke="#0F7A5C" stroke-dasharray="7 6"/>
+      <path class="w" d="M960 558 L960 489" stroke="#7C3AED" stroke-dasharray="7 6"/><text class="lbl" x="968" y="530" fill="#7C3AED">model rollout</text>
+      <circle class="adot" r="12" cx="95" cy="160" fill="#7C4DFF" opacity="0" style="filter:drop-shadow(0 0 10px rgba(124,77,255,.9))"/>
+    </svg></div>
+    <aside class="notes">P4 · [10:56] Let's follow one sentence. ⏸ (→) The phone sends it over HTTPS to the Ingress, the only door open to the internet. ⏸ (→) The gateway sends it over gRPC, through Envoy, to the detectors, all at once. ⏸ (→) Each detector scores one warning sign, like urgency, in a few milliseconds. ⏸ (→) The aggregator combines those scores with what's already been said in the call. ⏸ (→) Only if it's unsure does it ask BERT, a bigger language model, for a second opinion. ⏸ (→) And the verdict is back on the phone in well under a hundred milliseconds. (→)</aside>
   </section>
 
-  <!-- 23 · timing -->
-  <section class="slide s-time" data-sec="Cloud" data-glow="right" data-at="765">
-    <div class="kicker a fade">One sentence, measured</div>
-    <h1 class="title a soft" style="--d:.1s">We have 2,000 ms. <em>We use under 100.</em></h1>
-    <div class="budget a fade" style="--d:.2s"><span class="callout">42–91 ms, BERT included</span><div class="bar"><i class="used"></i></div><div class="lab"><span>0 ms</span><span>the 2,000 ms budget</span></div></div>
-    <div class="wf">
-      <div class="card a" style="--d:.4s"><code>Edge</code><h4>Ingress</h4><b>TLS</b><p>HTTPS ends here; about 10 ms</p></div>
-      <div class="card a" style="--d:.5s"><code>Fan-out</code><h4>Gateway</h4><b>×3</b><p>three detectors called at once</p></div>
-      <div class="card a" style="--d:.6s"><code>Detectors</code><h4>Signs</h4><b>4–19 ms</b><p>each, in parallel; deadline 1.4 s</p></div>
-      <div class="card a" style="--d:.7s"><code>Judge</code><h4>Aggregator</h4><b>+ Redis</b><p>adds the call's history; deadline 550 ms</p></div>
-      <div class="card dash a" style="--d:.8s"><code>Only if unsure</code><h4>BERT</h4><b>30–80 ms</b><p>int8 ONNX on CPU</p></div>
-      <div class="card a" style="--d:.9s;background:var(--brand)"><code style="color:#EADDFF">Verdict</code><h4 style="color:#fff">Phone</h4><b style="color:#fff">42–91 ms</b><p style="color:rgba(255,255,255,.85)">per sentence, end to end</p></div>
+  <section class="slide s-tech" data-sec="Cloud" data-glow="right" data-at="698">
+    <div class="kicker a fade">Why these technologies</div>
+    <h1 class="title a soft" style="--d:.1s">Every choice, <em>and what it cost us.</em></h1>
+    <div class="tech6">
+      <div class="card a" style="--d:.25s"><h4>Six detector services<small>one per sign, per language</small></h4><p>Each scales and retrains on its own. A crash loses one sign, not the verdict.</p><div class="tr"><b>Trade-off:</b> more services to deploy and watch</div></div>
+      <div class="card a" style="--d:.33s"><h4>Rust gateway and aggregator<small>the hot path</small></h4><p>Predictable, low latency and a small memory footprint on every sentence.</p><div class="tr"><b>Trade-off:</b> slower to write than Python</div></div>
+      <div class="card a" style="--d:.41s"><h4>gRPC between services<small>typed contracts</small></h4><p>Small, fast calls with a fixed schema between gateway, detectors and aggregator.</p><div class="tr"><b>Trade-off:</b> long connections break plain load balancing</div></div>
+      <div class="card a" style="--d:.49s"><h4>Envoy, not a full mesh<small>only what we needed</small></h4><p>Per-request balancing and health checks, with no code change.</p><div class="tr"><b>Trade-off:</b> no mTLS or tracing out of the box</div></div>
+      <div class="card a" style="--d:.57s"><h4>Kubernetes, not serverless<small>models stay warm</small></h4><p>Models stay loaded in memory (BERT is 136 MB), long gRPC streams, autoscaling, any cloud.</p><div class="tr"><b>Trade-off:</b> we run and pay for a cluster</div></div>
+      <div class="card a" style="--d:.65s"><h4>A cascade, CPU only<small>int8 BERT on demand</small></h4><p>Tiny models on every sentence; BERT on 56% of them. No GPUs at all.</p><div class="tr"><b>Trade-off:</b> the hardest calls wait for BERT</div></div>
     </div>
-    <div class="loadline a fade" style="--d:1.1s"><span>Light load: <b>41 ms median</b>, p99 108 ms</span><span>50 requests/s: <b>419 ms median</b>, p99 1.5 s, still inside 2 s</span></div>
-    <div class="foot">Real gateway log, one sentence of a live call; latency from replay and load tests on one node (README, “Reliability, at a glance”). HTTPS overhead from the Ingress measurement.</div>
-    <aside class="notes">P4 · These are real timings from our gateway log. ⏸ Each detector answers in a few milliseconds, all three in parallel. A whole sentence, BERT included, takes under a hundred.
-⏸ Even at fifty requests a second, the slowest one percent finish in a second and a half. Inside the budget. (→) [13:25]</aside>
+    <aside class="notes">P4 · [11:38] Each of these choices had a trade-off. ⏸ Six separate detectors: if one crashes, you lose one warning sign, not the verdict, but there's more to deploy and watch. ⏸ Kubernetes, not serverless: our models stay loaded, so there's no cold start mid-call, but we run a cluster. ⏸ Envoy rather than a full mesh, because we only needed even balancing. ⏸ And no GPUs anywhere. (→)</aside>
   </section>
 
-  <!-- 24 · cascade -->
-  <section class="slide s-cascade" data-sec="Cloud" data-glow="left" data-at="795">
+  <section class="slide s-cascade" data-sec="Cloud" data-glow="left" data-at="726">
     <div class="kicker a fade">The cascade</div>
     <h1 class="title a soft" style="--d:.1s">A red alert needs <em>two voices</em> to agree.</h1>
     <div class="lanes">
-      <div class="lane card a left" style="--d:.3s"><div class="in">Calm<small>fast score &lt; 0.45</small></div><div class="mid">BERT isn't asked. Cheap, and most sentences stop here.</div><span class="out pill p-safe"><i>✓</i>Safe</span></div>
-      <div class="lane card a left" style="--d:.45s"><div class="in">Unsure<small>0.45 – 0.6</small></div><div class="mid">Ask BERT, which reads the <b>last five sentences</b> together.</div><span class="out pill p-warn"><i>!</i>Be careful</span></div>
-      <div class="lane card a left" style="--d:.6s"><div class="in">Alarmed<small>≥ 0.6</small></div><div class="mid">Red <b>only if BERT agrees</b>. If it disagrees, amber, never straight to safe.</div><span class="out pill p-scam"><i>✕</i>Scam</span></div>
+      <div class="lane card a left" style="--d:.3s"><div class="in">Calm<small>fast score &lt; 0.45</small></div><div class="mid">BERT isn't asked. Cheap, and most sentences stop here.</div><span class="out vb safe"><i><svg><use href="#i-check"/></svg></i>Safe</span></div>
+      <div class="lane card a left" style="--d:.45s"><div class="in">Unsure<small>0.45 – 0.6</small></div><div class="mid">Ask BERT, which reads the <b>last five sentences</b> together.</div><span class="out vb warn"><i><svg><use href="#i-alert"/></svg></i>Be careful</span></div>
+      <div class="lane card a left" style="--d:.6s"><div class="in">Alarmed<small>≥ 0.6</small></div><div class="mid">Red <b>only if BERT agrees</b>. If it disagrees, amber, never straight to safe.</div><span class="out vb scam"><i><svg><use href="#i-x"/></svg></i>Scam</span></div>
     </div>
     <div class="cmp">
-      <div class="card a" data-step="1"><b>0.923</b>call-level F1: the same as running BERT on everything</div>
+      <div class="card a" data-step="1"><b>0.923</b>call-level F1, the same as running BERT on everything</div>
       <div class="card a" data-step="1" style="--d:.15s"><b>56%</b>of sentences reach BERT, not 100%</div>
-      <div class="card a" data-step="1" style="--d:.3s"><b>Still decides</b>with BERT scaled to zero. BERT-only gave no verdict at all</div>
+      <div class="card a" data-step="1" style="--d:.3s"><b>Answers without BERT</b>if BERT is slow or down, the fast detectors still give a verdict</div>
     </div>
-    <div class="foot">Same 23 calls replayed three ways: fast only, BERT only, cascade. Full rule table: backup A1.</div>
-    <aside class="notes">P4 · Why not just use BERT on everything? ⏸ It's slow, and if it's down, you get nothing. So we cascade.
-⏸ Calm: safe, BERT isn't asked. Unsure: ask BERT. Alarmed: red only if BERT agrees. If it disagrees, amber, never straight to safe.
-(→) ⏸ Same accuracy as BERT on everything, BERT reads only half the sentences, and with BERT switched off the cascade still decides. (→) [14:05]</aside>
+    <div class="foot">Same 23 calls replayed three ways: fast only, BERT only, cascade. Without BERT a verdict is capped at Be careful unless two signs are very strong.</div>
+    <aside class="notes">P4 · [12:06] So how does it decide? Think of it as two opinions. ⏸ If the fast detectors are calm, it's safe and BERT isn't asked. That's most sentences. ⏸ If they're unsure, BERT reads the last five sentences and weighs in. ⏸ And red only happens if the detectors are alarmed and BERT agrees. If BERT disagrees, it's amber, never straight to safe. ⏸ (→) Same accuracy as BERT on everything, with BERT on only about half the sentences. ⏸ And if BERT is down, you still get an answer. (→)</aside>
   </section>
 
-  <!-- 25 · stateless + Redis -->
-  <section class="slide s-state" data-sec="Cloud" data-glow="right" data-at="835">
+  <section class="slide s-agg" data-sec="Cloud" data-glow="right" data-at="765">
     <div class="kicker a fade">Stateless judges</div>
-    <h1 class="title a soft" style="--d:.1s">Any replica, any sentence. <em>No locks.</em></h1>
-    <div class="race a fade" style="--d:.2s">
-      <div class="agg card" style="top:30px"><h4>Aggregator 1</h4><p>sentence 7 of call A</p></div>
-      <div class="agg card" style="top:330px"><h4>Aggregator 2</h4><p>sentence 8 of call A</p></div>
-      <div class="redis card"><h4>Redis</h4><p>call A's history</p><div class="ver">version 41 → 42</div></div>
-      <svg viewBox="0 0 980 560"><path d="M300 90 C 470 90 480 250 640 250" fill="none" stroke="#CFC6E2" stroke-width="3"/><path d="M300 390 C 470 390 480 290 640 290" fill="none" stroke="#CFC6E2" stroke-width="3"/>
-        <circle r="12" fill="#6650A4"><animateMotion dur="4s" repeatCount="indefinite" begin="1s" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M300 90 C 470 90 480 250 640 250"/></circle>
-        <circle r="12" fill="#F9A825"><animateMotion dur="4s" repeatCount="indefinite" begin="1s" keyPoints="0;.9;.55;1;1" keyTimes="0;.38;.55;.85;1" calcMode="linear" path="M300 390 C 470 390 480 290 640 290"/></circle>
-        <text x="470" y="470" style="font:500 18px var(--sans);fill:#B97A00;text-anchor:middle">version changed? re-read, retry</text></svg>
+    <h1 class="title a soft" style="--d:.1s">Two aggregators, <em>no single point of failure.</em></h1>
+    <div class="duoagg a fade" style="--d:.2s">
+      <div class="src card"><h4>Gateway</h4><p>sentences of every call</p></div>
+      <div class="ag ag1 card"><h4>Aggregator 1</h4><p>any sentence, any call</p></div>
+      <div class="ag ag2 card"><h4>Aggregator 2</h4><p>any sentence, any call</p></div>
+      <span class="x"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
+      <svg viewBox="0 0 860 560"><path d="M200 290 C 290 290 290 90 380 90" fill="none" stroke="#CFC6E2" stroke-width="3"/><path d="M200 290 C 290 290 290 360 380 360" fill="none" stroke="#CFC6E2" stroke-width="3"/>
+        <circle r="10" fill="#6650A4"><animateMotion dur="1.5s" repeatCount="indefinite" path="M200 290 C 290 290 290 90 380 90"/></circle>
+        <circle r="10" fill="#A78BFA"><animateMotion dur="1.5s" begin=".75s" repeatCount="indefinite" path="M200 290 C 290 290 290 360 380 360"/></circle></svg>
     </div>
-    <div class="codecard card a right" style="--d:.4s"><span class="c">-- SAVE_LUA · backend/aggregator/src/store.rs</span>
-<span class="k">local</span> current = redis.call('HGET', KEYS[1],
-                 'version') or '0'
-<span class="k">if</span> current ~= ARGV[1] <span class="k">then return</span> 0 <span class="k">end</span>
-<span class="c">-- else write state, version + 1</span></div>
-    <div class="facts3">
-      <div class="a" style="--d:.6s"><i>1</i><span><b>Version check on every write</b>, so two replicas never overwrite each other.</span></div>
-      <div class="a" style="--d:.75s"><i>2</i><span><b>Clash? Re-read and retry</b>, up to 20 times with a short random wait.</span></div>
-      <div class="a" style="--d:.9s"><i>3</i><span><b>Redis down? Return an error, never a guess.</b> Consistency over availability: we won't judge a call without its history.</span></div>
+    <div class="why4">
+      <div class="card a" style="--d:.4s"><i>1</i><div><h4>Either can judge any sentence</h4><p>They keep no call state of their own; the call's history is shared.</p></div></div>
+      <div class="card a" style="--d:.52s"><i>2</i><div><h4>Lose one, keep answering</h4><p>We killed one mid-load: 6 of 1,628 requests failed, all within 3 s.</p></div></div>
+      <div class="card a" style="--d:.64s"><i>3</i><div><h4>Update with no downtime</h4><p>New versions roll out one replica at a time.</p></div></div>
+      <div class="card a" style="--d:.76s"><i>4</i><div><h4>No overwrites</h4><p>A version check on every save stops two judges writing over the same call.</p></div></div>
     </div>
-    <aside class="notes">P4 · The aggregator keeps no state. Any replica can take any sentence, and a restart loses nothing.
-⏸ Two replicas can race on the same call. A version check in Redis stops them overwriting each other, without locks. The loser re-reads and retries.
-⏸ And if Redis itself is down, we return an error rather than guess. For a scam warning, a wrong answer is worse than a late one. (→) [14:40]
-(Hand over to P5.)</aside>
+    <div class="foot">Our fault-injection test: Kubernetes on minikube, one 16-CPU laptop node, under load.</div>
+    <aside class="notes">P4 · [12:45] Why two aggregators? ⏸ Because neither keeps a call to itself. Either one can judge any sentence. ⏸ So when we killed one under load, the other carried on: six requests out of sixteen hundred failed, all within three seconds. ⏸ We update them one at a time, so no downtime. ⏸ And a version check on every save stops them overwriting each other. (→)
+(Hand over to Speaker 5.)</aside>
   </section>
 
-  <!-- 26 · Envoy -->
-  <section class="slide s-envoy" data-sec="Cloud" data-glow="left" data-at="870">
+  <!-- ================================================================ PART 5 · CLOUD + AI (P5) -->
+  <section class="slide s-envoy2" data-sec="Cloud" data-glow="left" data-at="792">
     <div class="kicker a fade">Load balancing gRPC</div>
-    <h1 class="title a soft" style="--d:.1s">A Kubernetes Service balances connections, <em>not requests.</em></h1>
-    <div class="lb">
-      <div class="card bad a left" style="--d:.3s"><h4>Before: a plain Service</h4><div class="pods"><div class="pod"><div class="bar" style="--h:210px"></div><b>1,533</b><span>pod A</span></div><div class="pod zero"><div class="bar" style="--h:4px"></div><b>0</b><span>pod B, idle</span></div></div></div>
-      <div class="card good a right" style="--d:.5s"><h4>After: Envoy + headless Services</h4><div class="pods"><div class="pod"><div class="bar" style="--h:204px"></div><b>1,783</b><span>pod A</span></div><div class="pod"><div class="bar" style="--h:204px"></div><b>1,781</b><span>pod B</span></div></div></div>
+    <h1 class="title a soft" style="--d:.1s">A Kubernetes Service balances connections, <em class="l2">not requests.</em></h1>
+    <div class="ba">
+      <div class="card bad a left" style="--d:.3s"><h4>Before: a plain Service</h4><div class="pods"><div class="pod"><div class="bar" style="--h:240px"></div><b>1,533</b><span>pod A</span></div><div class="pod zero"><div class="bar" style="--h:6px"></div><b>0</b><span>pod B, idle</span></div></div><p class="cap">One long gRPC connection: the new pod never gets work</p></div>
+      <div class="card good a right" data-step="1"><h4>After: Envoy + headless Services</h4><div class="pods"><div class="pod"><div class="bar" style="--h:232px"></div><b>1,783</b><span>pod A</span></div><div class="pod"><div class="bar" style="--h:232px"></div><b>1,781</b><span>pod B</span></div></div><p class="cap">Every request balanced, every pod health-checked</p></div>
     </div>
-    <div class="lede a" style="--d:.8s;top:900px">gRPC keeps one long connection, so a new replica sat idle. Envoy spreads each request and health-checks every pod. <b style="color:var(--ink)">No application code changed.</b></div>
-    <aside class="notes">P5 · Here's a problem we only found by measuring. ⏸ We scaled a detector to two pods, and one did all the work. gRPC keeps one long connection, and a Kubernetes Service balances connections, not requests.
-⏸ We put Envoy in front, with headless Services. Now it's 1,783 against 1,781. No code changed. (→) [15:05]</aside>
+    <div class="envoy-line a" data-step="1" style="--d:.4s"><b>No application code changed.</b> We found this only by measuring.</div>
+    <div class="foot">Our load test: requests served per pod, Kubernetes on minikube, one laptop node, before and after adding Envoy.</div>
+    <aside class="notes">P5 · [13:12] Here's something we only found by measuring. ⏸ We scaled a detector to two pods, and one did all the work while the other sat idle. ⏸ gRPC holds one long connection, and Kubernetes balances connections, not requests. ⏸ (→) Put Envoy in front, and every request gets balanced: seventeen eighty-three against seventeen eighty-one. ⏸ Not a line of app code changed. (→)</aside>
   </section>
 
-  <!-- 27 · autoscaling -->
-  <section class="slide s-scale" data-sec="Cloud" data-glow="right" data-at="895">
+  <section class="slide s-scale2" data-sec="Cloud" data-glow="right" data-at="819">
     <div class="kicker a fade">Autoscaling under load</div>
     <h1 class="title a soft" style="--d:.1s">Every detector and BERT <em>scaled out on its own.</em></h1>
-    <div class="scale">
-      <div class="card a left" style="--d:.3s"><h4 style="font:700 15px var(--sans);letter-spacing:.22em;color:var(--brand);text-transform:uppercase">money / OTP · 中文</h4>
-        <div class="podrow"><i class="first" style="--k:0">pod 1</i><i style="--k:1">pod 2</i><i style="--k:2">pod 3</i><i style="--k:3">pod 4</i></div>
-        <p class="cap">At <b>322%</b> of its CPU request under 40 simulated users, it went from <b>1 to 4 pods</b>, then back to the minimum <b>102 s</b> after the peak.</p></div>
-      <div class="metrics">
-        <div class="card a right" style="--d:.5s"><b>419 ms</b><span>median at 50 requests a second</span></div>
-        <div class="card a right" style="--d:.65s"><b>1.5 s</b><span>p99, still inside the 2 s budget</span></div>
-        <div class="card a right" style="--d:.8s"><b>0</b><span>failed requests while scaling</span></div>
-        <div class="card a right" style="--d:.95s"><b>7</b><span>autoscalers: 6 detectors + BERT, 50% CPU target</span></div>
+    <div class="scale2">
+      <div class="card big a left" style="--d:.3s"><h4>money / OTP · 中文 · under 40 simulated users</h4>
+        <div class="podlive"><i class="p1">pod 1</i><i class="p2">pod 2</i><i class="p3">pod 3</i><i class="p4">pod 4</i></div>
+        <div class="loadbar"><div class="lbar"><i></i></div><div class="lbl"><span>Load</span><span>CPU reached 322% of its request</span></div></div>
+        <p class="cap">It went from <b>1 to 4 pods</b> as load rose, and back to the minimum <b>102 s</b> after the peak.</p></div>
+      <div class="metrics2">
+        <div class="card a right" style="--d:.5s"><b>419 ms</b><span><strong>Typical</strong> (median) answer at 50 requests a second</span></div>
+        <div class="card a right" style="--d:.62s"><b>1.5 s</b><span><strong>99 of every 100</strong> sentences answered within this (p99): still inside 2 s</span></div>
+        <div class="card a right" style="--d:.74s"><b>0</b><span>failed requests while it scaled</span></div>
+        <div class="card a right" style="--d:.86s"><b>7</b><span>autoscalers: six detectors and BERT, 50% CPU target</span></div>
       </div>
     </div>
-    <div class="foot">Kubernetes HPA on minikube, one 16-CPU node; load from demo/tools/load_sim.py. When BERT was too slow, those sentences were decided without it.</div>
-    <aside class="notes">P5 · Under load, each detector scales on its own. ⏸ The Mandarin money detector went from one pod to four at three times its CPU request, and back down in under two minutes.
-⏸ At fifty requests a second: 419 milliseconds median, 1.5 seconds at the 99th percentile, nothing failed. (→) [15:30]</aside>
+    <div class="foot">Kubernetes HPA on minikube, one 16-CPU laptop node, not a public cloud; load from demo/tools/load_sim.py.</div>
+    <aside class="notes">P5 · [13:39] Under load, each detector scaled out by itself, one pod to four, and back down within two minutes of the peak. ⏸ The typical answer took about four hundred milliseconds. ⏸ And ninety-nine in every hundred sentences were answered within one and a half seconds, still inside our two-second budget. ⏸ Not one request failed. (→)</aside>
   </section>
 
-  <!-- 28 · chaos -->
-  <section class="slide s-chaos s-demo" data-sec="Cloud" data-glow="calm" data-at="920">
-    <div class="kicker a fade">Resilience · recorded on our live backend</div>
+  <section class="slide s-chaos s-demo" data-sec="Cloud" data-glow="calm" data-at="843">
+    <div class="kicker a fade">Resilience · recorded locally</div>
     <h1 class="title a soft">We broke it <em>mid-call.</em></h1>
-    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>A detector killed, the aggregator restarted, BERT killed. The call keeps getting verdicts, then turns red.</div>
-    <div class="vcard a" style="--d:.15s;width:1210px;height:681px;top:270px"><video class="clip" src="assets/clips/c1-chaos.mp4" poster="assets/clips/c1-chaos.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="watch a fade" style="--d:.2s"><b>Watch for</b>a detector killed, an aggregator restarted, BERT killed. The call keeps getting verdicts, then turns red.</div>
+    <div class="vcard a" style="--d:.15s"><video class="clip" src="assets/clips/c1-chaos.mp4" poster="assets/clips/c1-chaos.jpg" muted loop playsinline preload="auto"></video></div>
     <div class="chaosgrid">
       <div class="card a" data-step="1"><b>Kill a detector pod</b><em>0 failed</em> of 1,577 requests</div>
       <div class="card a" data-step="1" style="--d:.1s"><b>Kill an aggregator pod</b><em class="amb">6 of 1,628</em> failed, all within 3 s</div>
       <div class="card a" data-step="1" style="--d:.2s"><b>Stop one detector type</b><em>verdicts continue</em>, the missing sign reported</div>
       <div class="card a" data-step="1" style="--d:.3s"><b>Overload BERT</b><em>decided without it</em>, 0 failed</div>
-      <div class="card a" data-step="1" style="--d:.4s"><b>Stop Redis</b><em class="amb">an error, never a guess</em>, back in 17.7 s</div>
-      <div class="card a" data-step="1" style="--d:.5s"><b>Swap a model mid-call</b><em>0 failed</em>, v5 → v6 in one call</div>
+      <div class="card a" data-step="1" style="--d:.4s"><b>Swap a model mid-call</b><em>0 failed</em>, v5 → v6 in one call</div>
     </div>
-    <div class="foot" style="left:120px;right:600px">Clip: Docker Compose stack on a laptop, 30 Nov 2026, commands and output as they ran. Grid: Kubernetes fault-injection tests (minikube), and a real phone call on 19 Nov with two pods deleted mid-call.</div>
-    <aside class="notes">P5 · Then we broke it on purpose, during a live call. ⏸ This is our real backend. We kill the impersonation detector. ⏸ Restart the aggregator. ⏸ Kill BERT. ⏸ The phone keeps getting verdicts. When BERT comes back, it turns red.
-(→) ⏸ On Kubernetes we went further: killed pods, stopped Redis, swapped a model mid-call. Verdicts kept coming, and when Redis was down, it said so instead of guessing. (→) [16:25]</aside>
+    <div class="foot">Clip: Docker Compose on a laptop, 30 Nov 2026. Grid: Kubernetes fault-injection tests on minikube, one node. Not yet tested on a public cloud.</div>
+    <aside class="notes">P5 · [14:03] (The clip plays by itself. Point at the terminal panel as each command appears.) Then we tried to break it, mid-call. ⏸ Kill a detector. ⏸ Restart an aggregator. ⏸ Kill BERT. ⏸⏸ Watch the phone: verdicts keep coming the whole time, and it turns red once BERT is back. ⏸ (→) On Kubernetes we went further, even swapping a model in the middle of a call. ⏸ The verdicts kept coming. (→)</aside>
   </section>
 
-  <!-- 29 · privacy -->
-  <section class="slide s-priv" data-sec="Cloud" data-glow="left" data-at="975">
-    <div class="kicker a fade">Privacy</div>
-    <h1 class="title a soft" style="--d:.1s">The family decides <em>what leaves the phone.</em></h1>
+  <section class="slide s-priv" data-sec="Cloud" data-glow="left" data-at="870">
+    <div class="kicker a fade">Privacy and security</div>
+    <h1 class="title a soft" style="--d:.1s">You decide <em>what leaves your phone.</em></h1>
     <div class="tiers3">
       <div class="card a" style="--d:.3s"><code>1 · CLOUD</code><h4>Most accurate</h4><p>Each sentence is checked by the cluster, with BERT.</p><div class="leaves"><span>Leaves the phone</span>each sentence, scored and never stored</div></div>
-      <div class="card a" style="--d:.45s"><code>2 · HYBRID</code><h4>Balanced</h4><p>Detectors and rules run on the phone; only unsure moments go out.</p><div class="leaves"><span>Leaves the phone</span>the last 5 lines, masked, only when unsure. Measured: one window per call</div></div>
-      <div class="card a" style="--d:.6s"><code>3 · ON-DEVICE</code><h4>Most private</h4><p>Detectors and MobileBERT run on the phone.</p><div class="leaves"><span>Leaves the phone</span>nothing about calls; optional noised model updates</div></div>
+      <div class="card a" style="--d:.45s"><code>2 · HYBRID</code><h4>Balanced</h4><p>Detectors run on the phone; only unsure moments go out.</p><div class="leaves"><span>Leaves the phone</span>the last 5 lines, masked, only when unsure</div></div>
+      <div class="card a" style="--d:.6s"><code>3 · ON-DEVICE</code><h4>Most private</h4><p>Detectors and MobileBERT run on the phone.</p><div class="leaves"><span>Leaves the phone</span>nothing about calls</div></div>
     </div>
     <div class="mask">
       <div class="card a" data-step="1"><h5>What the caller said</h5><p>Officer Tan here. Your NRIC S1234567D is linked to a case. Call me on 9123 4567.</p></div>
       <div class="card a" data-step="1" style="--d:.25s"><h5>What a reviewer sees, if shared</h5><p>Officer <mark>[PERSON_NAME]</mark> here. Your NRIC <mark>[NUMBER]</mark> is linked to a case. Call me on <mark>[PHONE_NUMBER]</mark>.</p></div>
       <div class="card enc a" data-step="1" style="--d:.5s"><h5>What's on disk · deleted in 30 days</h5><p>gAAAAABq_z5KCPJY6-vjjfhi4dZoU9UsajU2w3S42bW_nwmCnx7iEQ04CXl_81v4BSYGA5…</p></div>
     </div>
-    <div class="foot">Same decision rules at every level (ported to Kotlin and Swift, parity-tested). Shared calls: masked on the phone, masked again on the server, Fernet key in a Kubernetes Secret, HTTPS with our own CA.</div>
-    <aside class="notes">P5 · Privacy is a choice, not a setting buried somewhere. ⏸ Cloud is most accurate. Hybrid keeps the detectors on the phone and sends only unsure moments, masked. On-device sends nothing at all.
-(→) ⏸ A call is only stored if the user shares it. Then names and numbers are masked twice, encrypted, and deleted after 30 days. (→) [16:55]</aside>
+    <div class="foot">Same decision rules at every level. Shared calls: masked on the phone, masked again on the server, encrypted with a key in a Kubernetes Secret, HTTPS at the edge. Next: user authentication, rate limiting, network policies.</div>
+    <aside class="notes">P5 · [14:30] An app that listens to your calls has to earn your trust. So you decide what leaves your phone. ⏸ Cloud is the most accurate, and nothing is stored. ⏸ Hybrid only sends a few masked lines when it's unsure. ⏸ On-device sends nothing about your calls at all. ⏸ (→) A call is only kept if you choose to share it. ⏸ Then names, NRIC and phone numbers are masked twice, it's encrypted on disk, and deleted after thirty days. (→)</aside>
   </section>
 
-  <!-- ============================================================ PART 5 · AI -->
-  <!-- 30 · AI five ways -->
-  <section class="slide s-ai" data-sec="AI" data-glow="hero" data-at="1005">
-    <div class="kicker a fade">How we used AI</div>
-    <h1 class="title a soft" style="--d:.1s">AI only where it earns its cost. <em>Each use has a number.</em></h1>
+  <section class="slide s-ai" data-sec="AI" data-glow="hero" data-at="904">
+    <div class="kicker a fade">How we use AI</div>
+    <h1 class="title a soft" style="--d:.1s;font-size:62px">Five ways we use AI, <em class="l2">each with a measured result.</em></h1>
     <div class="ai5">
-      <div class="card a" style="--d:.3s"><div class="n">35%</div><div class="nl">of keyword-made labels were wrong, so people re-checked them</div><h4>Small, explainable detectors</h4><p>Six ~1 ms models, each naming its sign: urgency, money, impersonation.</p></div>
-      <div class="card a" style="--d:.42s"><div class="n">56%</div><div class="nl">of sentences reach BERT, not 100%, at the same F1 0.923</div><h4>BERT as a second opinion</h4><p>Context from five sentences, only when the fast models are unsure.</p></div>
-      <div class="card a" style="--d:.54s"><div class="n">0.842</div><div class="nl">ROC-AUC federated vs 0.848 central, no sentence shared</div><h4>Federated learning</h4><p>Phones train locally and send clipped, noised updates.</p></div>
-      <div class="card a" style="--d:.66s"><div class="n">2 of 3</div><div class="nl">new models blocked by the release check in the last run</div><h4>Release-gated retraining</h4><p>A model ships only if it beats fixed test sets, then rolls out pod by pod.</p></div>
-      <div class="card creative a" style="--d:.78s"><div class="n">LLM</div><div class="nl">wrote the Singapore scam calls we couldn't record</div><h4>Synthetic training calls</h4><p>Government-impersonation scripts, hard negatives like real bank calls, Singlish, Malay and Tamil. Kept out of every test set.</p></div>
+      <div class="card a" style="--d:.3s"><div class="n">35%</div><div class="nl">of keyword-made labels were wrong, so people re-checked them</div><h4>Small, explainable detectors</h4><p>Six ~1 ms models, each naming its sign.</p></div>
+      <div class="card a" style="--d:.42s"><div class="n">56%</div><div class="nl">of sentences reach BERT, at the same F1 0.923</div><h4>BERT as a second opinion</h4><p>Five sentences of context, only when unsure.</p></div>
+      <div class="card a" style="--d:.54s"><div class="n">0.842</div><div class="nl">ROC-AUC federated vs 0.848 central, without noise; noise lowers it</div><h4>Federated learning</h4><p>Phones train locally; only clipped, noised updates leave.</p></div>
+      <div class="card a" style="--d:.66s"><div class="n">2 of 3</div><div class="nl">new models held back by the release check: the gate doing its job</div><h4>Release-gated retraining</h4><p>A model ships only if it matches or beats the live one.</p></div>
+      <div class="card creative a" style="--d:.78s"><div class="n">LLM</div><div class="nl">wrote the Singapore scam calls we couldn't record</div><h4>Synthetic + real training calls</h4><p>Real labelled sentences, plus generated scam scripts and hard negatives. Synthetic rows stay out of the held-out tests.</p></div>
     </div>
-    <div class="foot">Label audit, cascade replay and federated results: docs/MODELS.md and backend/federated/results. Generator: tools/datagen (synthetic rows flagged and excluded from tests).</div>
-    <aside class="notes">P5 · Where we used AI, and why each one earns its cost. ⏸ Six tiny detectors that explain themselves, trained on labels people re-checked after we found a third were wrong.
-⏸ BERT only as a second opinion. ⏸ Federated learning, within a hair of central training without sharing a sentence. ⏸ A release gate that blocked two of three new models.
-⏸ And creatively: we used a language model to write the scam calls we could never record, in Singlish, Malay and Tamil, and kept them out of every test. (→) [17:30]</aside>
+    <div class="foot">docs/MODELS.md; backend/federated/results; tools/datagen (synthetic rows flagged and excluded from held-out detector tests). The 23 end-to-end test calls are scripted.</div>
+    <aside class="notes">P5 · [15:04] AI is in every layer, and each use has a number. ⏸ Six small detectors that explain themselves. When we checked our keyword-made labels, a third were wrong, so people re-checked them. ⏸ BERT as the second opinion, on half the sentences. ⏸ Federated learning, so phones learn without sending calls anywhere. ⏸ And a release check that held back two of three new models. ⏸ The creative bit: we couldn't record real Singapore scam calls, so a language model wrote realistic ones, mixed with real data, and kept out of every test. (→)</aside>
   </section>
 
-  <!-- 31 · learning loops -->
-  <section class="slide s-loops" data-sec="AI" data-glow="center" data-at="1040">
+  <section class="slide s-loops2" data-sec="AI" data-glow="center" data-at="945">
     <div class="kicker a fade">Two learning loops</div>
-    <h1 class="title a soft" style="--d:.1s">New models ship <em>only if they're better.</em></h1>
-    <svg class="loops a fade" style="--d:.2s" viewBox="0 0 1680 640">
-      <circle class="lp cloud" cx="420" cy="320" r="240" stroke-dasharray="10 12"/><circle class="lp fed" cx="1260" cy="320" r="240" stroke-dasharray="10 12"/>
-      <text class="big" x="420" y="318" fill="#6650A4">Cloud loop</text><text class="bigs" x="420" y="356">learns from shared calls</text>
-      <text class="big" x="1225" y="318" fill="#2E7D4F" style="font-size:40px">Federated loop</text><text class="bigs" x="1225" y="356">phones learn locally</text>
-      <circle r="10" fill="#6650A4"><animateMotion dur="9s" repeatCount="indefinite" path="M420 80 a240 240 0 1 1 -0.1 0"/></circle>
-      <circle r="10" fill="#3C9A5F"><animateMotion dur="9s" repeatCount="indefinite" path="M1260 560 a240 240 0 1 1 0.1 0"/></circle>
-      <g class="node"><rect x="200" y="58" width="220" height="70" rx="16"/><text class="t" x="310" y="92">Review queue</text><text class="s" x="310" y="116">consented · masked</text></g>
-      <g class="node"><rect x="430" y="58" width="220" height="70" rx="16"/><text class="t" x="540" y="92">Weekly retrain</text><text class="s" x="540" y="116">CronJob</text></g>
-      <g class="node"><rect x="80" y="285" width="200" height="70" rx="16"/><text class="t" x="180" y="319">Shared call</text><text class="s" x="180" y="343">only with consent</text></g>
-      <g class="node"><rect x="200" y="512" width="220" height="70" rx="16"/><text class="t" x="310" y="546">Live calls</text><text class="s" x="310" y="570">detectors score</text></g>
-      <g class="node"><rect x="430" y="512" width="220" height="70" rx="16"/><text class="t" x="540" y="546">Rolling update</text><text class="s" x="540" y="570">pod by pod</text></g>
-      <g class="node"><rect x="1040" y="58" width="220" height="70" rx="16"/><text class="t" x="1150" y="92">Model registry</text><text class="s" x="1150" y="116">never overwritten</text></g>
-      <g class="node"><rect x="1270" y="58" width="220" height="70" rx="16"/><text class="t" x="1380" y="92">Phones download</text><text class="s" x="1380" y="116">SHA-256 checked</text></g>
-      <g class="node"><rect x="1440" y="285" width="220" height="70" rx="16"/><text class="t" x="1550" y="319">Train on phone</text><text class="s" x="1550" y="343">calls never leave</text></g>
-      <g class="node"><rect x="1270" y="512" width="220" height="70" rx="16"/><text class="t" x="1380" y="546">Clip + noise</text><text class="s" x="1380" y="570">only the update sent</text></g>
-      <g class="node"><rect x="1040" y="512" width="220" height="70" rx="16"/><text class="t" x="1150" y="546">FedAvg round</text><text class="s" x="1150" y="570">Flower + 10 pods</text></g>
-      <g class="node"><rect x="720" y="270" width="240" height="100" rx="20" style="stroke:#B97A00;stroke-width:3"/><text class="t" x="840" y="314">Release check</text><text class="s" x="840" y="342">fixed test sets</text></g>
-    </svg>
-    <div class="verdicts">
-      <span class="pill p-safe a" data-step="1"><i>✓</i>money v4 · published</span>
-      <span class="pill p-scam a" data-step="1" style="--d:.15s"><i>✕</i>urgency v7 · blocked, worse on the fixed test set</span>
-      <span class="pill p-scam a" data-step="1" style="--d:.3s"><i>✕</i>impersonation v7 · blocked</span>
+    <h1 class="title a soft" style="--d:.1s">New models ship <em>only if they meet the bar.</em></h1>
+    <div class="loops2 a fade" style="--d:.2s"><svg viewBox="0 70 1800 620">
+      <path class="ring" d="M 255 380 A 265 265 0 1 1 785 380 A 265 265 0 1 1 255 380" stroke="#7C3AED"/>
+      <polygon points="299.5,232.4 293.9,259.3 278.4,250.0" fill="#7C3AED"/>
+      <polygon points="533.0,115.0 507.0,124.0 507.0,106.0" fill="#7C3AED"/>
+      <polygon points="753.8,254.7 732.7,237.0 748.2,227.7" fill="#7C3AED"/>
+      <polygon points="740.5,527.6 746.1,500.7 761.6,510.0" fill="#7C3AED"/>
+      <polygon points="507.0,645.0 533.0,636.0 533.0,654.0" fill="#7C3AED"/>
+      <polygon points="286.2,505.3 307.3,523.0 291.8,532.3" fill="#7C3AED"/>
+      <circle r="10" fill="#7C3AED" style="filter:drop-shadow(0 0 8px #7C3AED)"><animateMotion dur="12s" begin="0s" repeatCount="indefinite" path="M 255 380 A 265 265 0 1 1 785 380 A 265 265 0 1 1 255 380"/></circle>
+      <path class="ring" d="M 1015 380 A 265 265 0 1 1 1545 380 A 265 265 0 1 1 1015 380" stroke="#0F7A5C"/>
+      <polygon points="1059.5,232.4 1053.9,259.3 1038.4,250.0" fill="#0F7A5C"/>
+      <polygon points="1293.0,115.0 1267.0,124.0 1267.0,106.0" fill="#0F7A5C"/>
+      <polygon points="1513.8,254.7 1492.7,237.0 1508.2,227.7" fill="#0F7A5C"/>
+      <polygon points="1500.5,527.6 1506.1,500.7 1521.6,510.0" fill="#0F7A5C"/>
+      <polygon points="1267.0,645.0 1293.0,636.0 1293.0,654.0" fill="#0F7A5C"/>
+      <polygon points="1046.2,505.3 1067.3,523.0 1051.8,532.3" fill="#0F7A5C"/>
+      <circle r="10" fill="#0F7A5C" style="filter:drop-shadow(0 0 8px #0F7A5C)"><animateMotion dur="12s" begin="-6s" repeatCount="indefinite" path="M 1015 380 A 265 265 0 1 1 1545 380 A 265 265 0 1 1 1015 380"/></circle>
+      <text class="big" x="520" y="377" fill="#7C3AED">Cloud loop</text><text class="bigs" x="520" y="414">learns from shared calls</text>
+      <text class="big" x="1280" y="377" fill="#0F7A5C">Federated loop</text><text class="bigs" x="1280" y="414">phones learn locally</text>
+      <g class="nd"><rect x="260" y="106" width="250" height="80" rx="14" stroke="#7C3AED"/><text class="t" x="385.0" y="142">Review queue</text><text class="s" x="385.0" y="168">encrypted · 30 days</text></g>
+      <g class="nd"><rect x="530" y="106" width="250" height="80" rx="14" stroke="#7C3AED"/><text class="t" x="655.0" y="142">Retrain Job</text><text class="s" x="655.0" y="168">weekly CronJob</text></g>
+      <g class="nd"><rect x="125" y="340" width="250" height="80" rx="14" stroke="#7C3AED"/><text class="t" x="250.0" y="376">Shared call</text><text class="s" x="250.0" y="402">only with consent, masked</text></g>
+      <g class="nd"><rect x="260" y="574" width="250" height="80" rx="14" stroke="#7C3AED"/><text class="t" x="385.0" y="610">Live calls</text><text class="s" x="385.0" y="636">detectors score sentences</text></g>
+      <g class="nd"><rect x="530" y="574" width="250" height="80" rx="14" stroke="#7C3AED"/><text class="t" x="655.0" y="610">Rolling update</text><text class="s" x="655.0" y="636">pod by pod, rollback ready</text></g>
+      <g class="nd"><rect x="1020" y="106" width="250" height="80" rx="14" stroke="#0F7A5C"/><text class="t" x="1145.0" y="142">Model registry</text><text class="s" x="1145.0" y="168">v1, v2 … never overwritten</text></g>
+      <g class="nd"><rect x="1290" y="106" width="250" height="80" rx="14" stroke="#0F7A5C"/><text class="t" x="1415.0" y="142">Phones download</text><text class="s" x="1415.0" y="168">SHA-256 checked</text></g>
+      <g class="nd"><rect x="1425" y="340" width="250" height="80" rx="14" stroke="#0F7A5C"/><text class="t" x="1550.0" y="376">Train on the phone</text><text class="s" x="1550.0" y="402">own calls never leave</text></g>
+      <g class="nd"><rect x="1020" y="574" width="250" height="80" rx="14" stroke="#0F7A5C"/><text class="t" x="1145.0" y="610">FedAvg round</text><text class="s" x="1145.0" y="636">Flower server + 10 phone pods</text></g>
+      <g class="nd"><rect x="1290" y="574" width="250" height="80" rx="14" stroke="#0F7A5C"/><text class="t" x="1415.0" y="610">Clip + noise</text><text class="s" x="1415.0" y="636">only the update is sent</text></g>
+      <g class="gatebox"><rect x="750" y="333" width="300" height="95" rx="16"/><text class="t" x="900" y="377">Release check</text><text class="s" x="900" y="405">fixed test sets</text></g>
+    </svg></div>
+    <div class="gate">
+      <span class="vb safe a" data-step="1"><i><svg><use href="#i-check"/></svg></i>money v4 · passed, shipped</span>
+      <span class="vb warn a" data-step="1" style="--d:.15s"><i><svg><use href="#i-alert"/></svg></i>urgency v7 · held back</span>
+      <span class="vb warn a" data-step="1" style="--d:.3s"><i><svg><use href="#i-alert"/></svg></i>impersonation v7 · held back</span>
+      <p class="a" data-step="1" style="--d:.45s">The two held back didn't beat the models already live, so users kept the better ones.</p>
     </div>
-    <div class="foot">Federated: within 0.006 of central without noise; with noise and only 10 phones it drops (0.810 at σ 0.1). Real systems use hundreds of phones per round. Backup A5.</div>
-    <aside class="notes">P5 · Two loops share one release check. ⏸ The cloud loop retrains from calls users chose to share. The federated loop learns on phones, and only noised updates leave.
-(→) ⏸ A model ships only if it does at least as well on fixed tests. Last run: one published, two blocked. Rolled out pod by pod, with rollback. (→) [17:55]
-(Hand over to P6.)</aside>
+    <aside class="notes">P5 · [15:45] So how does it keep improving? Two loops, one rule. ⏸ On the left, the cloud loop: shared calls go to a review queue, a weekly job retrains, and the new model has to pass the release check in the middle before it rolls out, pod by pod. ⏸ On the right, the federated loop: phones train on their own calls and send back only a noisy update, which goes through the very same check. ⏸ (→) Last run, one model shipped and two were held back, so users kept the better ones. That's the gate doing its job. (→)
+(Hand over to Speaker 6.)</aside>
   </section>
 
-  <!-- ============================================================ PART 6 · CLOSE -->
-  <!-- 32 · proof -->
-  <section class="slide s-proof" data-sec="Close" data-glow="hero" data-at="1065">
+  <!-- ================================================================ PART 6 · CLOSE (P6) -->
+  <section class="slide s-proof" data-sec="Close" data-glow="hero" data-at="986">
     <div class="kicker a fade">The evidence</div>
     <h1 class="title a soft" style="--d:.1s">Built, measured, broken on purpose. <em>It held up.</em></h1>
     <div class="wall">
       <div class="card hl a" style="--d:.25s"><b>0.923</b><p>call-level F1 over 23 calls, English and Mandarin</p></div>
       <div class="card a" style="--d:.33s"><b>12 <small>of</small> 13</b><p>scam calls caught; 1 of 10 genuine flagged</p></div>
       <div class="card a" style="--d:.41s"><b>41 <small>ms</small></b><p>median per sentence, against a 2,000 ms budget</p></div>
-      <div class="card a" style="--d:.49s"><b>0</b><p>failed requests when a detector pod died mid-call</p></div>
-      <div class="card a" style="--d:.57s"><b>56%</b><p>of sentences need BERT; it still decides without it</p></div>
+      <div class="card a" style="--d:.49s"><b>0</b><p>failed requests when a detector pod died</p></div>
+      <div class="card a" style="--d:.57s"><b>56%</b><p>of sentences need BERT; it answers without it</p></div>
       <div class="card a" style="--d:.65s"><b>33 <small>pods</small></b><p>the whole system in under 4 GiB, CPU only</p></div>
       <div class="card a" style="--d:.73s"><b>3</b><p>privacy levels, the same rules at each</p></div>
-      <div class="card hl a" style="--d:.81s"><b>S$0.05</b><p>compute per senior per month</p></div>
+      <div class="card hl a" style="--d:.81s"><b>S$0.05</b><p>compute per person per month</p></div>
     </div>
-    <aside class="notes">P6 · So, to sum up. ⏸ (Pause. Let them read. Don't read every number.) It catches scams during the call, it's fast, it kept answering while we broke it, and it costs five cents a senior. (→) [18:25]</aside>
+    <div class="foot">All our own tests: 23 scripted calls (13 scam, 10 genuine) replayed through the full system; load, fault and cost figures from minikube and Docker Compose on one laptop node. Cost: compute only, at AWS Singapore list price.</div>
+    <aside class="notes">P6 · [16:26] So, to bring it together. ⏸⏸ It warns you during the call, while you can still hang up. ⏸ It answers in tens of milliseconds. ⏸ We broke it on purpose, and it kept going. ⏸ And it costs about five cents a person. (→)</aside>
   </section>
 
-  <!-- 33 · next + ask -->
-  <section class="slide s-next" data-sec="Close" data-glow="right" data-at="1095">
+  <section class="slide s-mr" data-sec="Close" data-glow="right" data-at="1006">
+    <div class="kicker a fade">Moat and risks</div>
+    <h1 class="title a soft" style="--d:.1s">Why we win, <em>and what could stop us.</em></h1>
+    <div class="mr">
+      <div class="card a left" style="--d:.3s"><h4>Our edge over Google and the telcos</h4><ul>
+        <li><b>Any phone,</b> not only a Pixel 9</li><li><b>Says why,</b> sentence by sentence</li><li><b>Mandarin today;</b> Malay and Tamil next</li>
+        <li><b>Set up for someone else,</b> with a family dashboard</li><li><b>Privacy you choose:</b> cloud, hybrid or on-device</li><li><b>Direct to families,</b> no carrier lock-in</li></ul></div>
+      <div class="card a right" style="--d:.45s"><h4>Risks, and what we do about them</h4>
+        <div class="risk"><b>False alarms</b><span>Two-voice rule, tunable thresholds, measured weekly in the pilot</span></div>
+        <div class="risk"><b>Privacy and PDPA</b><span>Nothing stored by default, consent to share, masking, an on-device mode</span></div>
+        <div class="risk"><b>Data residency</b><span>Run in a Singapore cloud region; plain Kubernetes moves anywhere</span></div>
+        <div class="risk"><b>One node today</b><span>Same manifests on a multi-zone cluster in phase 1</span></div>
+        <div class="risk"><b>Google expands</b><span>Stay ahead on reasons, languages and family set-up</span></div></div>
+    </div>
+    <aside class="notes">P6 · [16:46] Why us and not Google or the telcos? ⏸ It works on the phone you already have, tells you why, speaks Mandarin, and you can set it up for someone you love. ⏸ And we're clear about what could stop us: false alarms, privacy law, running on one machine today, and Google catching up. ⏸ Each one has a plan, right there. (→)</aside>
+  </section>
+
+  <section class="slide s-ask" data-sec="Close" data-glow="left" data-at="1033">
     <div class="kicker a fade">What's next</div>
-    <h1 class="title a soft" style="--d:.1s">What we need <em>to take it to a bank.</em></h1>
-    <div class="next3">
-      <div class="card a" style="--d:.3s"><code>LIMITS, HONESTLY</code><h4>What isn't done</h4><ul><li>Calls are scripted: phones don't give apps call audio</li><li>One node: Redis and the node are single points</li><li>BERT isn't retrained on a schedule yet</li></ul></div>
-      <div class="card a" style="--d:.45s"><code>NEXT</code><h4>What we'd build</h4><ul><li>Real calls: Android call screening and on-device speech</li><li>Multi-node, multi-zone, replicated Redis, same manifests</li><li>Scheduled BERT retraining with canary releases</li><li>Malay and Tamil</li></ul></div>
-      <div class="card ask a pop" style="--d:.7s"><code>THE ASK</code><h4>A pilot partner</h4><ul><li>One bank, 5,000 senior customers, 6 months</li><li><span class="tofill">S$ — · team to fill</span> to run the pilot cluster and add real-call audio</li><li>A mentor on bank and telco partnerships</li></ul></div>
+    <h1 class="title a soft" style="--d:.1s">What we need <em>to put it in people's hands.</em></h1>
+    <div class="ask3">
+      <div class="card a" style="--d:.3s"><code>BUILT TODAY</code><h4>Working, end to end</h4><ul><li>Android, iPhone and web apps</li><li>The cluster, cascade and two learning loops</li><li>Tested by breaking it</li><li>Limits: scripted calls, one node</li></ul></div>
+      <div class="card a" style="--d:.45s"><code>NEXT 12 MONTHS</code><h4>From pilot to launch</h4><ul><li>Real-call audio on Android</li><li>Multi-zone cluster in Singapore</li><li>500-family pilot, then public launch</li><li>Malay and Tamil</li></ul></div>
+      <div class="card ask a pop" style="--d:.7s"><code>THE ASK · OUR ESTIMATE</code><div class="amt">S$60,000</div><h4 style="font-size:26px;margin-top:8px">for a 12-month pilot</h4>
+        <table><tr><td>Cloud: 3 nodes, 2 zones, Singapore</td><td>S$35,000</td></tr><tr><td>Community pilot and user research</td><td>S$15,000</td></tr><tr><td>Test phones and accessibility testing</td><td>S$5,000</td></tr><tr><td>Contingency</td><td>S$5,000</td></tr></table>
+        <ul style="margin-top:14px"><li>Community partners to reach 500 families</li><li>Mentors in consumer apps and privacy</li></ul></div>
     </div>
-    <div class="foot">Limits and next steps: backups A2 and A8.</div>
-    <aside class="notes">P6 · We're honest about what's not done. Our calls are scripted, because phones don't give apps call audio. We run on one node. ⏸ Next: real calls through call screening and on-device speech, a multi-zone cluster, and Malay and Tamil.
-⏸ What we're asking for: one bank, five thousand seniors, six months. [TEAM: say the amount.] (→) [19:00]</aside>
+    <div class="foot wide">Cloud: 3 nodes × US$736 a month (AWS m7i.4xlarge, Singapore, list price) × 12 months = US$26,496 ≈ S$34,400 at US$1 = S$1.30. Other lines are our estimates.</div>
+    <aside class="notes">P6 · [17:13] Today it works end to end. ⏸ Next year: real call audio on Android, the cluster across two zones in Singapore, and a pilot with five hundred families. ⏸ So our ask is sixty thousand dollars for that twelve-month pilot, mostly to run the cluster, the rest for the pilot, research and test phones. ⏸ And community partners, to help us reach those first five hundred families. (→)</aside>
   </section>
 
-  <!-- 34 · callback -->
-  <section class="slide s-callback" data-chrome="none" data-glow="center" data-at="1130">
-    <div class="center line1 a soft" style="--d:.3s">You can't call back a transfer.</div>
-    <aside class="notes">P6 · Mdm Tan's money is gone. ⏸ You can't call back a transfer. ⏸ (→)</aside>
+  <section class="slide s-close2" data-chrome="none" data-glow="center" data-at="1062" data-steps="2">
+    <div class="cb1 a soft" style="--d:.3s" data-step="1" data-addclass="gone">You can't call back a transfer.</div>
+    <i class="aura" data-step="1" data-addclass="on"></i>
+    <div class="lift" data-step="2" data-addclass="lift-on"><div class="cb2" data-step="1" data-addclass="on">But you can hang up <em>before it happens.</em></div></div>
+    <div class="fin a fade" data-step="2" style="--d:.5s"><canvas class="logo-c" width="520" height="520" data-skip="1.0"></canvas>
+      <div class="wm">SCAM<b>GUARD</b></div><div class="tg">Making Every Conversation Safer.</div>
+      <div class="team">Mufliha · Rhaylene · Maryam · Mridula · Shreya · Goutham<small>Singapore Institute of Technology · University of Glasgow</small></div></div>
+    <aside class="notes">P6 · [17:42] (Slower now. Lower your voice. Look at the audience, not the screen.) Mr Zhang's money is gone. ⏸⏸ And you can't call back a transfer. ⏸⏸ (→) But you can hang up before it happens. ⏸⏸ (→) We're ScamGuard. ⏸ Making every conversation safer. ⏸ Thank you. [18:00]
+
+Extra slides for Q&amp;A (type the number, then Enter): 37 cascade rules · 38 resilience · 39 cost assumptions · 40 accuracy · 41 federated learning · 42 competitors · 43 iPhone and call audio · 44 rollout assumptions · 45 market arithmetic · 46 Malaysia · 47 masking example · 48 demo stills.</aside>
   </section>
 
-  <!-- 35 · close -->
-  <section class="slide s-close" data-chrome="none" data-glow="hero" data-at="1140">
-    <div class="center line1 a soft" style="--d:.1s">But you can hang up <em>before it happens.</em></div>
-    <div class="center mk a pop" style="--d:.8s"><svg viewBox="0 0 100 120"><use href="#logo"/></svg></div>
-    <div class="center wm a soft" style="--d:1s">ScamGuard</div>
-    <div class="center tg a" style="--d:1.3s">Know it's a scam while the call is still on.</div>
-    <div class="center team a fade" style="--d:1.7s">Mufliha · Rhaylene · Maryam · Mridula · Shreya · Goutham<small>CSC3104 Group 15 · Singapore Institute of Technology · University of Glasgow</small></div>
-    <div class="qa a fade" data-step="1"><b>Q<em>&amp;</em>A</b><span>Thank you.</span></div>
-    <aside class="notes">P6 · But you can hang up before it happens. ⏸ ScamGuard: know it's a scam while the call is still on. We're Group 15. Thank you. (→ Q&amp;A) [19:20]
-
-Q&amp;A QUICK-JUMP (type the number, then Enter): 36 A1 cascade rules · 37 A2 resilience: tested vs not yet · 38 A3 cost assumptions · 39 A4 accuracy and limits · 40 A5 federated learning · 41 A6 competitors with sources · 42 A7 regulation (SRF) · 43 A8 iPhone and call audio · 44 A9 market arithmetic · 45 B1 demo stills (if clips won't play).</aside>
-  </section>
-
-  <!-- ============================================================ BACKUPS (hidden: number + Enter) -->
+  <!-- ================================================================ BACKUPS (number + Enter) -->
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A1</div><h1 class="title">The cascade decision table</h1>
+    <div class="kicker">For questions</div><h1 class="title">The cascade decision table</h1>
     <table class="t">
       <tr><th>Fast detectors</th><th>BERT (last 5 sentences)</th><th>Result</th></tr>
       <tr><td>Calm (&lt; 0.45)</td><td>Not asked</td><td>SAFE</td></tr>
@@ -650,124 +627,151 @@ Q&amp;A QUICK-JUMP (type the number, then Enter): 36 A1 cascade rules · 37 A2 r
       <tr><td>Alarmed (≥ 0.6)</td><td>Safe (&lt; 0.3)</td><td>UNSURE, never straight to SAFE</td></tr>
       <tr><td>Any</td><td>Times out or down</td><td>Fast result, capped at UNSURE unless two signals ≥ 0.8</td></tr>
     </table>
-    <div class="lede" style="top:780px;width:1600px;font-size:23px">In the first 15 s only a very strong score can raise an alarm; every fifth sentence goes to BERT anyway, so a scam that avoids our keywords is still checked. Red clears only after two consecutive BERT disagreements.</div>
-    <div class="foot wide" style="left:120px">docs/ARCHITECTURE.md; full rules in docs/API.md. Back to the close: 35, Enter.</div>
-    <aside class="notes">Backup A1. Back: 35, Enter.</aside>
+    <div class="lede" style="top:780px;width:1600px;font-size:23px">In the first 15 s only a very strong score can raise an alarm; every fifth sentence goes to BERT anyway. Red clears only after two consecutive BERT disagreements.</div>
+    <div class="foot">docs/ARCHITECTURE.md; full rules in docs/API.md. </div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A2</div><h1 class="title">Resilience: what's tested, what isn't yet</h1>
+    <div class="kicker">For questions</div><h1 class="title">Resilience: what's tested, what isn't yet</h1>
     <table class="t small">
       <tr><th>Failure</th><th>Result</th><th>Status</th></tr>
-      <tr><td>Kill a detector pod</td><td>0 failed of 1,577 requests</td><td>Tested</td></tr>
-      <tr><td>Kill an aggregator pod</td><td>6 of 1,628 failed, all within 3 s; both replicas healthy after</td><td>Tested</td></tr>
+      <tr><td>Kill a detector pod</td><td>0 failed of 1,577 requests</td><td>Tested (minikube)</td></tr>
+      <tr><td>Kill an aggregator pod</td><td>6 of 1,628 failed, all within 3 s; both replicas healthy after</td><td>Tested (minikube)</td></tr>
       <tr><td>Stop one detector type</td><td>Verdicts continue; the missing sign is reported</td><td>Tested</td></tr>
       <tr><td>Overload or remove BERT</td><td>Decided without it, 0 failed</td><td>Tested</td></tr>
-      <tr><td>Stop Redis</td><td>An error, never a guess; back in 17.7 s</td><td>Tested</td></tr>
       <tr><td>Rolling model update mid-call</td><td>0 failed, 0 missing sentences, v5 → v6</td><td>Tested</td></tr>
-      <tr><td>Node loss</td><td>One node today: every pod shares its fate</td><td>Not yet · multi-node, multi-zone from the same manifests</td></tr>
-      <tr><td>Redis outage</td><td>Verdicts pause until it returns</td><td>Not yet · replicated Redis</td></tr>
+      <tr><td>Detector, aggregator and BERT, in one call</td><td>The call kept getting verdicts, then turned red</td><td>Recorded (Docker Compose)</td></tr>
+      <tr><td>Cloud unreachable</td><td>Hybrid and on-device modes keep checking on the phone <span class="tofill">[TEAM TO CONFIRM app behaviour]</span></td><td>To confirm</td></tr>
+      <tr><td>Node or zone loss</td><td>One node today: every pod shares its fate</td><td>Next · multi-zone, same manifests</td></tr>
     </table>
-    <div class="foot wide" style="left:120px">README “Reliability, at a glance”; demo/README.md. Services are stateless, so Kubernetes reschedules them; only Redis holds call history, so it is next to replicate.</div>
-    <aside class="notes">Backup A2. Back: 35, Enter.</aside>
+    <div class="foot">README “Reliability, at a glance”; demo/README.md. Tested on minikube and Docker Compose on a laptop, not on a public cloud.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A3</div><h1 class="title">Cost to serve: every assumption</h1>
+    <div class="kicker">For questions</div><h1 class="title">Cost to serve: every assumption</h1>
     <table class="t small">
       <tr><th>Input</th><th>Value</th><th>Source</th></tr>
       <tr><td>Capacity per node</td><td>50 sentences/s, 0 failed, one 16-CPU node</td><td>Measured (load test)</td></tr>
-      <tr><td>Caller pace</td><td>≈ 1 sentence every 5 s → 250 live calls per node</td><td>Assumption</td></tr>
-      <tr><td>Usage</td><td>2 unknown calls a day, 3 min each → 100k seniors ≈ 420 live calls on average</td><td>Assumption</td></tr>
-      <tr><td>Peak factor</td><td>×3 → ≈ 1,250 live calls → 5 nodes</td><td>Assumption</td></tr>
+      <tr><td>Caller pace</td><td>≈ 1 sentence every 5 s while listening → 250 live calls per node</td><td>Assumption</td></tr>
+      <tr><td>Usage</td><td>2 unknown calls a day, 3 min each → 100k people ≈ 420 live calls on average; ×3 peak → 5 nodes</td><td>Assumption</td></tr>
       <tr><td>Node price</td><td>US$735.84/month AWS m7i.4xlarge; GCP US$699.63; Azure US$700.80 (Singapore, list)</td><td>Provider pages, Nov 2026</td></tr>
-      <tr><td>Control plane</td><td>≈ US$73/month per cluster (EKS/GKE); AKS free tier</td><td>Provider pages</td></tr>
-      <tr><td>Result</td><td>≈ S$4,900/month ÷ 100,000 = S$0.05 per senior per month (compute)</td><td>US$1 ≈ S$1.30</td></tr>
+      <tr><td>Result</td><td>≈ S$4,800/month ÷ 100,000 = S$0.05 per person per month (compute only, cloud mode)</td><td>US$1 ≈ S$1.30</td></tr>
+      <tr><td>Family of 5, all cloud</td><td>S$0.25 / month vs S$2.99 price → ~92% before app-store fees and staff</td><td>Derived</td></tr>
+      <tr><td>App-store fee</td><td>15–30% of the subscription</td><td>Assumption, to confirm</td></tr>
     </table>
-    <div class="foot wide" style="left:120px">Excludes staff, storage and egress. Hybrid users send only unsure moments; on-device users send nothing, so the mix lowers the cost. research/market.md §6.</div>
-    <aside class="notes">Backup A3. Back: 35, Enter.</aside>
+    <div class="foot">Excludes staff, storage and egress. Hybrid users send only unsure moments; on-device users send nothing. research/market.md §6.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A4</div><h1 class="title">How far to trust the accuracy numbers</h1>
+    <div class="kicker">For questions</div><h1 class="title">How far to trust the accuracy numbers</h1>
     <div class="grid4">
-      <div class="card"><h4>12 of 13 scams, 1 of 10 genuine flagged</h4><p>Call-level F1 0.923 over 23 scripted calls (13 scam, 10 normal), English and Mandarin, replayed through the live stack.</p></div>
-      <div class="card"><h4>Small test set</h4><p>23 calls, partly synthetic data. Held-out detector tests: 59–622 English and 72 Mandarin sentences per model.</p></div>
-      <div class="card"><h4>Why scripted</h4><p>Phones don't give apps live call audio. Next: Android call screening and on-device speech for real calls.</p></div>
+      <div class="card"><h4>12 of 13 scams, 1 of 10 genuine flagged</h4><p>Call-level F1 0.923 over 23 scripted calls (13 scam, 10 normal), English and Mandarin, replayed through the full stack.</p></div>
+      <div class="card"><h4>Small, partly synthetic</h4><p>The 23 end-to-end calls are scripted. Held-out detector tests: 59–622 English and 72 Mandarin sentences per model; LLM-generated rows are excluded from these.</p></div>
+      <div class="card"><h4>Why scripted</h4><p>Phones don't give apps live call audio. Next: a real-call audio route on Android.</p></div>
       <div class="card"><h4>Safety nets</h4><p>A BERT disagreement drops an alarm to amber, never safe. Every fifth sentence goes to BERT. The one false alarm: a real bank fraud team using the scam's exact words.</p></div>
     </div>
-    <div class="foot wide" style="left:120px">docs/MODELS.md (per-detector scores and weak spots).</div>
-    <aside class="notes">Backup A4. Back: 35, Enter.</aside>
+    <div class="foot">docs/MODELS.md (per-detector scores and weak spots).</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A5</div><h1 class="title">Federated learning: close to central, until noise is added</h1>
+    <div class="kicker">For questions</div><h1 class="title">Federated learning: close to central, until noise is added</h1>
     <div class="grid4">
       <div class="card"><h4>Without noise</h4><p>ROC-AUC 0.842 federated vs 0.848 central (within 0.006), and no sentence leaves a phone.</p></div>
       <div class="card"><h4>With noise, 10 phones</h4><p>0.810 at σ 0.1; 0.591 at σ 1. Ten phones is far too few for strong privacy.</p></div>
-      <div class="card"><h4>Real systems</h4><p>Average hundreds of phones per round, which is what real differential-privacy guarantees need.</p></div>
+      <div class="card"><h4>Real systems</h4><p>Average hundreds of phones per round, which real differential-privacy guarantees need.</p></div>
       <div class="card"><h4>Not built yet</h4><p>Secure aggregation. Updates are clipped and noised (Flower, FedAvg) and pass the same release check as a cloud retrain.</p></div>
     </div>
-    <div class="foot wide" style="left:120px">backend/federated/results (fedavg_r10_p10_noise*.json), backend/federated/README.md.</div>
-    <aside class="notes">Backup A5. Back: 35, Enter.</aside>
+    <div class="foot">backend/federated/results (fedavg_r10_p10_noise*.json), backend/federated/README.md.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A6</div><h1 class="title">Competitors, with sources</h1>
+    <div class="kicker">For questions</div><h1 class="title">Competitors, with sources</h1>
     <table class="t small" style="top:230px">
       <tr><th>Product</th><th>During the call?</th><th>Phones</th><th>Notes</th></tr>
       <tr><td>Google Pixel Scam Detection</td><td>Yes, on-device (Gemini Nano)</td><td>Pixel 9+ in Singapore</td><td>Languages not stated. Google Phone Help, read 30 Nov 2026</td></tr>
       <tr><td>AntiScam Pango (GovTech + DeepMind)</td><td>No, messages only</td><td>Android 12+, 6 GB</td><td>English only, beta from 4 Nov 2026</td></tr>
       <tr><td>Truecaller</td><td>Labels before ring; family alert + remote hang-up</td><td>Android, iOS</td><td>Number reputation; AI Call Scanner not in SG</td></tr>
-      <tr><td>ScamShield app · Singtel Scam Call Protect · StarHub ScamSafe</td><td>Block before ring</td><td>All / Android, iOS</td><td>Number lists; ScamSafe S$2.99–4.99/month</td></tr>
+      <tr><td>ScamShield · Singtel Scam Call Protect · StarHub ScamSafe</td><td>Block before ring</td><td>All / Android, iOS</td><td>Number lists; ScamSafe S$2.99–4.99/month</td></tr>
       <tr><td>Samsung · KT · SKT · LG U+</td><td>Yes</td><td>Korea only</td><td>KT: 97.2% accuracy, Q4 2025</td></tr>
       <tr><td>Apple iOS 26 / 27</td><td>No (call screening; app signals)</td><td>iPhone</td><td>Not a user-facing live warning</td></tr>
     </table>
-    <div class="foot wide" style="left:120px">Every source with URL and date: pitch/research/market.md §4.</div>
-    <aside class="notes">Backup A6. Back: 35, Enter.</aside>
+    <div class="foot">Every source with URL and date: pitch/research/market.md §4.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A7</div><h1 class="title">Regulation: what the Shared Responsibility Framework covers</h1>
-    <div class="grid4">
-      <div class="card"><h4>Covers</h4><p>Digital phishing scams with unauthorised transactions. In force since 16 Dec 2024 (MAS and IMDA).</p></div>
-      <div class="card" style="background:var(--scam-soft)"><h4>Doesn't cover</h4><p>Call scams, and transfers the victim authorises themselves: 80.8% of scam cases in H1 2026.</p></div>
-      <div class="card"><h4>So our pitch to banks</h4><p>Avoided goodwill payouts and servicing cost, regulators' expectations, and trust. Five stopped scams a year pays for 10,000 seniors.</p></div>
-      <div class="card"><h4>Also relevant</h4><p>Protection from Scams Act (2025): police restriction orders on bank accounts. Bank tools: Money Lock, kill switches.</p></div>
-    </div>
-    <div class="foot wide" style="left:120px">MAS/IMDA SRF Guidelines (24 Oct 2024) and Consultation Response §3.2–3.4. research/market.md §3.</div>
-    <aside class="notes">Backup A7. Back: 35, Enter.</aside>
-  </section>
-  <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A8</div><h1 class="title">iPhone and live call audio, honestly</h1>
+    <div class="kicker">For questions</div><h1 class="title">iPhone and live call audio, honestly</h1>
     <div class="grid4">
       <div class="card"><h4>What's built</h4><p>A native iPhone app (SwiftUI) with the same screens, rules and three privacy levels, MobileBERT on-device, parity-tested with Android.</p></div>
       <div class="card" style="background:var(--warn-soft)"><h4>The open question</h4><p>iOS doesn't give apps live cellular call audio. Even GovTech's Pango couldn't ship on iOS. Our demo plays scripted calls.</p></div>
-      <div class="card"><h4>Android path</h4><p>Call screening and on-device speech recognition, feeding the same detectors.</p></div>
-      <div class="card"><h4>iPhone paths</h4><p>Speakerphone with a second device; a telco network-side integration (as KT and SK Telecom do in Korea); or bank-app signals (iOS 27 Trust Insights).</p></div>
+      <div class="card"><h4>Android path</h4><p><span class="tofill">[TEAM TO CONFIRM how call audio is captured]</span>, feeding the same detectors through on-device speech-to-text.</p></div>
+      <div class="card"><h4>iPhone paths</h4><p>Speakerphone with a second device, or app signals (iOS 27 Trust Insights). We don't claim live iPhone call checking today.</p></div>
     </div>
-    <div class="foot wide" style="left:120px">research/market.md §9b.</div>
-    <aside class="notes">Backup A8. Back: 35, Enter.</aside>
+    <div class="foot">research/market.md §9b.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · A9</div><h1 class="title">The market arithmetic</h1>
+    <div class="kicker">For questions</div><h1 class="title">The rollout plan and every assumption in it</h1>
+    <table class="t small" style="top:220px">
+      <tr><th>Assumption</th><th>Value we chose</th><th>Why</th></tr>
+      <tr><td>Price</td><td>S$2.99/month or S$29.90/year, up to 5 people</td><td>StarHub ScamSafe S$2.99–4.99 per person; Singtel S$5.90</td></tr>
+      <tr><td>Free tier</td><td>Hybrid and on-device protection, all warnings</td><td>Costs us almost nothing; widest reach</td></tr>
+      <tr><td>Family plans</td><td>One per household with someone aged 65+ (472,700)</td><td>SingStat Census 2020: 34.5% of 1.37m households</td></tr>
+      <tr><td>Free → paid</td><td>5% (2,000 of 40,000 installs in year 1)</td><td>A typical consumer freemium range (to validate)</td></tr>
+      <tr><td>Year-3 paying families</td><td>30,000 (6% of the 472,700 households)</td><td>Pilot and launch evidence first</td></tr>
+      <tr><td>Pilot bar</td><td>≤ 1 false alarm per 50 genuine calls; 60% active at month 6</td><td>Alert fatigue is the main risk</td></tr>
+      <tr><td>Channels</td><td>App stores, family invites, community and senior activity centres</td><td>No bank or telco partners; partners to confirm</td></tr>
+      <tr><td>Ask</td><td>S$60,000 for 12 months (cloud S$35k, pilot S$15k, devices S$5k, contingency S$5k)</td><td>3 nodes × US$736 list × 12</td></tr>
+    </table>
+    <div class="foot">Proposed plan for the team to approve. Phases: Ready (0–3 months), Pilot (3–6), Launch (6–12), Grow (12–24).</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
+  </section>
+  <section class="slide s-back" data-hidden data-glow="calm">
+    <div class="kicker">For questions</div><h1 class="title">The market arithmetic (families as the buyer)</h1>
     <table class="t">
       <tr><th>Layer</th><th>Arithmetic</th><th>Result</th></tr>
-      <tr><td>TAM</td><td>4,231,500 residents × 19.5% aged 65+ = 825,100 × S$18/yr</td><td>S$14.9m / yr</td></tr>
-      <tr><td>SAM</td><td>825,100 × 88.93% smartphone owners (60+ proxy) = 733,800 × S$18</td><td>S$13.2m / yr</td></tr>
-      <tr><td>SOM year 1</td><td>One bank pilot: 5,000 seniors × S$18</td><td>S$90k ARR</td></tr>
-      <tr><td>SOM year 3</td><td>Bank + one telco bundle: 10% of SAM = 73,400 × S$18</td><td>S$1.32m ARR</td></tr>
-      <tr><td>Sensitivity</td><td>At retail parity, S$3/month (S$36/yr)</td><td>TAM S$29.7m / yr</td></tr>
+      <tr><td>Seniors</td><td>4,231,500 residents × 19.5% aged 65+</td><td>825,100</td></tr>
+      <tr><td>With a smartphone</td><td>825,100 × 88.93% (60+ as proxy)</td><td>733,800</td></tr>
+      <tr><td>Family plans (SAM)</td><td>1,370,000 households × 34.5% with a member 65+ = 472,700 × S$35.88/yr</td><td>S$17.0m / yr</td></tr>
+      <tr><td>Year 1</td><td>40,000 installs × 5% paid = 2,000 × S$35.88</td><td>S$71.8k ARR</td></tr>
+      <tr><td>Year 3 (SOM)</td><td>30,000 families × S$35.88</td><td>S$1.08m ARR</td></tr>
     </table>
-    <div class="foot wide" style="left:120px">S$1.50 per senior per month is our assumption. SingStat Population Trends 2026; IMDA 2024. Not counted: the 50–64 segment (23.6% of 2025 victims). research/market.md §10.</div>
-    <aside class="notes">Backup A9. Back: 35, Enter.</aside>
+    <div class="foot">SingStat Population Trends 2026; IMDA 2024; SingStat Census 2020. Not counted: ages 50–64 (23.6% of 2025 victims), younger adults, other languages, Malaysia. research/market.md §10.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
   <section class="slide s-back" data-hidden data-glow="calm">
-    <div class="kicker">Backup · B1</div><h1 class="title">The demo, if the clips won't play</h1>
-    <div class="stills">
-      <figure><img src="assets/clips/d1-setup.jpg" alt=""><figcaption>1 · Set up by the family</figcaption></figure>
-      <figure><img src="assets/clips/d2-genuine.jpg" alt=""><figcaption>2 · A genuine ICA call stays green</figcaption></figure>
-      <figure><img src="assets/clips/d3-spot.jpg" alt=""><figcaption>3 · Fake official, named on sentence one</figcaption></figure>
-      <figure><img src="assets/clips/d4-warn.jpg" alt=""><figcaption>4 · Red: hang up, call family, 1799</figcaption></figure>
-      <figure><img src="assets/clips/d5-after.jpg" alt=""><figcaption>5 · What to do now</figcaption></figure>
-      <figure><img src="assets/clips/d6-family.jpg" alt=""><figcaption>6 · The family's view and privacy</figcaption></figure>
+    <div class="kicker">For questions</div><h1 class="title">After Singapore: Malaysia (proposed)</h1>
+    <div class="grid4">
+      <div class="card"><h4>Language</h4><p>English and Mandarin are widely spoken, so our current detectors carry over; Malay and Tamil are already on our roadmap.</p></div>
+      <div class="card"><h4>Scams</h4><p>Phone calls are the top scam channel across Asia (56%, GASA 2026). Malaysia-specific figures: <span class="tofill">[to source]</span></p></div>
+      <div class="card"><h4>Regulation</h4><p>Personal data law and any scam-prevention rules: <span class="tofill">[to source]</span></p></div>
+      <div class="card"><h4>Why not further first</h4><p>Same languages and region, so one cluster region can serve both at first.</p></div>
     </div>
-    <aside class="notes">Demo backup. Talk over the stills with the lines from slides 8–13, then 14, Enter.</aside>
+    <div class="foot">GASA State of Scams in Asia 2026 (22 Oct 2026). Other Malaysia facts are not yet in our research: flagged.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
   </section>
+  <section class="slide s-back" data-hidden data-glow="calm">
+    <div class="kicker">For questions</div><h1 class="title">If a call is shared: masked, encrypted, deleted in 30 days</h1>
+    <div class="mask" style="top:300px">
+      <div class="card"><h5>What the caller said</h5><p>Officer Tan here. Your NRIC S1234567D is linked to a case. Call me on 9123 4567.</p></div>
+      <div class="card"><h5>What a reviewer sees</h5><p>Officer <mark>[PERSON_NAME]</mark> here. Your NRIC <mark>[NUMBER]</mark> is linked to a case. Call me on <mark>[PHONE_NUMBER]</mark>.</p></div>
+      <div class="card enc"><h5>What's on disk</h5><p>gAAAAABq_z5KCPJY6-vjjfhi4dZoU9UsajU2w3S42bW_nwmCnx7iEQ04CXl_81v4BSYGA5…</p></div>
+    </div>
+    <div class="foot">Masked on the phone, masked again on the server, Fernet key in a Kubernetes Secret, HTTPS with our own CA.</div>
+    <aside class="notes">Q&amp;A slide. Back to the close: type 36, then Enter.</aside>
+  </section>
+  <section class="slide s-back" data-hidden data-glow="calm">
+    <div class="kicker">For questions</div><h1 class="title">The demo, if the clips won't play</h1>
+    <div class="stills">
+      <figure><img src="assets/clips/d1-setup.jpg" alt=""><figcaption>1 · Set up, for you or someone else</figcaption></figure>
+      <figure><img src="assets/clips/d2-safe.jpg" alt=""><figcaption>2 · A safe call stays green</figcaption></figure>
+      <figure><img src="assets/clips/d3-detect.jpg" alt=""><figcaption>3 · Detect: fake official, sentence one</figcaption></figure>
+      <figure><img src="assets/clips/d4-warn.jpg" alt=""><figcaption>4 · Warn: hang up, call family, 1799</figcaption></figure>
+      <figure><img src="assets/clips/d5-remediate.jpg" alt=""><figcaption>5 · Remediate: what to do now</figcaption></figure>
+      <figure><img src="assets/clips/d6-dashboard.jpg" alt=""><figcaption>6 · The dashboard</figcaption></figure>
+    </div>
+    <aside class="notes">Demo backup. Talk over the stills, then 16, Enter.</aside>
+  </section>
+  </div>
 </div>
 
 <div id="ov"></div>
@@ -777,8 +781,9 @@ Q&amp;A QUICK-JUMP (type the number, then Enter): 36 A1 cascade rules · 37 A2 r
 <div id="help"><b style="font:600 22px var(--serif)">Presenting</b><br>
   <kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> next step or slide &nbsp; <kbd>←</kbd> <kbd>PgUp</kbd> back<br>
   <kbd>S</kbd> presenter window (notes, timer, pace) &nbsp; <kbd>N</kbd> notes here &nbsp; <kbd>F</kbd> full screen<br>
-  <kbd>O</kbd> overview &nbsp; <kbd>B</kbd> <kbd>W</kbd> black / white screen &nbsp; <kbd>36</kbd><kbd>Enter</kbd> jump (backups 36–45)<br>
+  <kbd>O</kbd> overview &nbsp; <kbd>B</kbd> <kbd>W</kbd> black / white screen &nbsp; <kbd>37</kbd><kbd>Enter</kbd> jump (backups 37–48)<br>
   <kbd>Home</kbd> <kbd>End</kbd> first / last &nbsp; <kbd>?</kbd> this help</div>
+<script src="assets/logo/sglogo.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>

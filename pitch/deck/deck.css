@@ -456,3 +456,8 @@ body.print .slide { position: relative; width: 1920px; height: 1080px; opacity: 
 body.print .slide.s-open { background: #0F0D13; }
 body.print .glint, body.print .rail, body.print .slideno, body.print .brand, body.print > .glow { display: none; }
 @page { size: 1920px 1080px; margin: 0; }
+
+/* full-bleed: #stage fills the window, #frame keeps the 1920 x 1080 content centred */
+#frame { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; overflow: hidden; }
+#stage > .glow { inset: auto; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; }
+body.print #frame { position: static; margin: 0; width: auto; height: auto; overflow: visible; }
