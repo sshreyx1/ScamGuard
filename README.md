@@ -1,170 +1,144 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="ScamGuard logo" width="96" />
+  <img src="docs/images/logo.gif" alt="ScamGuard" width="150" />
 </p>
 
 <h1 align="center">ScamGuard</h1>
-<p align="center"><b>A cloud-native system that warns you <i>during</i> a scam call — not after the money is gone.</b></p>
+
+<p align="center"><b>Real-time scam-call detection that warns you while the call is still happening.</b></p>
 
 <p align="center">
-  <img alt="Rust" src="https://img.shields.io/badge/backend-Rust-b7410e?style=flat-square" />
-  <img alt="Python" src="https://img.shields.io/badge/ml-Python%20%2F%20scikit--learn-3776ab?style=flat-square" />
-  <img alt="Kubernetes" src="https://img.shields.io/badge/orchestration-Kubernetes-326ce5?style=flat-square" />
-  <img alt="gRPC" src="https://img.shields.io/badge/transport-gRPC%20%2F%20Envoy-00add8?style=flat-square" />
-  <img alt="iOS" src="https://img.shields.io/badge/client-SwiftUI-black?style=flat-square" />
-  <img alt="Android" src="https://img.shields.io/badge/client-Kotlin%20%2F%20Compose-3ddc84?style=flat-square" />
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" />
+  <img alt="Dell Technologies Innovation Award: Champion" src="https://img.shields.io/badge/Dell%20Technologies%20Innovation%20Award-Champion-7c3aed?style=flat-square&labelColor=ede9fe" />
+  <img alt="Rust" src="https://img.shields.io/badge/backend-Rust-7c3aed?style=flat-square&labelColor=f5f3ff" />
+  <img alt="Kubernetes" src="https://img.shields.io/badge/runs%20on-Kubernetes-7c3aed?style=flat-square&labelColor=f5f3ff" />
+  <img alt="Android and iOS" src="https://img.shields.io/badge/clients-Android%20%7C%20iOS%20%7C%20Web-7c3aed?style=flat-square&labelColor=f5f3ff" />
+  <img alt="English and Mandarin" src="https://img.shields.io/badge/languages-English%20%7C%20%E4%B8%AD%E6%96%87-7c3aed?style=flat-square&labelColor=f5f3ff" />
 </p>
 
-Phone scams cost victims hundreds of millions of dollars a year, almost always through a live call where
-the scammer builds urgency and authority until the victim transfers money themselves. By the time a bank
-or a police report gets involved, the money is usually gone. **ScamGuard listens alongside the call** (on
-Android and iPhone, in English and Mandarin) and warns the user while it is still happening.
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=R9Xc2yB0ZPw"><b>Product video</b></a> ·
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+  <a href="docs/API.md"><b>API</b></a> ·
+  <a href="docs/MODELS.md"><b>Models</b></a> ·
+  <a href="HOW_TO_RUN.md"><b>Run it</b></a>
+</p>
 
-Under the hood it's a distributed, fault-tolerant microservice backend: every sentence the caller says is
-scored in parallel by six lightweight detectors, a stateless aggregator keeps the call's running verdict in
-Redis, and a DistilBERT model is pulled in as a second opinion only when the fast models are unsure or
-alarmed — a cascade that keeps the system fast, explainable, and still working if the expensive model is
-slow or down. Everything runs on Kubernetes with autoscaling, health checks, and zero-downtime rollouts, and
-users who want more privacy can run the detectors on-device instead, with the on-device models improving
-over time through federated learning.
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=R9Xc2yB0ZPw">
+    <img src="https://img.youtube.com/vi/R9Xc2yB0ZPw/maxresdefault.jpg" alt="Watch the ScamGuard product video" width="720" />
+  </a>
+</p>
 
-## Screenshots
+---
+
+Most phone scams are won during the call itself: a fake official builds authority and urgency until the
+victim sends the money. Number blocking acts before the call and bank freezes act after the money has moved.
+ScamGuard works **in between**. It listens alongside the call, scores every sentence the caller says, and
+tells the user what it heard and why it matters, in English and Mandarin.
+
+## Features
+
+- **Warns during the call.** Each caller sentence is scored within about two seconds (41 ms median at light load).
+- **Explains itself.** Three named warning signs (rushing you, money or OTP requests, fake official) tell the user why a call is suspicious.
+- **Hard to fool, hard to spook.** Fast detectors score every sentence, and a BERT model must confirm any red alert, so no single sentence or model can raise or silence an alarm alone.
+- **Private by design.** Choose cloud, hybrid or fully on-device detection. Nothing is stored unless the user explicitly shares a call.
+- **Built to stay up.** Kubernetes with autoscaling, health checks and zero-downtime model updates. Killing detector pods mid-call lost no requests.
+- **Made for families.** Set it up for yourself or for an older relative, with a family dashboard and clear next steps after a call.
+- **Keeps learning.** Models improve from consented reports and from federated learning on phones, with differential privacy.
+
+## Demo
 
 <table>
 <tr>
-<td><img src="docs/images/screenshot-onboarding.png" width="220" alt="Onboarding: who will use this phone"></td>
-<td><img src="docs/images/screenshot-warning.png" width="220" alt="Full-screen scam warning"></td>
-<td><img src="docs/images/screenshot-be-careful.png" width="220" alt="Be careful warning for an unsure call"></td>
-<td><img src="docs/images/screenshot-dashboard.png" width="220" alt="Family dashboard"></td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d1-setup.gif" width="260" alt="Set up" /><br/><sub><b>Set up</b><br/>for you or someone you care about</sub></td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d2-safe.gif" width="260" alt="Safe" /><br/><sub><b>Safe</b><br/>a genuine call stays quiet</sub></td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d3-detect.gif" width="260" alt="Be careful" /><br/><sub><b>Be careful</b><br/>names the trick it heard</sub></td>
 </tr>
 <tr>
-<td align="center">Onboarding</td>
-<td align="center">Scam detected, live</td>
-<td align="center">Unsure, caution</td>
-<td align="center">Family dashboard</td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d4-warn.gif" width="260" alt="Scam" /><br/><sub><b>Scam</b><br/>full screen, read aloud</sub></td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d5-remediate.gif" width="260" alt="After the call" /><br/><sub><b>After the call</b><br/>report, call 1799, tell family</sub></td>
+<td align="center" width="33%"><img src="docs/images/demo/small/d6-dashboard.gif" width="260" alt="Dashboard" /><br/><sub><b>Dashboard</b><br/>the week at a glance</sub></td>
 </tr>
 </table>
 
-More: [after-call guidance](docs/images/screenshot-after-call.png) ·
-[scam-awareness quiz](docs/images/screenshot-learn.png) ·
-[privacy levels](docs/images/screenshot-privacy-levels.png)
+<p align="center"><a href="docs/DEMO.md"><b>See the full walkthrough in larger size</b></a> · <a href="https://www.youtube.com/watch?v=R9Xc2yB0ZPw"><b>Watch the full product video</b></a></p>
 
-The same app also ships as a native [Android client](android-app/) and a [browser replica](web/) with no
-install required.
+The clips show the real app talking to the real backend. Calls are scripted transcripts played in, because
+Android does not give third-party apps access to call audio. The same app ships as a native
+[Android client](android-app/), an [iOS client](ios-app/) and a [browser version](web/) that needs no install.
 
-## Architecture
+## How it works
 
-![ScamGuard architecture](docs/images/architecture.gif)
+<p align="center"><img src="docs/images/architecture.gif" alt="ScamGuard architecture" width="860" /></p>
 
-Each caller sentence goes from the phone, through an Ingress, to a Rust gateway that fans it out to six
-language/signal detectors over gRPC. A stateless aggregator combines their scores with the call's history in
-Redis and calls in a DistilBERT model as a second opinion only when the result is unsure or alarming — a
-**cascade** that stays fast and keeps answering even if BERT is down. Two learning loops (a consent-based
-cloud loop and a federated, on-device loop) keep the models improving without ever collecting raw calls.
+Each caller sentence goes from the phone through an Ingress to a Rust gateway, which fans it out to six
+detectors over gRPC (urgency, money/OTP and impersonation, in two languages). A stateless aggregator combines
+their scores with the call's history in Redis and asks DistilBERT for a second opinion only when the result
+is unsure or alarming. Two learning loops, one consent-based and one federated, keep the models improving
+without collecting raw calls.
 
-**Full breakdown:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — every component, the cascade decision
-table, the learning loops (with an animated diagram), Kubernetes, and the repo layout.
+Full breakdown: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Privacy levels
+### Privacy levels
 
-| Level | What runs where | What ever leaves the phone |
+| Level | What runs where | What leaves the phone |
 |---|---|---|
-| **Cloud** | Interface only; everything scored in the cluster | Each sentence, scored and never stored |
-| **Hybrid** | The three detectors + rules run on the phone | Only the last 5 sentences, masked, and only when the local verdict is unsure |
-| **On-device** | Detectors + MobileBERT run on the phone | Nothing about calls — only optional, noised model updates |
+| **Cloud** | Interface only; scoring in the cluster | Each sentence, scored and never stored |
+| **Hybrid** | Three detectors and rules on the phone | Last 5 sentences, masked, only when the local verdict is unsure |
+| **On-device** | Detectors and MobileBERT on the phone | Nothing about calls; only optional, noised model updates |
 
-Levels 2 and 3 run the same decision rules as the cloud aggregator (ported to Kotlin and Swift, with unit
-tests asserting parity), so switching privacy level doesn't change what counts as a scam — only where the
-scoring happens.
+All three levels use the same decision rules (ported to Kotlin and Swift, with unit tests asserting parity),
+so changing level changes where scoring happens, not what counts as a scam.
 
-## Security & privacy
+### Security
 
-- **Nothing is stored by default.** A call's history lives only in Redis with a 1-hour TTL; the transcript
-  text itself is never logged or persisted unless the user explicitly shares a finished call.
-- **Explicit consent to share.** Sharing a call is rejected outright without consent — there is no implicit
-  collection path.
-- **Masked, then masked again, then encrypted.** A shared call is masked on the phone, masked a second time
-  on the server, and stored encrypted at rest (the encryption key is a Kubernetes Secret, kept separate from
-  the data volume). Unapproved reports are deleted after 30 days.
-- **HTTPS at the edge.** The Ingress terminates TLS with its own certificate authority; a plain-HTTP request
-  is rejected.
-- **Differential privacy in federated learning.** Phones never upload raw data, only a clipped, Gaussian-
-  noised change to the on-device model, which the server averages across phones (FedAvg) before it can ever
-  affect the shared model — and even then, only after passing the same release check as a cloud retrain.
-- **Internal services stay internal.** Only the gateway, the web app, model downloads, and the federated
-  update inbox are reachable from outside the cluster; the review queue and model registry are not.
+- Call history lives only in Redis with a 1-hour TTL; transcript text is never logged.
+- Sharing a call needs explicit consent. Shared calls are masked on the phone, masked again on the server and encrypted at rest.
+- TLS at the Ingress. Only the gateway, web app, model downloads and update inbox are reachable from outside the cluster.
+- Federated updates are clipped and Gaussian-noised, averaged server-side, and released only after the same quality check as a cloud retrain.
 
-## Reliability, at a glance
+## Results
 
-Measured on a single-node Kubernetes cluster (minikube), replaying real scripted scam and normal calls
-end-to-end through the live stack:
+Measured on a single-node Kubernetes cluster (minikube) with scripted scam and normal calls replayed end to end.
 
 | | Result |
 |---|---|
 | Median latency, light load | **41 ms** (p99 108 ms) |
-| Median latency, heavy load (50 req/s) | 419 ms (p99 1,541 ms — still inside the 2 s budget) |
-| Call-level detection F1 | **0.923** across 23 scripted calls (13 scam, 10 normal, English + Mandarin) |
-| Pod killed mid-call (detector) | **0 failed requests** — call history and verdict survived |
-| Pod killed mid-call (aggregator) | 6 of 1,628 requests failed (0.37%), all within 3 s; both replicas healthy after |
-| Rolling model update / rollback mid-call | **0 failed requests**, 0 missing sentences |
-| Autoscaling under load | Every detector and BERT scaled out automatically (CPU target 50%) |
-| BERT unreachable | System kept deciding without it — the cascade's whole point |
+| Median latency, 50 requests/s | 419 ms (p99 1,541 ms, inside the 2 s budget) |
+| Call-level F1 | **0.923** over 23 scripted calls (13 scam, 10 normal, English and Mandarin) |
+| Detector pod killed mid-call | **0 failed requests** |
+| Rolling model update and rollback mid-call | **0 failed requests** |
+| BERT unreachable | Keeps deciding from the detectors |
 
-These are real measurements from load, fault-injection and replay tests against a running cluster, not
-estimates — per-model accuracy and known weak spots are in [docs/MODELS.md](docs/MODELS.md).
+<p align="center"><img src="docs/images/demo/large/c1-chaos.gif" alt="Killing a detector during a call" width="760" /><br/><sub>A detector is killed and the aggregator restarted mid-call; the app keeps working.</sub></p>
+
+Per-model accuracy and known weak spots: [docs/MODELS.md](docs/MODELS.md).
 
 ## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Gateway & aggregator | Rust (Actix-web, tonic/gRPC) |
-| Detection models | Python, gRPC, scikit-learn (TF-IDF + logistic regression) |
-| Second-opinion model | DistilBERT (multilingual), ONNX Runtime, int8 quantised |
+| Gateway and aggregator | Rust (Actix-web, tonic/gRPC) |
+| Detectors | Python, gRPC, scikit-learn (TF-IDF + logistic regression) |
+| Second opinion | DistilBERT (multilingual), ONNX Runtime, int8 quantised |
 | Call memory | Redis (optimistic concurrency via a versioned Lua script) |
-| Service mesh / load balancing | Envoy (per-request gRPC load balancing + health checking) |
-| Orchestration | Kubernetes (minikube for local demo), HPA autoscaling, Ingress + TLS |
-| Federated learning | Flower, with gradient clipping + Gaussian noise (differential privacy) |
-| Android client | Kotlin, Jetpack Compose, Room |
-| iOS client | SwiftUI, Swift Concurrency, SwiftData, ONNX Runtime (on-device MobileBERT) |
-| Browser client | Static HTML/CSS/JS replica, no build step |
+| Load balancing | Envoy (per-request gRPC balancing and health checks) |
+| Orchestration | Kubernetes, HPA autoscaling, Ingress with TLS |
+| Federated learning | Flower, gradient clipping and Gaussian noise |
+| Clients | Kotlin / Jetpack Compose, SwiftUI, static HTML/CSS/JS |
 | Local dev | Docker Compose |
 
-## Getting started
+## Quick start
 
-**Full step-by-step instructions (web, Android Studio, Xcode): [HOW_TO_RUN.md](HOW_TO_RUN.md).**
-
-| I want to... | Do this | Time |
-|---|---|---|
-| Run the whole backend on a laptop with Docker only | [Docker Compose](#docker-compose-laptop-docker-only) | ~15 min first build |
-| See the distributed-systems features (replicas, autoscaling, pod kills, rolling updates, federated pods) | [Kubernetes demo](demo/README.md) | ~20 min first build |
-| Try it on an Android phone or emulator | [android-app/](android-app/) | 10 min |
-| Try it on iPhone | [ios-app/](ios-app/) | 10 min, Mac + Xcode |
-| Try it in a browser, no install | [web/](web/) | 2 min |
-| Review reported calls (accept / reject / label) | the review website, see [HOW_TO_RUN.md](HOW_TO_RUN.md) | 2 min |
-| Check federated learning on its own, no containers | [backend/federated/README.md](backend/federated/README.md) | 10 min |
-
-Needs: Docker Desktop (8 GB memory for Docker is enough), Python 3.10+ for the helper scripts, and for the
-Kubernetes demo, `minikube` + `kubectl`. Windows: use the `.ps1` scripts; macOS/Linux: the `.sh` ones.
-
-### Docker Compose (laptop, Docker only)
+Needs Docker Desktop (8 GB memory is enough) and Python 3.10+. Step-by-step guides for the web, Android and
+iOS apps are in [HOW_TO_RUN.md](HOW_TO_RUN.md).
 
 ```bash
-docker compose up -d --build            # gateway, aggregator, Redis, 6 workers, BERT, review, model-service, edge
+docker compose up -d --build            # gateway, aggregator, Redis, 6 detectors, BERT, review, model service, edge
 docker compose ps                       # wait until everything is Up
-python tools/gateway_test.py --no-stop  # end-to-end check: scam line -> warning, calm line -> SAFE
-python tools/testing/replay.py --only scam_en_11 --caller-only   # replay one scripted call, line by line
+python tools/gateway_test.py --no-stop  # scam line -> warning, calm line -> SAFE
 ```
-- **The app in a browser: http://127.0.0.1:8088/** (`web/`: the mobile app's cloud mode, no install needed;
-  Android Studio / Xcode are only needed for the native apps and their on-device privacy levels).
-- The phone/emulator address is the **edge** (same job as the Kubernetes Ingress): `http://<laptop IP>:8088/api/`
-  (emulator: `http://10.0.2.2:8088/api/`). `/models` and `/fl` (on-device model downloads and training uploads)
-  are on the same address.
-- Federated learning round (Flower server + 10 simulated phones + real-phone bridge), publishes passing models:
-  `docker compose --profile federated up --build fl-server fl-phones fl-bridge` (exits when done; results in
-  `backend/federated/results/`).
-- Stop: `docker compose down` (add `-v` to also delete the review queue and model registry).
 
-Try it against a live backend:
+Then open **http://127.0.0.1:8088/** for the app in your browser, or try the API directly:
 
 ```bash
 curl -X POST http://localhost:8080/v1/utterance \
@@ -172,25 +146,28 @@ curl -X POST http://localhost:8080/v1/utterance \
   -d '{"call_id": "demo-1", "seq": 1, "speaker": "caller", "lang": "en", "text": "This is the police. Transfer the money to the safe account now and read me the OTP."}'
 ```
 
-The address is a setting in the app (**Settings** → server address), not in the code. Kubernetes:
-`https://<laptop IP>:8443/api/` from `demo/expose.ps1`; the emulator reaches the laptop as `10.0.2.2`.
+| I want to... | Go to |
+|---|---|
+| Run the Kubernetes demo (replicas, autoscaling, pod kills, rolling updates) | [demo/README.md](demo/README.md) |
+| Run the Android app | [android-app/](android-app/) |
+| Run the iPhone app (Mac and Xcode) | [ios-app/](ios-app/) |
+| Run federated learning on its own | [backend/federated/README.md](backend/federated/README.md) |
 
-## Learn more
+## Documentation
 
 | Doc | Covers |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Every component, the cascade decision table, the learning loops (animated diagram), Kubernetes, repo layout |
-| [docs/API.md](docs/API.md) | The gateway's `/v1/utterance` request/response shapes, settings, and the aggregator's full rule table, Redis schema and env vars |
-| [docs/MODELS.md](docs/MODELS.md) | Each detector's version, test scores and known weak spots; how to train or retrain a model; the BERT second opinion |
-| [demo/README.md](demo/README.md) | Running the Kubernetes demo: setup, exposing it to a phone, showing autoscaling/fault-tolerance, troubleshooting |
-| [backend/federated/README.md](backend/federated/README.md) | Federated learning and on-device model updates in plain words |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, the cascade decision table, learning loops, Kubernetes, repo layout |
+| [API.md](docs/API.md) | Gateway request and response shapes, the aggregator's rule table, Redis schema |
+| [MODELS.md](docs/MODELS.md) | Each detector's version, scores and weak spots; how to retrain; the BERT second opinion |
+| [DEMO.md](docs/DEMO.md) | Step-by-step demo walkthrough with larger clips |
+| [HOW_TO_RUN.md](HOW_TO_RUN.md) | Web, Android Studio and Xcode set-up |
 
-## Credits
+## Team
 
-Built by a team of six as a university group project: Mufliha, Rhaylene, Maryam, Mridula, Shreya and
-Goutham. Everyone contributed across the backend, the detection models, the mobile apps, and the
-Kubernetes/deployment work.
+Shreya · Rhaylene · Goutham · Maryam · Mridula · Mufliha
 
 ## License
 
-[MIT](LICENSE)
+Copyright © 2026 the ScamGuard team. **All rights reserved.** The source is published for viewing and
+assessment only. No permission is granted to use, copy, modify or distribute it without the team's written consent.
